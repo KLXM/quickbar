@@ -3,11 +3,11 @@
 namespace Klxm\Quickbar;
 
 /**
- * Quelle für Treffer in der Befehlspalette – eine Gruppe in der Ergebnisliste.
+ * Source of results in the command palette – one group in the result list.
  *
- * Angemeldet wird per Attribut, die Klasse braucht einen Konstruktor ohne Pflichtargumente:
+ * Registered via attribute; the class needs a constructor without required arguments:
  *
- *     #[AsProvider('news', priority: 40, prefix: 'n')]
+ *     #[AsQuickbarProvider('news', priority: 40, prefix: 'n')]
  *     final class NewsProvider implements Provider
  *     {
  *         public function label(?Query $query = null): string
@@ -26,16 +26,16 @@ namespace Klxm\Quickbar;
  *         }
  *     }
  *
- * Die Quelle ist selbst für die Rechte verantwortlich: Sie darf nur liefern, was der Benutzer ($query->user) öffnen darf.
+ * The source is responsible for permissions: it may only return what the user ($query->user) is allowed to open.
  */
 interface Provider
 {
-    /** Überschrift der Gruppe – ohne $query für die Liste der Kürzel, mit $query z. B. „Zuletzt bearbeitet“ bei leerer Eingabe */
+    /** Group heading – without $query for the list of prefixes, with $query e.g. "Recently edited" for empty input */
     public function label(?Query $query = null): string;
 
     /**
-     * Treffer für die Eingabe – höchstens $query->limit; bei leerer Eingabe ($query->isEmpty()) Vorschläge wie
-     * „zuletzt bearbeitet“ oder nichts.
+     * Results for the input – at most $query->limit; for empty input ($query->isEmpty()) suggestions such as
+     * "recently edited" or nothing.
      *
      * @return iterable<Item>
      */

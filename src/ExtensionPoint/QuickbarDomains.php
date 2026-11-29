@@ -6,8 +6,8 @@ use Klxm\Quickbar\Domain\Domain;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 
 /**
- * Domains der Website für den Strukturbaum und die Badges in der Palette – AddOns mit Domains (fluid, yrewrite …)
- * tragen ihre hier ein. Erst ab zwei Domains zeigt der Baum die Auswahl.
+ * Website domains for the structure tree and the badges in the palette – addons with domains (fluid, yrewrite …)
+ * add theirs here. The tree shows the selection only with two or more domains.
  *
  *     Extension::register(QuickbarDomains::class, static function (QuickbarDomains $ep): array {
  *         $domains = $ep->subject;
@@ -17,7 +17,7 @@ use Redaxo\Core\ExtensionPoint\ExtensionPoint;
  *         return $domains;
  *     });
  *
- * `::class` lädt die Klasse nicht – die Anmeldung schadet also nicht, wenn Quickbar fehlt.
+ * `::class` does not load the class – so registering does no harm if Quickbar is missing.
  *
  * @extends ExtensionPoint<list<Domain>>
  */

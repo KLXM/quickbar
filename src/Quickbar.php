@@ -18,17 +18,17 @@ use function uasort;
 use function usort;
 
 /**
- * Befehlspalette: sammelt die Quellen ({@see Provider}) und fragt sie ab.
+ * Command palette: collects the sources ({@see Provider}) and queries them.
  *
- * Quellen anderer AddOns werden über das Attribut {@see AsProvider} gefunden. Zur Laufzeit (z. B. abhängig von der
- * Konfiguration) geht es auch ohne Attribut:
+ * Sources of other addons are discovered via the {@see AsQuickbarProvider} attribute. At runtime (e.g. depending on
+ * configuration) it also works without the attribute:
  *
  *     Quickbar::register('news', new NewsProvider(), priority: 40, prefix: 'n');
  *     Quickbar::unregister('users');
  */
 final class Quickbar
 {
-    /** Treffer je Gruppe – und wenn nur in einer Quelle gesucht wird (Kürzel) */
+    /** Results per group – and when searching only one source (prefix) */
     public const int LIMIT = 6;
     public const int LIMIT_SCOPED = 30;
 
@@ -50,14 +50,14 @@ final class Quickbar
     }
 
     /**
-     * Alle Quellen, höchste Priorität zuerst.
+     * All sources, highest priority first.
      *
      * @return array<string, array{provider: Provider|class-string<Provider>, priority: int, prefix: ?string, limit?: ?int}>
      */
     public static function providers(): array
     {
         $all = [];
-        foreach (ClassDiscovery::getInstance()->discoverByAttribute(AsProvider::class, Provider::class) as $class => $attr) {
+        foreach (ClassDiscovery::getInstance()->discoverByAttribute(AsQuickbarProvider::class, Provider::class) as $class => $attr) {
             if (!isset($all[$attr->key]) || $all[$attr->key]['priority'] < $attr->priority) {
                 $all[$attr->key] = ['provider' => $class, 'priority' => $attr->priority, 'prefix' => $attr->prefix, 'limit' => $attr->limit];
             }
@@ -72,7 +72,7 @@ final class Quickbar
     }
 
     /**
-     * Kürzel der Quellen für die Hinweise in der Palette.
+     * Source prefixes for the hints in the palette.
      *
      * @return list<array{key: string, prefix: string, label: string}>
      */
@@ -89,7 +89,7 @@ final class Quickbar
     }
 
     /**
-     * Ergebnis für die Eingabe, gruppiert nach Quelle.
+     * Result for the input, grouped by source.
      *
      * @return array{scope: ?string, groups: list<array{key: string, label: string, items: list<array<string, mixed>>}>}
      */
@@ -98,7 +98,7 @@ final class Quickbar
         $providers = self::providers();
         $input = trim($input);
 
-        // „m: logo“ → nur in der Quelle mit dem Kürzel m; „> cache“ → nur Befehle
+        // "m: logo" → only the source with prefix m; "> cache" → only commands
         $scope = null;
         if (1 === preg_match('/^(>)\s*(.*)$/su', $input, $m) || 1 === preg_match('/^([a-z]+):\s*(.*)$/iu', $input, $m)) {
             foreach ($providers as $key => $entry) {
@@ -110,7 +110,7 @@ final class Quickbar
             }
         }
 
-        // Favoriten markieren (Stern an jedem Treffer)
+        // mark favorites (star on each result)
         $favorites = Favorites::urls($user);
 
         $groups = [];
@@ -126,7 +126,7 @@ final class Quickbar
                     $items[] = $item;
                 }
             } catch (Throwable $e) {
-                // eine fehlerhafte Quelle soll die Suche nicht lahmlegen
+                // a failing source must not break the search
                 if (Core::isDevMode()) {
                     throw $e;
                 }

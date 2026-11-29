@@ -3,7 +3,7 @@
 namespace Klxm\Quickbar\Provider;
 
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
@@ -27,11 +27,11 @@ use function strtotime;
 use function usort;
 
 /**
- * Seiten mit unveröffentlichter Arbeitsversion – deren Inhalt (Blöcke, Reihenfolge, Werte, Status) vom Live-Stand
- * abweicht. Nur mit aktivierter Arbeitsversion (System → Einstellungen); Vergleich per Prüfsumme je Fassung in einer
- * Abfrage für alle Seiten.
+ * Pages with an unpublished work version – whose content (blocks, order, values, status) differs from the live
+ * version. Only with work versions enabled (System → Settings); compared via a checksum per version in a single
+ * query for all pages.
  */
-#[AsProvider('workversion', priority: 92, prefix: 'w')]
+#[AsQuickbarProvider('workversion', priority: 92, prefix: 'w')]
 final class WorkVersionProvider implements Provider
 {
     #[Override]
@@ -99,14 +99,14 @@ final class WorkVersionProvider implements Provider
     }
 
     /**
-     * Seiten, deren Arbeitsversion vom Live-Stand abweicht, zuletzt geänderte zuerst.
+     * Pages whose work version differs from the live version, most recently changed first.
      *
      * @return list<array{id: int, changed: string, user: string, new: bool}>
      */
     private static function changed(int $languageId): array
     {
         $sql = Sql::factory();
-        // Prüfsumme über den ganzen Inhalt einer Fassung
+        // checksum over the entire content of a version
         $sql->setQuery('SET SESSION group_concat_max_len = 16777216');
         $rows = $sql->getArray('
             SELECT article_id, revision,

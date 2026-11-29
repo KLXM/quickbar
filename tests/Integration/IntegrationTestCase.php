@@ -22,9 +22,9 @@ use function is_array;
 use function iterator_to_array;
 
 /**
- * Testdaten für die Rechteprüfung: zwei Kategorien (A, B) mit je einem Artikel, zwei Medienkategorien (A, B) mit je
- * einem Medium, ein Redakteur mit Rechten nur auf A (Struktur-Mountpoint, Medienkategorie, Sprache, Artikel/Kategorien
- * anlegen) und ein Admin. Alles mit „qn-test“ im Namen, nach den Tests wieder entfernt.
+ * Test data for the permission checks: two categories (A, B) with one article each, two media categories (A, B) with
+ * one medium each, an editor with permissions only on A (structure mount point, media category, language, create
+ * articles/categories) and an admin. Everything has "qn-test" in its name and is removed after the tests.
  *
  * @internal
  */
@@ -127,7 +127,7 @@ abstract class IntegrationTestCase extends TestCase
     }
 
     /**
-     * Titel der Treffer einer Quelle.
+     * Titles of a source's results.
      *
      * @return list<string>
      */
@@ -140,7 +140,7 @@ abstract class IntegrationTestCase extends TestCase
 
     private static function media(string $filename, int $categoryId): int
     {
-        // der Cache des Medienpools hängt am Dateinamen – Reste eines früheren Laufs entfernen
+        // the media pool cache is keyed by file name – remove leftovers from a previous run
         self::forgetMedia($filename);
         $sql = Sql::factory()->setTable('rex_media');
         $sql->setValue('filename', $filename);

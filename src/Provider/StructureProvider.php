@@ -3,7 +3,7 @@
 namespace Klxm\Quickbar\Provider;
 
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Domain\Domains;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
@@ -26,8 +26,8 @@ use function count;
 use function implode;
 use function in_array;
 
-/** Artikel und Kategorien – nach Name oder ID, ohne Eingabe die zuletzt bearbeiteten */
-#[AsProvider('structure', priority: 90, prefix: 'a')]
+/** Articles and categories – by name or ID, without input the recently edited ones */
+#[AsQuickbarProvider('structure', priority: 90, prefix: 'a')]
 final class StructureProvider implements Provider
 {
     #[Override]
@@ -52,14 +52,14 @@ final class StructureProvider implements Provider
         if (!$languages) {
             return [];
         }
-        // Sprache der Seite, auf der die Palette geöffnet wurde, sonst die erste erlaubte
+        // language of the page the palette was opened on, otherwise the first allowed one
         $preferred = Request::get('qn_language', 'int', 0);
         $preferred = in_array($preferred, $languages, true) ? $preferred : $languages[0];
 
         $sql = Sql::factory();
         $in = implode(',', array_fill(0, count($languages), '?'));
         if ($query->isEmpty()) {
-            // zuletzt bearbeitet – nur in der bevorzugten Sprache
+            // recently edited – only in the preferred language
             $rows = $sql->getArray('
                 SELECT a.id, t.language_id FROM rex_article a
                 JOIN rex_article_translation t ON t.article_id = a.id
@@ -79,7 +79,7 @@ final class StructureProvider implements Provider
                 ORDER BY a.updatedate DESC LIMIT 200', [$query->like(), $query->like(), ...$languages]);
         }
 
-        // je Artikel ein Treffer: bevorzugte Sprache, sonst die erste, in der er passt
+        // one result per article: preferred language, otherwise the first one that matches
         $items = [];
         $multi = count($languages) > 1;
         foreach ($rows as $row) {

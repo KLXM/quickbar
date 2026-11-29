@@ -21,12 +21,12 @@ use function mb_substr;
 use function trim;
 
 /**
- * Strukturbaum (nur lesend): ?rex-api-call=quickbar_tree&category_id=…&qn_language=….
+ * Structure tree (read-only): ?rex-api-call=quickbar_tree&category_id=…&qn_language=….
  *
- *  - category_id  Ebene, die geladen wird (0 = oberste)
- *  - q            Suche: nur Treffer und ihre Kategorien, aufgeklappt
- *  - domain       Schlüssel der Domain (* = alle; ohne: die der Seite aus open)
- *  - open         Artikel- oder Kategorie-ID, bis zu der der Baum aufgeklappt geliefert wird (nur mit category_id=0)
+ *  - category_id  level to load (0 = top)
+ *  - q            search: only matches and their categories, expanded
+ *  - domain       domain key (* = all; omitted: the domain of the page from open)
+ *  - open         article or category ID up to which the tree is returned expanded (only with category_id=0)
  */
 #[AsApiFunction('quickbar_tree')]
 final class TreeApi extends ApiFunction
@@ -45,7 +45,7 @@ final class TreeApi extends ApiFunction
             $categoryId = Request::get('category_id', 'int', 0);
             $openId = Request::get('open', 'int', 0);
 
-            // Domains: gewählte, sonst die der aktuellen Seite; „*“ = alle
+            // domains: the selected one, otherwise that of the current page; "*" = all
             $domain = null;
             if (Domains::multiple()) {
                 $result['domains'] = array_values(array_map(static fn (Domain $d) => $d->toArray(), Domains::all()));
@@ -60,7 +60,7 @@ final class TreeApi extends ApiFunction
             }
             $tree = new StructureTree($user, $languageId, $domain);
 
-            // aktuelle Stelle aufklappen: Pfad der Kategorie (bzw. der Kategorie des Artikels)
+            // expand to the current position: path of the category (or of the article's category)
             $open = [];
             if (0 === $categoryId && $openId > 0) {
                 $article = Article::get($openId, $languageId);

@@ -26,13 +26,13 @@ use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_UNICODE;
 
 /**
- * Quickbar: Befehlspalette im Backend – Suchknopf in der Kopfleiste, ⌘K/Strg+K überall.
+ * Quickbar: backend command palette – search button in the top bar, ⌘K/Ctrl+K everywhere.
  *
- * Quellen: {@see Provider}, angemeldet mit {@see AsProvider} oder {@see Quickbar::register()}.
+ * Sources: {@see Provider}, registered via {@see AsQuickbarProvider} or {@see Quickbar::register()}.
  */
 final class QuickbarAddon extends Addon
 {
-    /** Stelle in der Kopfleiste, vor der der Suchknopf steht */
+    /** Position in the top bar before which the search button is placed */
     private const string ANCHOR = '<ul class="rex-topbar-meta">';
 
     #[Override]
@@ -58,8 +58,8 @@ final class QuickbarAddon extends Addon
     }
 
     /**
-     * Übernimmt einmalig die Einstellungen der Vorgängerin quick_navigation (Favoriten der Benutzer), solange Quickbar
-     * selbst noch nichts gespeichert hat. Läuft bei jedem `console migrate`.
+     * Imports the settings of the predecessor quick_navigation (user favorites) once, as long as Quickbar has not
+     * stored anything itself. Runs on every `console migrate`.
      */
     #[Override]
     public function install(): void
@@ -71,7 +71,7 @@ final class QuickbarAddon extends Addon
         $this->setConfig($previous);
     }
 
-    /** Suchknopf; die Palette baut das Skript beim ersten Öffnen */
+    /** Search button; the script builds the palette when first opened */
     private function trigger(): string
     {
         $user = Core::requireUser();
@@ -103,7 +103,7 @@ final class QuickbarAddon extends Addon
             ],
         ];
 
-        // Strukturbaum – nur mit Rechten auf die Struktur
+        // structure tree – only with structure permissions
         $tree = '';
         if (StructureTree::allowed($user)) {
             $config['tree'] = [
@@ -132,7 +132,7 @@ final class QuickbarAddon extends Addon
                 . '</button>';
         }
 
-        // YForm: Tabellen nach Rechten, „+“ für neue Datensätze
+        // YForm: tables by permission, "+" for new records
         $yform = '';
         $tables = YForm\YFormTables::visible($user);
         if ($tables) {
@@ -155,7 +155,7 @@ final class QuickbarAddon extends Addon
                 . '</button>';
         }
 
-        // Favoriten: Stern-Knopf – gefüllt, wenn die aktuelle Seite gemerkt ist
+        // favorites: star button – filled if the current page is saved
         $current = Favorites::normalize('index.php?' . Request::server('QUERY_STRING', 'string', ''));
         $isFavorite = null !== $current && isset(Favorites::urls($user)[$current]);
         $config['i18n'] += [
@@ -181,7 +181,7 @@ final class QuickbarAddon extends Addon
             . '</button>' . $star . $tree . $yform . '</div>';
     }
 
-    /** Adresse einer Datei aus assets/ mit Version gegen veraltete Caches */
+    /** URL of a file from assets/ with version to bust stale caches */
     private function asset(string $file): string
     {
         $path = $this->getPath('assets/' . $file);

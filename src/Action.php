@@ -2,15 +2,15 @@
 
 namespace Klxm\Quickbar;
 
-/** Weitere Aktion an einem Treffer (z. B. „Ansehen“ oder „Metadaten“) – mit Pfeil rechts oder per Maus erreichbar */
+/** Additional action on a result (e.g. "View" or "Metadata") – reachable with the right arrow key or the mouse */
 final readonly class Action
 {
     public function __construct(
         public string $label,
         public string $url,
-        /** Icon-Klassen, z. B. 'rex-icon rex-icon-view' */
+        /** Icon classes, e.g. 'rex-icon rex-icon-view' */
         public ?string $icon = null,
-        /** In neuem Tab öffnen (z. B. Website) */
+        /** Open in a new tab (e.g. website) */
         public bool $external = false,
     ) {}
 

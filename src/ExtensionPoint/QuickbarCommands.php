@@ -7,7 +7,7 @@ use Klxm\Quickbar\Query;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 
 /**
- * Befehle der Palette („>“) – AddOns ergänzen eigene, nach den Rechten von `$query->user`:
+ * Palette commands (">") – addons add their own, according to the permissions of `$query->user`:
  *
  *     Extension::register(QuickbarCommands::class, static function (QuickbarCommands $ep): array {
  *         $commands = $ep->subject;
@@ -17,7 +17,7 @@ use Redaxo\Core\ExtensionPoint\ExtensionPoint;
  *         return $commands;
  *     });
  *
- * Gefiltert und sortiert wird danach nach der Eingabe ({@see Query::score()} über Titel und zweite Zeile).
+ * They are then filtered and sorted by the input ({@see Query::score()} on title and second line).
  *
  * @extends ExtensionPoint<list<Item>>
  */

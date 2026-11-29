@@ -28,10 +28,10 @@ use function trim;
 use function usort;
 
 /**
- * Live-Suche in der Linkmap (nur lesend): ?rex-api-call=quickbar_linkmap&q=…&qn_language=…&picker=single.
+ * Live search in the linkmap (read-only): ?rex-api-call=quickbar_linkmap&q=…&qn_language=…&picker=single.
  *
- * Artikel und Kategorien nach Name oder ID, ohne q die zuletzt bearbeiteten – nach Kategorie- und Sprach-Rechten.
- * Mit picker liefert jeder Treffer die Artikel-ID zum Übernehmen.
+ * Articles and categories by name or ID, without q the recently edited ones – by category and language permissions.
+ * With picker every result carries the article ID to select.
  */
 #[AsApiFunction('quickbar_linkmap')]
 final class LinkmapApi extends ApiFunction
@@ -102,7 +102,7 @@ final class LinkmapApi extends ApiFunction
                         $article->startArticle => 'startarticle',
                         default => 'article',
                     },
-                    // Klick auf die Zeile: in der Linkmap zur Kategorie des Artikels
+                    // click on the row: go to the article's category in the linkmap
                     'url' => Url::backendPage('linkmap', ['category_id' => $categoryId, 'language' => $languageId] + ('' !== $picker ? ['picker' => $picker] : [])),
                     'pick' => '' !== $picker ? (string) $article->id : null,
                     'pickLabel' => sprintf('%s [%s]', $article->name, $article->id),

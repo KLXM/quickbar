@@ -1,14 +1,14 @@
 <?php
 
 /*
- * Unit-Tests laufen ohne REDAXO (Autoloader des AddOns oder des Projekts genügt).
+ * Unit tests run without REDAXO (the autoloader of the addon or the project is enough).
  *
- * Die Integrationstests brauchen eine gestartete REDAXO-Installation mit Datenbank – Pfad zu deren Bootstrap in
- * REDAXO_BOOTSTRAP, im Entwicklungs-Repository des Cores zum Beispiel:
+ * The integration tests need a booted REDAXO installation with database – path to its bootstrap in
+ * REDAXO_BOOTSTRAP, e.g. in the core development repository:
  *
- *     REDAXO_BOOTSTRAP=/pfad/zu/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/quickbar/phpunit.dist.xml
+ *     REDAXO_BOOTSTRAP=/path/to/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /path/to/quickbar/phpunit.dist.xml
  *
- * Ohne REDAXO_BOOTSTRAP werden sie übersprungen.
+ * Without REDAXO_BOOTSTRAP they are skipped.
  */
 
 $bootstrap = getenv('REDAXO_BOOTSTRAP');
@@ -20,7 +20,7 @@ if (is_string($bootstrap) && '' !== $bootstrap) {
     define('QUICKBAR_INTEGRATION', false);
 }
 
-// Testklassen des AddOns (autoload-dev greift nicht, wenn ein anderes Projekt den Autoloader stellt)
+// test classes of the addon (autoload-dev does not apply when another project provides the autoloader)
 spl_autoload_register(static function (string $class): void {
     $prefix = 'Klxm\\Quickbar\\Tests\\';
     if (str_starts_with($class, $prefix)) {

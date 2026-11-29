@@ -193,18 +193,18 @@ The search runs through API functions (read-only, with CSRF token). Every source
 
 ## Custom sources
 
-An addon provides results with a class that implements `Provider` and carries the attribute `AsProvider` – that’s all,
+An addon provides results with a class that implements `Provider` and carries the attribute `AsQuickbarProvider` – that’s all,
 the class is discovered automatically:
 
 ```php
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
 use Redaxo\Core\Filesystem\Url;
 
-#[AsProvider('news', priority: 40, prefix: 'n')]
+#[AsQuickbarProvider('news', priority: 40, prefix: 'n')]
 final class NewsProvider implements Provider
 {
     public function label(?Query $query = null): string
@@ -239,7 +239,7 @@ final class NewsProvider implements Provider
 }
 ```
 
-- `AsProvider(key, priority, prefix, limit)` – `priority` orders the groups (favorites 110, pages 100, commands 95,
+- `AsQuickbarProvider(key, priority, prefix, limit)` – `priority` orders the groups (favorites 110, pages 100, commands 95,
   unpublished 92, structure 90, media 80, YForm 60, users 50), the same `key` with a higher priority replaces an existing
   source, `prefix` is the prefix for `x:`, `limit` the number of results without prefix (default 6).
 - `Query` – `term`, `words`, `user`, `limit`, `scoped` (chosen by prefix), `isEmpty()`, `isId()`, `like()` (ready-made

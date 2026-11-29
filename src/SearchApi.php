@@ -13,9 +13,9 @@ use Redaxo\Core\Http\Response;
 use function mb_substr;
 
 /**
- * Live-Suche der Befehlspalette (nur lesend): ?rex-api-call=quickbar&q=….
+ * Live search of the command palette (read-only): ?rex-api-call=quickbar&q=….
  *
- * Die Quellen prüfen die Rechte des angemeldeten Benutzers selbst ({@see Provider}).
+ * The sources check the permissions of the logged-in user themselves ({@see Provider}).
  */
 #[AsApiFunction('quickbar')]
 final class SearchApi extends ApiFunction

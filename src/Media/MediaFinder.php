@@ -16,7 +16,7 @@ use function in_array;
 use function rawurlencode;
 use function strtolower;
 
-/** Medien suchen bzw. die zuletzt bearbeiteten – nur aus Kategorien, die der Benutzer darf */
+/** Searches media or returns the recently edited ones – only from categories the user may access */
 final class MediaFinder
 {
     private const array IMAGES = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
@@ -29,7 +29,7 @@ final class MediaFinder
     }
 
     /**
-     * @param list<string> $types Dateiendungen (leer = alle)
+     * @param list<string> $types file extensions (empty = all)
      * @return list<Media>
      */
     public static function find(User $user, string $term, array $types = [], int $limit = 12): array
@@ -77,7 +77,7 @@ final class MediaFinder
         return $list;
     }
 
-    /** Vorschaubild für Bilder, sonst null */
+    /** Thumbnail for images, otherwise null */
     public static function thumbnail(Media $media): ?string
     {
         $ext = strtolower($media->getExtension());

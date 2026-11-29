@@ -18,14 +18,14 @@ use function str_ends_with;
 use function trim;
 
 /**
- * Favoriten je Benutzer (Konfiguration des AddOns, Schlüssel „favorites.<id>“) – Backend-Adressen mit Titel, zweiter
- * Zeile und Icon. Gespeichert wird die Adresse ohne Sicherheitstoken und Meldungen.
+ * Favorites per user (addon config, key "favorites.<id>") – backend URLs with title, second line and icon.
+ * The URL is stored without security token and messages.
  */
 final class Favorites
 {
     public const int MAX = 60;
 
-    /** Parameter, die nicht zur Adresse gehören (Token, Meldungen nach dem Speichern) */
+    /** Parameters that are not part of the URL (token, messages after saving) */
     private const array DROP = ['_csrf_token', 'rex-api-call', 'msg', 'info', 'warning', 'saved', 'qn_media_sort'];
 
     /** @return list<array{url: string, title: string, meta: ?string, icon: ?string}> */
@@ -47,7 +47,7 @@ final class Favorites
         return $list;
     }
 
-    /** @return array<string, true> normalisierte Adressen */
+    /** @return array<string, true> normalized URLs */
     public static function urls(User $user): array
     {
         $urls = [];
@@ -59,9 +59,9 @@ final class Favorites
     }
 
     /**
-     * Favorit hinzufügen bzw. entfernen.
+     * Adds or removes a favorite.
      *
-     * @return bool ob die Adresse jetzt ein Favorit ist
+     * @return bool whether the URL is now a favorite
      */
     public static function toggle(User $user, string $url, string $title, ?string $meta, ?string $icon): bool
     {
@@ -86,14 +86,14 @@ final class Favorites
     }
 
     /**
-     * Adresse einer Backend-Seite in fester Form („index.php?page=…“), ohne Token; null für alles andere (Website,
-     * fremde Adressen, Skripte).
+     * URL of a backend page in canonical form ("index.php?page=…"), without token; null for anything else (website,
+     * external URLs, scripts).
      */
     public static function normalize(string $url): ?string
     {
         $parts = parse_url($url);
         if (!is_array($parts) || isset($parts['scheme']) || isset($parts['host'])) {
-            // absolute Adressen nur, wenn sie aufs Backend zeigen – die Palette liefert relative
+            // absolute URLs only if they point to the backend – the palette sends relative ones
             if (!is_array($parts) || !isset($parts['path']) || !str_ends_with($parts['path'], '/redaxo/index.php')) {
                 return null;
             }

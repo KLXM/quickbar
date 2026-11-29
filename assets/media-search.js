@@ -1,10 +1,9 @@
 /**
- * Quickbar – Live-Suche im Medienpool und in der Linkmap.
+ * Quickbar – live search in the media pool and the linkmap.
  *
- * Das Suchfeld des Medienpools (#be_search-media-name mit data-qn-media) zeigt beim Tippen Treffer, ohne Eingabe die
- * zuletzt bearbeiteten Medien. Im Auswahl-Modus (Overlay eines Medienfelds) hat jeder Treffer „übernehmen“ – ein
- * Knopf mit data-rex-pick, den das Overlay des Cores selbst verarbeitet. Funktioniert auch in Inhalten, die das
- * Overlay nachlädt (rex:ready).
+ * The media pool search field (#be_search-media-name with data-qn-media) shows results while typing, without input
+ * the recently edited media. In picker mode (overlay of a media field) every result has "select" – a button with
+ * data-rex-pick that the core overlay handles itself. Also works in content the overlay loads later (rex:ready).
  */
 (() => {
     'use strict';
@@ -50,7 +49,7 @@
         const t = cfg.i18n;
         const id = 'qn-media-' + (++counter);
 
-        // im Element <search> des Medienpools, damit Klicks im Overlay des Cores ankommen
+        // inside the media pool's <search> element so that clicks reach the core overlay
         const panel = el('div', { class: 'qn-media-panel', id, popover: 'manual' });
         const list = el('div', { class: 'qn-media-list', role: 'listbox', id: id + '-list', 'aria-label': t.results });
         panel.append(list);
@@ -66,7 +65,7 @@
             const r = input.closest('.rex-input-group')?.getBoundingClientRect() ?? input.getBoundingClientRect();
             const width = Math.max(r.width, Math.min(420, window.innerWidth - 16));
             const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, kein style-Attribut im Markup (CSP)
+            // CSSOM, no style attribute in the markup (CSP)
             panel.style.top = Math.round(r.bottom + 4) + 'px';
             panel.style.left = Math.round(left) + 'px';
             panel.style.width = Math.round(width) + 'px';
@@ -113,8 +112,8 @@
                 const thumb = item.thumbnail
                     ? el('img', { src: item.thumbnail, alt: '', loading: 'lazy', decoding: 'async' })
                     : el('i', { class: item.icon || 'rex-icon rex-icon-media', 'aria-hidden': 'true' });
-                // wie in der Palette: die Option ist der Link selbst, „übernehmen“ daneben ist für Screenreader
-                // ausgeblendet – ↵ übernimmt im Auswahl-Modus
+                // as in the palette: the option is the link itself, "select" next to it is hidden from screen
+                // readers – ↵ selects in picker mode
                 const row = el('div', { class: 'qn-media-row', role: 'none' },
                     el('a', { class: 'qn-media-link', href: item.url, tabindex: '-1', role: 'option', id: id + '-o' + i, 'aria-selected': 'false' },
                         el('span', { class: 'qn-media-thumb' }, thumb),
@@ -166,7 +165,7 @@
                     render(await res.json(), term);
                 }
             } catch {
-                // abgebrochen oder nicht erreichbar – die normale Suche bleibt
+                // aborted or unreachable – the regular search remains
             }
         };
 
@@ -178,7 +177,7 @@
         input.addEventListener('focus', () => schedule(0));
         input.addEventListener('input', () => schedule());
         input.addEventListener('blur', () => {
-            // Klick in die Liste abwarten
+            // wait for a click in the list
             setTimeout(() => {
                 if (!panel.contains(document.activeElement)) {
                     close();
@@ -198,7 +197,7 @@
                     select((active + step + rows.length) % rows.length);
                 }
             } else if (e.key === 'Enter' && isOpen && rows[active]) {
-                // gewählter Treffer: übernehmen (Auswahl-Modus) bzw. öffnen; sonst normale Suche
+                // chosen result: select (picker mode) or open; otherwise regular search
                 e.preventDefault();
                 const row = rows[active];
                 (row.querySelector('.qn-media-pick') || row.querySelector('.qn-media-link')).click();
@@ -209,18 +208,18 @@
                 close();
             }
         });
-        // Liste schließen, wenn darin gewählt wurde
+        // close the list once something was chosen in it
         list.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) {
                 setTimeout(close, 0);
             }
         });
-        list.addEventListener('pointerdown', (e) => e.preventDefault()); // Fokus bleibt im Feld
+        list.addEventListener('pointerdown', (e) => e.preventDefault()); // focus stays in the field
         window.addEventListener('resize', () => panel.matches(':popover-open') && place());
         input.closest('.rex-overlay-body, .rex-main')?.addEventListener('scroll', () => panel.matches(':popover-open') && place(), { passive: true });
     };
 
-    // Blättern in der Detailansicht: ← / → – nicht beim Tippen, im Overlay das oberste
+    // paging in the detail view: ← / → – not while typing, in overlays the topmost one
     document.addEventListener('keydown', (e) => {
         if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) {
             return;
@@ -236,7 +235,7 @@
         }
     });
 
-    // Medienpool (Suchfeld des Cores) und Linkmap (eigenes Suchfeld) – gleiche Live-Suche, andere API
+    // media pool (core search field) and linkmap (own search field) – same live search, different API
     const scan = (root = document) => root.querySelectorAll?.('input[data-qn-media]').forEach(init);
 
     scan();

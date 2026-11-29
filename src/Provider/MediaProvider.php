@@ -3,7 +3,7 @@
 namespace Klxm\Quickbar\Provider;
 
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Media\MediaFinder;
 use Klxm\Quickbar\Provider;
@@ -17,8 +17,8 @@ use Redaxo\Core\Translation\I18n;
 
 use function implode;
 
-/** Dateien im Medienpool – nach Dateiname oder Titel, ohne Eingabe die neuesten */
-#[AsProvider('media', priority: 80, prefix: 'm')]
+/** Files in the media pool – by file name or title, without input the newest */
+#[AsQuickbarProvider('media', priority: 80, prefix: 'm')]
 final class MediaProvider implements Provider
 {
     #[Override]
@@ -30,13 +30,13 @@ final class MediaProvider implements Provider
     #[Override]
     public function search(Query $query): iterable
     {
-        // ohne Eingabe nur, wenn gezielt im Medienpool gesucht wird („m:“)
+        // without input only when explicitly searching the media pool ("m:")
         if ($query->isEmpty() && !$query->scoped) {
             return;
         }
         $term = $query->isEmpty() ? '' : $query->words[0];
 
-        // Medienkategorien – führen zur Liste im Medienpool
+        // media categories – lead to the list in the media pool
         if (!$query->isEmpty() && MediaFinder::allowed($query->user)) {
             yield from $this->categories($query);
         }

@@ -15,11 +15,11 @@ use function array_reverse;
 use function in_array;
 
 /**
- * Favoriten (POST):
- *  - mit `url`, `title`, `meta`, `icon`: Favorit umschalten
- *  - mit `current`: nur die Liste, dazu ob diese Adresse (die Seite des Stern-Knopfs) ein Favorit ist
+ * Favorites (POST):
+ *  - with `url`, `title`, `meta`, `icon`: toggle the favorite
+ *  - with `current`: only the list, plus whether this URL (the page of the star button) is a favorite
  *
- * Antwort {favorite: bool, current: bool, favorites: [{url, title, meta, icon}]} – neueste zuerst.
+ * Response {favorite: bool, current: bool, favorites: [{url, title, meta, icon}]} – newest first.
  */
 #[AsApiFunction('quickbar_favorite')]
 final class FavoriteApi extends ApiFunction

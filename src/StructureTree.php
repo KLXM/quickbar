@@ -22,22 +22,22 @@ use function in_array;
 use function trim;
 
 /**
- * Strukturbaum für den Knopf neben der Suche: Kategorien und Artikel einer Ebene, nach den Rechten des Benutzers.
+ * Structure tree for the button next to the search: categories and articles of one level, by user permissions.
  *
- * Wer nicht die ganze Struktur darf, sieht auf oberster Ebene seine Mountpoints.
+ * Users without access to the whole structure see their mount points at the top level.
  */
 final readonly class StructureTree
 {
-    /** @phpstan-ignore property.unusedType (für Benutzer ohne Struktur-Rechte vorgesehen) */
+    /** @phpstan-ignore property.unusedType (intended for users without structure permissions) */
     private ?StructurePermission $perm;
 
-    /** @var list<int> Einstiegskategorien anderer Domains (ausgeblendet) */
+    /** @var list<int> root categories of other domains (hidden) */
     private array $exclude;
 
     public function __construct(
         private User $user,
         private int $languageId,
-        /** nur diese Domain (null = ganze Struktur) */
+        /** only this domain (null = whole structure) */
         private ?Domain $domain = null,
     ) {
         $perm = $user->getComplexPerm('structure');
@@ -53,7 +53,7 @@ final readonly class StructureTree
     }
 
     /**
-     * Sprachen, die der Benutzer bearbeiten darf.
+     * Languages the user may edit.
      *
      * @return list<Language>
      */
@@ -68,10 +68,10 @@ final readonly class StructureTree
     }
 
     /**
-     * Knoten einer Ebene (0 = oberste); entlang $open (IDs von Kategorien) gleich mit den Kindern.
+     * Nodes of one level (0 = top); along $open (category IDs) including their children.
      *
-     * Mit $filter nur die Knoten aus $filter['show'] – Kategorien aus $filter['open'] aufgeklappt, Knoten aus
-     * $filter['match'] markiert (Suche, {@see search()}).
+     * With $filter only the nodes in $filter['show'] – categories in $filter['open'] expanded, nodes in
+     * $filter['match'] highlighted (search, {@see search()}).
      *
      * @param list<int> $open
      * @param array{show: array<int, true>, open: array<int, true>, match: array<int, true>}|null $filter
@@ -80,7 +80,7 @@ final readonly class StructureTree
     public function level(int $categoryId, array $open = [], ?array $filter = null): array
     {
         if (0 === $categoryId && $this->domain && 0 !== $this->domain->mountId) {
-            // Domain mit eigener Einstiegskategorie: deren Inhalt ist die oberste Ebene
+            // domain with its own root category: its content is the top level
             [$categories, $articles] = $this->domainRoot($this->domain->mountId);
         } elseif (0 === $categoryId) {
             $categories = $this->rootCategories();
@@ -128,7 +128,7 @@ final readonly class StructureTree
     }
 
     /**
-     * Baum nur mit den Treffern für $term (Name oder ID) und ihren übergeordneten Kategorien, aufgeklappt.
+     * Tree with only the matches for $term (name or ID) and their parent categories, expanded.
      *
      * @return array{items: list<array<string, mixed>>, count: int}
      */
@@ -178,7 +178,7 @@ final readonly class StructureTree
     }
 
     /**
-     * Inhalt der Einstiegskategorie einer Domain – wer sie nicht darf, sieht seine Mountpoints darin.
+     * Content of a domain's root category – users without access see their mount points inside it.
      *
      * @return array{list<Category>, list<Article>}
      */
@@ -198,7 +198,7 @@ final readonly class StructureTree
         )), []];
     }
 
-    /** Gehört die Seite zur gewählten Domain? */
+    /** Does the page belong to the selected domain? */
     private function inDomain(Article $article): bool
     {
         if (!$this->domain) {
@@ -224,7 +224,7 @@ final readonly class StructureTree
             return Category::getRootCategories(false, $this->languageId);
         }
 
-        // Mountpoints in der gewählten Sprache
+        // mount points in the selected language
         return array_values(array_filter(array_map(
             fn (Category $c) => Category::get($c->id, $this->languageId),
             null !== $this->perm ? $this->perm->getMountpointCategories() : [],

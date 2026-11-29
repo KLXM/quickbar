@@ -20,19 +20,19 @@ use function trim;
 
 use const PREG_SPLIT_NO_EMPTY;
 
-/** Eingabe in der Befehlspalette, wie sie eine {@see Provider}-Quelle bekommt */
+/** Command palette input as passed to a {@see Provider} source */
 final readonly class Query
 {
-    /** @var list<string> Suchwörter, klein geschrieben */
+    /** @var list<string> search terms, lowercase */
     public array $words;
 
     public function __construct(
-        /** Eingabe ohne Kürzel („m: logo“ → „logo“) */
+        /** Input without prefix ("m: logo" → "logo") */
         public string $term,
         public User $user,
-        /** Höchstzahl Treffer dieser Gruppe */
+        /** Maximum number of results for this group */
         public int $limit,
-        /** Nur in dieser Quelle gesucht (per Kürzel) */
+        /** Searching only this source (via prefix) */
         public bool $scoped = false,
     ) {
         $this->words = preg_split('/\s+/u', mb_strtolower(trim($term)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -43,13 +43,13 @@ final readonly class Query
         return [] === $this->words;
     }
 
-    /** Die Eingabe ist eine Zahl (z. B. die ID eines Artikels) */
+    /** The input is a number (e.g. an article ID) */
     public function isId(): bool
     {
         return 1 === count($this->words) && ctype_digit($this->words[0]);
     }
 
-    /** Muster für SQL LIKE: '%eingabe%' (mit maskierten Platzhaltern), bei mehreren Wörtern nur das längste */
+    /** Pattern for SQL LIKE: '%input%' (wildcards escaped); with several terms only the longest */
     public function like(): string
     {
         $longest = '';
@@ -63,8 +63,8 @@ final readonly class Query
     }
 
     /**
-     * Relevanz eines Treffers, 0 = passt nicht. Alle Suchwörter müssen in einem der Texte vorkommen; der erste Text
-     * (meist der Titel) zählt am meisten: gleich > beginnt mit > Wortanfang > enthalten.
+     * Relevance of a result, 0 = no match. All search terms must occur in one of the texts; the first text
+     * (usually the title) weighs most: equal > starts with > word start > contains.
      */
     public function score(?string $title, ?string ...$more): int
     {
@@ -96,7 +96,7 @@ final readonly class Query
             $score += 40;
         }
 
-        // kürzere Titel bei gleicher Güte zuerst
+        // shorter titles first on equal score
         return $score * 100 + max(0, 99 - mb_strlen($title));
     }
 }

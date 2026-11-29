@@ -1,12 +1,12 @@
 ---
 name: quickbar-quelle
-description: Eigene Suchquelle für die Quickbar-Befehlspalette anlegen (Provider mit #[AsProvider]), etwa für Datensätze eines AddOns oder Projekts. Verwenden, wenn eigene Inhalte über ⌘K / Strg+K auffindbar sein sollen.
+description: Eigene Suchquelle für die Quickbar-Befehlspalette anlegen (Provider mit #[AsQuickbarProvider]), etwa für Datensätze eines AddOns oder Projekts. Verwenden, wenn eigene Inhalte über ⌘K / Strg+K auffindbar sein sollen.
 ---
 
 # Eigene Quelle für die Befehlspalette
 
 Eine Quelle ist eine Gruppe in der Ergebnisliste. Die Klasse implementiert `Klxm\Quickbar\Provider`, trägt
-`#[AsProvider]` und wird von der `ClassDiscovery` des Cores gefunden (Projekt `src/` oder AddOn). Konstruktor ohne
+`#[AsQuickbarProvider]` und wird von der `ClassDiscovery` des Cores gefunden (Projekt `src/` oder AddOn). Konstruktor ohne
 Pflichtargumente.
 
 ## Schritte
@@ -22,14 +22,14 @@ Pflichtargumente.
 namespace Project\Quickbar;
 
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
 use Redaxo\Core\Filesystem\Url;
 use Redaxo\Core\Translation\I18n;
 
-#[AsProvider('news', priority: 40, prefix: 'n')]
+#[AsQuickbarProvider('news', priority: 40, prefix: 'n')]
 final class NewsProvider implements Provider
 {
     public function label(?Query $query = null): string

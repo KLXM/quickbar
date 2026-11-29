@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-11-29
+
+- Bricht: Attribut heißt jetzt `#[AsQuickbarProvider]` (statt `#[AsProvider]`) – eigene Quellen anpassen, danach `bin/console cache:clear`
+- Kommentare im Code (PHP, JS, CSS) englisch
+
 ## 1.0.0-beta.1 – 2026-11-18
 
 Neuentwicklung von quick_navigation für REDAXO 6 als eigenes KLXM-AddOn „Quickbar“ (klxm/quickbar). quick_navigation für REDAXO 5 bleibt bei Friends Of REDAXO.

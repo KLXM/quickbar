@@ -2,17 +2,17 @@
 
 namespace Klxm\Quickbar\Domain;
 
-/** Eine Domain der Website, wie sie der Strukturbaum zeigt – eingetragen per {@see \\Klxm\\Quickbar\\ExtensionPoint\\QuickbarDomains} */
+/** A website domain as shown in the structure tree – added via {@see \\Klxm\\Quickbar\\ExtensionPoint\\QuickbarDomains} */
 final readonly class Domain
 {
     public function __construct(
-        /** eindeutig, z. B. der Host */
+        /** unique, e.g. the host */
         public string $key,
-        /** Anzeige, z. B. „example.com“ */
+        /** display name, e.g. "example.com" */
         public string $label,
-        /** Kategorie, in der die Domain beginnt (0 = ganze Struktur) */
+        /** category where the domain starts (0 = whole structure) */
         public int $mountId = 0,
-        /** Adresse der Startseite */
+        /** URL of the start page */
         public ?string $url = null,
     ) {}
 

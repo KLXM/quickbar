@@ -9,7 +9,7 @@ use function array_search;
 use function count;
 use function in_array;
 
-/** Domains, die AddOns per {@see QuickbarDomains} eintragen */
+/** Domains that addons add via {@see QuickbarDomains} */
 final class Domains
 {
     /** @var array<string, Domain>|null */
@@ -31,7 +31,7 @@ final class Domains
         return self::$all;
     }
 
-    /** Erst ab zwei Domains lohnt die Unterscheidung */
+    /** Distinguishing only pays off with two or more domains */
     public static function multiple(): bool
     {
         return count(self::all()) > 1;
@@ -43,9 +43,9 @@ final class Domains
     }
 
     /**
-     * Domain einer Seite: die mit der tiefsten Einstiegskategorie im Pfad (bzw. die der ganzen Struktur).
+     * Domain of a page: the one with the deepest root category in the path (or the one for the whole structure).
      *
-     * @param list<int> $path Kategorien über der Seite, mit der Seite selbst
+     * @param list<int> $path categories above the page, including the page itself
      */
     public static function forPath(array $path): ?Domain
     {
@@ -70,7 +70,7 @@ final class Domains
     }
 
     /**
-     * Einstiegskategorien der anderen Domains – im Baum einer Domain ab Hauptebene ausgeblendet.
+     * Root categories of the other domains – hidden from the top level down in a domain's tree.
      *
      * @return list<int>
      */

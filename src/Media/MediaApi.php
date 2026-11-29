@@ -22,9 +22,9 @@ use function mb_substr;
 use function trim;
 
 /**
- * Live-Suche im Medienpool (nur lesend): ?rex-api-call=quickbar_media&q=…&types=jpg,png&picker=single.
+ * Live search in the media pool (read-only): ?rex-api-call=quickbar_media&q=…&types=jpg,png&picker=single.
  *
- * Ohne q die zuletzt bearbeiteten Medien. Mit picker liefert jeder Treffer den Dateinamen zum Übernehmen.
+ * Without q the recently edited media. With picker every result carries the file name to select.
  */
 #[AsApiFunction('quickbar_media')]
 final class MediaApi extends ApiFunction
@@ -38,7 +38,7 @@ final class MediaApi extends ApiFunction
         $picker = Request::get('picker', 'string', '');
         $picker = in_array($picker, ['single', 'multiple'], true) ? $picker : '';
 
-        // Parameter, mit denen der Medienpool im Auswahl-Modus bleibt
+        // parameters that keep the media pool in picker mode
         $args = array_filter([
             'types' => $types ? implode(',', $types) : null,
             'picker' => $picker ?: null,

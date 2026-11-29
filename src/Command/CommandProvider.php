@@ -2,7 +2,7 @@
 
 namespace Klxm\Quickbar\Command;
 
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\ExtensionPoint\QuickbarCommands;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Media\MediaFinder;
@@ -20,10 +20,10 @@ use Redaxo\Core\Security\CsrfToken;
 use Redaxo\Core\Translation\I18n;
 
 /**
- * Befehle: Neues anlegen und Aufgaben für Admins – mit „>“ alle, sonst nur passende in der normalen Suche.
- * Weitere Befehle per {@see QuickbarCommands}.
+ * Commands: create new items and admin tasks – all with ">", otherwise only matching ones in the regular search.
+ * More commands via {@see QuickbarCommands}.
  */
-#[AsProvider('commands', priority: 95, prefix: '>')]
+#[AsQuickbarProvider('commands', priority: 95, prefix: '>')]
 final class CommandProvider implements Provider
 {
     #[Override]
@@ -61,10 +61,10 @@ final class CommandProvider implements Provider
         $user = $query->user;
         $msg = I18n::msg(...);
 
-        // die Seite, auf der die Palette geöffnet wurde, als Favorit merken (erledigt das Skript)
+        // save the page the palette was opened on as a favorite (handled by the script)
         $list = [new Item($msg('quickbar_cmd_favorite'), '#qn-favorite-page', $msg('quickbar_group_favorites'), 'rex-icon fa-solid fa-star')];
 
-        // Struktur: in der Kategorie, in der man gerade ist (sonst Hauptebene)
+        // structure: in the current category (otherwise top level)
         $perm = $user->getComplexPerm('structure');
         $languageId = Request::get('qn_language', 'int', 0) ?: Language::getStartId();
         $categoryId = Request::get('qn_category', 'int', 0);
@@ -79,12 +79,12 @@ final class CommandProvider implements Provider
             $list[] = new Item($msg('quickbar_cmd_category', $where), Url::backendPage('structure', ['category_id' => $categoryId, 'language' => $languageId, 'function' => 'add_cat']), $msg('quickbar_cmd_new'), 'rex-icon rex-icon-add-category');
         }
 
-        // Medienpool
+        // media pool
         if (MediaFinder::allowed($user)) {
             $list[] = new Item($msg('quickbar_cmd_upload'), Url::backendPage('mediapool/upload'), $msg('quickbar_group_media'), 'rex-icon rex-icon-add-media');
         }
 
-        // YForm: neuer Datensatz je Tabelle mit Bearbeitungsrecht, für Admins der Designer
+        // YForm: new record per table with edit permission, the designer for admins
         foreach (YFormTables::visible($user) as $table) {
             if (YFormTables::canEdit($table, $user)) {
                 $list[] = new Item($msg('quickbar_cmd_record', $table->label()), YFormTables::url($table, ['func' => 'add']), $msg('quickbar_group_yform'), YFormTables::icon($table));
@@ -94,7 +94,7 @@ final class CommandProvider implements Provider
             }
         }
 
-        // Admins
+        // admins
         if ($user->admin) {
             $list[] = new Item($msg('quickbar_cmd_user'), Url::backendPage('users/users', ['func' => 'add']), $msg('quickbar_group_users'), 'rex-icon rex-icon-add-user');
             $list[] = new Item($msg('quickbar_cmd_cache'), Url::backendPage('system/settings', ['func' => 'generate'] + CsrfToken::factory('system')->getUrlParams()), $msg('quickbar_cmd_cache_meta'), 'rex-icon rex-icon-delete');

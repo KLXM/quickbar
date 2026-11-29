@@ -3,7 +3,7 @@
 namespace Klxm\Quickbar\YForm;
 
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
@@ -18,13 +18,13 @@ use function implode;
 use function is_scalar;
 
 /**
- * YForm-Datensätze – Textfelder aller Tabellen, die der Benutzer sehen darf, oder die ID. Ohne Eingabe (nur mit „y:“)
- * die neuesten Datensätze je Tabelle.
+ * YForm records – text fields of all tables the user may see, or the ID. Without input (only with "y:")
+ * the newest records per table.
  */
-#[AsProvider('yform', priority: 60, prefix: 'y')]
+#[AsQuickbarProvider('yform', priority: 60, prefix: 'y')]
 final class YFormProvider implements Provider
 {
-    /** Treffer je Tabelle */
+    /** Results per table */
     private const int PER_TABLE = 8;
 
     #[Override]
@@ -61,7 +61,7 @@ final class YFormProvider implements Provider
         if (!$columns && !$query->isId()) {
             return [];
         }
-        // jedes Suchwort muss in einer der Textspalten vorkommen
+        // every search term must occur in one of the text columns
         foreach ($query->words as $word) {
             $like = '%' . addcslashes($word, '%_\\') . '%';
             $id = $query->isId() ? (int) $word : null;
@@ -81,7 +81,7 @@ final class YFormProvider implements Provider
     private function item(Table $table, Record $record, Query $query): ?Item
     {
         $title = $table->recordLabel($record);
-        // für die Relevanz alle Texte des Datensatzes
+        // all texts of the record for relevance
         $texts = [];
         foreach (YFormTables::textColumns($table) as $column) {
             $value = $record->get($column);

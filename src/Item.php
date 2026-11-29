@@ -4,25 +4,25 @@ namespace Klxm\Quickbar;
 
 use function array_map;
 
-/** Ein Treffer in der Befehlspalette */
+/** A result in the command palette */
 final class Item
 {
     /** @param list<Action> $actions */
     public function __construct(
         public string $title,
         public string $url,
-        /** Zweite Zeile, z. B. der Pfad „Über uns › Team“ */
+        /** Second line, e.g. the path "About us › Team" */
         public ?string $meta = null,
-        /** Icon-Klassen, z. B. 'rex-icon rex-icon-article' */
+        /** Icon classes, e.g. 'rex-icon rex-icon-article' */
         public ?string $icon = null,
-        /** Kurzer Hinweis rechts, z. B. „offline“ oder der Sprachcode */
+        /** Short hint on the right, e.g. "offline" or the language code */
         public ?string $badge = null,
         public array $actions = [],
-        /** In neuem Tab öffnen */
+        /** Open in a new tab */
         public bool $external = false,
-        /** Vorschaubild statt Icon */
+        /** Thumbnail instead of icon */
         public ?string $thumbnail = null,
-        /** Relevanz innerhalb der Gruppe (höher zuerst), siehe Query::score() */
+        /** Relevance within the group (higher first), see Query::score() */
         public int $score = 0,
     ) {}
 

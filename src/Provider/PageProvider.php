@@ -2,7 +2,7 @@
 
 namespace Klxm\Quickbar\Provider;
 
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
@@ -17,11 +17,11 @@ use function in_array;
 use function strip_tags;
 use function trim;
 
-/** Backend-Seiten und Unterseiten, die der Benutzer öffnen darf */
-#[AsProvider('pages', priority: 100, prefix: 'p')]
+/** Backend pages and subpages the user may open */
+#[AsQuickbarProvider('pages', priority: 100, prefix: 'p')]
 final class PageProvider implements Provider
 {
-    /** Seiten, die in der Suche nichts verloren haben */
+    /** Pages that do not belong in the search */
     private const array SKIP = ['login', 'credits', 'content', 'linkmap', 'mediapool/media_popup'];
 
     #[Override]
@@ -36,7 +36,7 @@ final class PageProvider implements Provider
         if ($query->isEmpty() && !$query->scoped) {
             return [];
         }
-        // eine Seite mit Unterseiten führt zur ersten Unterseite – gleiche Adresse nur einmal, der bessere Treffer zählt
+        // a page with subpages leads to the first subpage – each URL only once, the better match wins
         $items = [];
         foreach (Controller::getPages() as $page) {
             foreach ($this->walk($page, $query, [], null) as $item) {
@@ -50,7 +50,7 @@ final class PageProvider implements Provider
     }
 
     /**
-     * @param list<string> $trail Titel der übergeordneten Seiten
+     * @param list<string> $trail titles of the parent pages
      * @return iterable<Item>
      */
     private function walk(Page $page, Query $query, array $trail, ?string $icon): iterable

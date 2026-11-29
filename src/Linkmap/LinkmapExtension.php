@@ -18,8 +18,8 @@ use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_UNICODE;
 
 /**
- * Linkmap: Suchfeld mit Live-Suche über der Kategorie-Navigation (Artikel nach Name oder ID, ohne Eingabe die zuletzt
- * bearbeiteten, im Auswahl-Modus mit „übernehmen“) – dieselbe Oberfläche wie im Medienpool (assets/media-search.js).
+ * Linkmap: search field with live search above the category navigation (articles by name or ID, without input the
+ * recently edited ones, "select" in picker mode) – the same UI as in the media pool (assets/media-search.js).
  */
 final class LinkmapExtension
 {

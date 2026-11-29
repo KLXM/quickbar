@@ -13,7 +13,7 @@ use Yakamara\YForm\Table\Tables;
 
 use function class_exists;
 
-/** YForm-Tabellen, die ein Benutzer sehen darf – nur, wenn YForm installiert ist */
+/** YForm tables a user may see – only if YForm is installed */
 final class YFormTables
 {
     public static function available(): bool
@@ -42,7 +42,7 @@ final class YFormTables
         return Access::canEdit($table, $user);
     }
 
-    /** Icon-Klassen einer Tabelle */
+    /** Icon classes of a table */
     public static function icon(Table $table): string
     {
         return 'rex-icon ' . $table->icon();
@@ -55,7 +55,7 @@ final class YFormTables
     }
 
     /**
-     * Spalten der Textfelder (Text, Textarea …) – ohne Passwörter.
+     * Columns of text fields (text, textarea …) – without passwords.
      *
      * @return list<string>
      */

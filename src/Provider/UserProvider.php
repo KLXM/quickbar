@@ -2,7 +2,7 @@
 
 namespace Klxm\Quickbar\Provider;
 
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
@@ -11,8 +11,8 @@ use Redaxo\Core\Database\Sql;
 use Redaxo\Core\Filesystem\Url;
 use Redaxo\Core\Translation\I18n;
 
-/** Benutzer – nur mit dem Recht auf die Benutzerverwaltung; Administratoren nur für Administratoren */
-#[AsProvider('users', priority: 50, prefix: 'u')]
+/** Users – only with the user management permission; administrators only for administrators */
+#[AsQuickbarProvider('users', priority: 50, prefix: 'u')]
 final class UserProvider implements Provider
 {
     #[Override]

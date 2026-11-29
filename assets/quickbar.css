@@ -1,12 +1,12 @@
-/* Quickbar – Suchknopf in der Kopfleiste und Befehlspalette. Farben aus den Tokens des Cores (hell/dunkel). */
+/* Quickbar – search button in the top bar and command palette. Colors from the core tokens (light/dark). */
 
-/* Kopfleiste ------------------------------------------------------------------------------------------------- */
+/* Top bar ---------------------------------------------------------------------------------------------------- */
 
 .rex-topbar:has(.qn-slot) .rex-topbar-meta {
     flex: 0 0 auto;
 }
 
-/* rechts vor der Meta-Navigation – links steht der (absolut gesetzte) Name der Instanz */
+/* on the right before the meta navigation – the (absolutely positioned) instance name sits on the left */
 .qn-slot {
     display: flex;
     flex: 1 1 auto;
@@ -15,7 +15,7 @@
     padding-inline: 24px 20px;
 }
 
-/* zwei Symbol-Knöpfe: Suche (Palette, ⌘K) und Strukturbaum */
+/* two icon buttons: search (palette, ⌘K) and structure tree */
 .qn-trigger,
 .qn-fav-trigger,
 .qn-tree-trigger,
@@ -48,7 +48,7 @@
     gap: 6px;
 }
 
-/* schmal: neben dem Menü-Knopf der Navigation */
+/* narrow: next to the navigation menu button */
 @media (max-width: 991px) {
     .qn-slot {
         flex: 0 0 auto;
@@ -92,7 +92,7 @@
         background: var(--rex-color-backdrop);
     }
 
-    /* sanft einblenden */
+    /* fade in gently */
     opacity: 1;
     translate: 0 0;
     transition: opacity 140ms var(--rex-ease-out), translate 140ms var(--rex-ease-out), overlay 140ms allow-discrete, display 140ms allow-discrete;
@@ -137,7 +137,7 @@
     }
 }
 
-/* Suchfeld */
+/* Search field */
 .qn-head {
     position: relative;
     display: flex;
@@ -188,7 +188,7 @@
     }
 }
 
-/* Ladeanzeige: dünner Balken unter dem Suchfeld */
+/* Loading indicator: thin bar below the search field */
 .qn-spinner {
     position: absolute;
     inset: auto 0 -1px;
@@ -209,7 +209,7 @@
     to { background-position: 140% 0; }
 }
 
-/* Trefferliste */
+/* Result list */
 .qn-list {
     flex: 1 1 auto;
     padding: 0 0 6px;
@@ -367,7 +367,7 @@
     white-space: nowrap;
 }
 
-/* Zusatzaktionen: am aktiven Treffer und beim Überfahren */
+/* Additional actions: on the active result and on hover */
 .qn-actions {
     display: flex;
     flex: none;
@@ -424,7 +424,7 @@
     }
 }
 
-/* Fuß: Tastenhinweise und Kürzel */
+/* Footer: key hints and prefixes */
 .qn-footer {
     display: flex;
     flex-wrap: wrap;
@@ -465,7 +465,7 @@
     }
 }
 
-/* Strukturbaum -------------------------------------------------------------------------------------------------- */
+/* Structure tree ------------------------------------------------------------------------------------------------ */
 
 .qn-tree-panel {
     position: fixed;
@@ -583,7 +583,7 @@
 .qn-tree-item {
     outline: none;
 
-    /* Tastaturfokus wie im Dropdown des Cores: graue Fläche, wie beim Überfahren */
+    /* keyboard focus as in the core dropdown: gray background, as on hover */
     &:focus-visible > .qn-node:not(.is-current) {
         background: var(--rex-color-surface-strong);
     }
@@ -625,7 +625,7 @@
         text-align: center;
     }
 
-    /* offline: gedämpfte Farbe statt Transparenz (Kontrast bleibt ausreichend) */
+    /* offline: muted color instead of transparency (contrast stays sufficient) */
     &.is-offline > .rex-icon,
     &.is-offline .qn-node-link {
         color: var(--rex-color-text-muted);
@@ -750,7 +750,7 @@
     color: var(--rex-color-on-accent);
 }
 
-/* Medienpool: Live-Suche ----------------------------------------------------------------------------------------- */
+/* Media pool: live search ---------------------------------------------------------------------------------------- */
 
 .qn-media-panel {
     position: fixed;
@@ -871,7 +871,7 @@
     color: var(--rex-color-text-muted);
 }
 
-/* Suche im Strukturbaum */
+/* Search in the structure tree */
 .qn-tree-search {
     position: relative;
     display: flex;
@@ -916,7 +916,7 @@
     }
 }
 
-/* Domain-Auswahl im Kopf des Baums (Select-Komponente des Cores) */
+/* Domain selection in the tree header (core select component) */
 .qn-tree-domain {
     flex: 1 1 auto;
     min-inline-size: 0;
@@ -929,7 +929,7 @@
     }
 }
 
-/* Medienpool: Blättern in der Detailansicht */
+/* Media pool: paging in the detail view */
 .qn-media-tools {
     display: flex;
     flex-wrap: wrap;
@@ -961,7 +961,7 @@
     text-align: center;
 }
 
-/* Vorschau des Nachbarn beim Überfahren */
+/* Preview of the neighbor on hover */
 .qn-media-peek {
     position: absolute;
     inset: calc(100% + 6px) auto auto 50%;
@@ -1014,7 +1014,7 @@
     }
 }
 
-/* YForm-Tabellen */
+/* YForm tables */
 .qn-yform-list {
     margin: 0;
     padding: 0;
@@ -1117,14 +1117,14 @@
     }
 }
 
-/* Aktionen auf der blauen Zeile der aktuellen Seite im Baum */
+/* Actions on the blue row of the current page in the tree */
 .qn-node.is-current .qn-action:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--rex-color-on-accent) 22%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rex-color-on-accent) 70%, transparent);
     color: var(--rex-color-on-accent);
 }
 
-/* Auswahl der Quelle neben dem Suchfeld (Dropdown des Cores) – schlicht, wie ein Teil des Suchkopfs */
+/* Source selection next to the search field (core dropdown) – plain, like part of the search header */
 .qn-scope {
     flex: none;
     padding-inline-end: 10px;
@@ -1206,12 +1206,12 @@
     }
 }
 
-/* Platz für die offene Liste, auch wenn es kaum Treffer gibt (das Panel schneidet ab) */
+/* Room for the open list, even with few results (the panel clips) */
 .qn-panel:has(.qn-scope.open) {
     min-block-size: min(420px, 76vh);
 }
 
-/* Favoriten: Stern am Treffer – gesetzt immer sichtbar, sonst beim Überfahren bzw. am aktiven Treffer */
+/* Favorites: star on the result – always visible when set, otherwise on hover or on the active result */
 .qn-fav {
     display: grid;
     flex: none;
@@ -1257,7 +1257,7 @@
     }
 }
 
-/* Favoriten: Stern-Knopf in der Kopfleiste und Panel */
+/* Favorites: star button in the top bar and panel */
 .qn-fav-trigger.is-on .rex-icon {
     color: var(--rex-color-warning);
 }
@@ -1338,13 +1338,13 @@
     display: none;
 }
 
-/* Linkmap: Suchfeld über der Kategorie-Navigation */
+/* Linkmap: search field above the category navigation */
 .qn-linkmap-search {
     display: block;
     margin-block-end: 15px;
 }
 
-/* Kontrast: Köpfe der Panels hell, Links darauf lesbar; Zeilen beim Überfahren in Textfarbe */
+/* Contrast: light panel headers with readable links; rows on hover in text color */
 .qn-tree-head,
 .qn-fav-head {
     background: var(--rex-color-surface-subtle);

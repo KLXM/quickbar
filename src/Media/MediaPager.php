@@ -24,8 +24,8 @@ use function strtolower;
 use function trim;
 
 /**
- * Blättern in der Detailansicht eines Mediums: voriges/nächstes Medium in der Reihenfolge der Liste (Kategorie,
- * erlaubte Dateitypen, Sortierung). ← und → blättern ebenfalls (assets/media-search.js).
+ * Paging in the detail view of a medium: previous/next medium in list order (category, allowed file types,
+ * sorting). ← and → page as well (assets/media-search.js).
  */
 final class MediaPager
 {
@@ -43,7 +43,7 @@ final class MediaPager
             return '';
         }
 
-        // dieselbe Auswahl wie die Liste
+        // same selection as the list
         $types = array_filter(array_map(static fn (string $t) => strtolower(trim($t)), explode(',', Request::request('types', 'string', ''))));
         $where = 'm.category_id <=> ?';
         $params = [$category ?: null];

@@ -13,7 +13,7 @@ final class QueryTest extends TestCase
 {
     private static function query(string $term, bool $scoped = false): Query
     {
-        // score() und Co. brauchen den Benutzer nicht – ein leeres Objekt genügt
+        // score() and friends do not need the user – an empty object is enough
         $user = new ReflectionClass(User::class)->newInstanceWithoutConstructor();
 
         return new Query($term, $user, 6, $scoped);
@@ -58,7 +58,7 @@ final class QueryTest extends TestCase
         $query = self::query('neue zeiten');
         self::assertGreaterThan(0, $query->score('Neue Öffnungszeiten'));
         self::assertSame(0, $query->score('Neue Projekte'));
-        // auch in weiteren Texten (z. B. dem Pfad) zählt ein Wort als gefunden
+        // a term also counts as found in further texts (e.g. the path)
         self::assertGreaterThan(0, $query->score('Neue Projekte', 'Ältere Zeiten'));
     }
 

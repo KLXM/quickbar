@@ -22,8 +22,8 @@ use function array_column;
 use function array_map;
 
 /**
- * Jede Quelle liefert nur, was der Benutzer öffnen darf – der Redakteur hat Rechte nur auf Kategorie A, Medienkategorie A
- * und keine Benutzerverwaltung, der Admin auf alles.
+ * Every source returns only what the user may open – the editor has permissions only on category A, media category A
+ * and no user management, the admin on everything.
  *
  * @internal
  */
@@ -108,7 +108,7 @@ final class PermissionTest extends IntegrationTestCase
 
     public function testCommandsFollowPermissions(): void
     {
-        // „Cache löschen“ trägt ein CSRF-Token – das braucht einen Request (wie in den Tests des Cores)
+        // "Clear cache" carries a CSRF token – that needs a request (as in the core tests)
         $previousRequest = Core::hasRequest() ? Core::getRequest() : null;
         Core::setRequest(Request::create('/'));
         try {
@@ -125,13 +125,13 @@ final class PermissionTest extends IntegrationTestCase
         $cacheTitle = I18n::msg('quickbar_cmd_cache');
         $userTitle = I18n::msg('quickbar_cmd_user');
 
-        // ohne Kategorie: Hauptebene – darauf hat der Redakteur keine Rechte
+        // without category: top level – the editor has no permissions there
         $editor = self::titles($provider, '', self::editor());
         self::assertNotContains($cacheTitle, $editor);
         self::assertNotContains($userTitle, $editor);
         self::assertSame([], array_filter($editor, static fn (string $t) => str_contains($t, I18n::msg('quickbar_root'))));
 
-        // in Kategorie A darf er Artikel und Kategorien anlegen, in B nicht
+        // in category A they may create articles and categories, not in B
         $_GET['qn_category'] = (string) self::$categoryA;
         try {
             self::assertCount(2, array_filter(self::titles($provider, '', self::editor()), static fn (string $t) => str_contains($t, 'qn-test Alpha Kategorie')));
@@ -152,11 +152,11 @@ final class PermissionTest extends IntegrationTestCase
         self::assertSame(['index.php?page=structure&category_id=1'], array_column(Favorites::all(self::editor()), 'url'));
         self::assertSame([], Favorites::all(self::admin()));
 
-        // erneut umschalten entfernt
+        // toggling again removes it
         self::assertFalse(Favorites::toggle(self::editor(), 'index.php?page=structure&category_id=1', 'qn-test Favorit', null, null));
         self::assertSame([], Favorites::all(self::editor()));
 
-        // keine fremden Adressen
+        // no external URLs
         self::assertFalse(Favorites::toggle(self::editor(), 'https://example.com/?page=structure', 'qn-test', null, null));
         self::assertSame([], Favorites::all(self::editor()));
     }

@@ -2,7 +2,7 @@
 
 namespace Klxm\Quickbar\Provider;
 
-use Klxm\Quickbar\AsProvider;
+use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Favorites;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
@@ -12,8 +12,8 @@ use Redaxo\Core\Translation\I18n;
 
 use function array_reverse;
 
-/** Favoriten des Benutzers – ohne Eingabe ganz oben, neueste zuerst */
-#[AsProvider('favorites', priority: 110, prefix: 'f', limit: 12)]
+/** The user's favorites – at the top without input, newest first */
+#[AsQuickbarProvider('favorites', priority: 110, prefix: 'f', limit: 12)]
 final class FavoriteProvider implements Provider
 {
     #[Override]

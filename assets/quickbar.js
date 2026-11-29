@@ -1,9 +1,9 @@
 /**
- * Quickbar – Befehlspalette im REDAXO-Backend.
+ * Quickbar – command palette in the REDAXO backend.
  *
- * Knopf in der Kopfleiste oder ⌘K / Strg+K öffnet einen <dialog> mit Suchfeld (ARIA-Combobox) und Trefferliste.
- * Die Treffer liefert die API-Funktion quickbar (nach den Rechten des Benutzers); zuletzt geöffnete Treffer
- * merkt sich der Browser (localStorage). Keine Inline-Styles, keine Inline-Handler (CSP).
+ * The top bar button or ⌘K / Ctrl+K opens a <dialog> with a search field (ARIA combobox) and result list.
+ * Results come from the API function quickbar (by user permissions); recently opened results are remembered
+ * by the browser (localStorage). No inline styles, no inline handlers (CSP).
  */
 (() => {
     'use strict';
@@ -24,14 +24,14 @@
 
     let dialog, input, list, live, scopeToggle, scopeMenu;
     let entries = [];     // [{item, el, group, actions: [el]}]
-    let active = -1;      // Index in entries
-    let actionIndex = -1; // gewählte Zusatzaktion des aktiven Treffers
+    let active = -1;      // index in entries
+    let actionIndex = -1; // chosen additional action of the active result
     let timer = 0;
     let seq = 0;
     let controller = null;
     let lastFocus = null;
 
-    // ---------------------------------------------------------------------------------------------------- Helfer
+    // --------------------------------------------------------------------------------------------------- Helpers
 
     const el = (tag, attrs = {}, ...children) => {
         const node = document.createElement(tag);
@@ -53,7 +53,7 @@
 
     const icon = (classes) => el('i', { class: classes || 'rex-icon rex-icon-article', 'aria-hidden': 'true' });
 
-    /** Text mit <mark> für die Suchwörter – ohne innerHTML */
+    /** Text with <mark> for the search terms – without innerHTML */
     const highlight = (text, words) => {
         const span = el('span');
         text = String(text ?? '');
@@ -90,7 +90,7 @@
         return p.get('language') || p.get('clang') || '';
     };
 
-    // ------------------------------------------------------------------------------------- zuletzt geöffnet
+    // -------------------------------------------------------------------------------------- recently opened
 
     const recentLoad = () => {
         try {
@@ -101,7 +101,7 @@
     };
 
     const recentSave = (item) => {
-        // Befehle nicht merken (einige tragen ein CSRF-Token, das später nicht mehr gilt)
+        // do not remember commands (some carry a CSRF token that expires)
         if (item.external || item.command) {
             return;
         }
@@ -110,7 +110,7 @@
         try {
             localStorage.setItem(cfg.storage, JSON.stringify(list));
         } catch {
-            // privates Fenster o. Ä. – dann eben ohne Verlauf
+            // private window or similar – then without history
         }
     };
 
@@ -118,11 +118,11 @@
         try {
             localStorage.removeItem(cfg.storage);
         } catch {
-            // egal
+            // ignore
         }
     };
 
-    // ------------------------------------------------------------------------------------------------- Aufbau
+    // -------------------------------------------------------------------------------------------------- Setup
 
     const build = () => {
         input = el('input', {
@@ -139,7 +139,7 @@
             spellcheck: 'false',
             enterkeyhint: 'go',
         });
-        // Auswahl der Quelle (Dropdown des Cores): Name und klein das Kürzel – setzt das Kürzel ins Suchfeld
+        // source selection (core dropdown): name with the prefix in small print – puts the prefix into the search field
         const prefixText = (p) => (p === '>' ? '>' : p + ':');
         scopeToggle = el('button', { type: 'button', class: 'rex-button qn-scope-toggle', 'data-rex-dropdown': true, 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: t.scopeLabel },
             el('span', { class: 'qn-scope-label', text: t.scopeAll }), el('span', { class: 'rex-caret', 'aria-hidden': 'true' }));
@@ -188,7 +188,7 @@
             controller?.abort();
             lastFocus?.focus?.();
         });
-        // Esc: erst die Eingabe leeren, dann schließen
+        // Esc: clear the input first, then close
         dialog.addEventListener('cancel', (e) => {
             if (input.value) {
                 e.preventDefault();
@@ -196,7 +196,7 @@
                 schedule(0);
             }
         });
-        // Klick neben das Panel schließt
+        // clicking outside the panel closes it
         dialog.addEventListener('click', (e) => {
             if (e.target === dialog) {
                 hide();
@@ -208,7 +208,7 @@
                 return;
             }
             e.preventDefault();
-            // Suchbegriff behalten, nur das Kürzel tauschen
+            // keep the search term, swap only the prefix
             const term = input.value.replace(/^(>|[a-z]+:)\s*/i, '');
             input.value = a.dataset.prefix ? (a.dataset.prefix === '>' ? '> ' : a.dataset.prefix + ': ') + term : term;
             input.focus();
@@ -247,7 +247,7 @@
         });
     };
 
-    // ---------------------------------------------------------------------------------------------- Darstellung
+    // ------------------------------------------------------------------------------------------------ Rendering
 
     const render = (groups, query, scope) => {
         const w = words(query);
@@ -263,7 +263,7 @@
             const headId = 'qn-g' + g;
             const head = el('div', { class: 'qn-group-label', id: headId, role: 'presentation' }, group.label);
             if (group.key === '_recent') {
-                // in der Listbox nur Optionen – der Knopf ist für Maus/Touch, Screenreader nutzen die Optionen
+                // only options in the listbox – the button is for mouse/touch, screen readers use the options
                 head.append(el('button', { type: 'button', class: 'qn-clear', tabindex: '-1', 'aria-hidden': 'true', text: t.clear }));
             }
             const box = el('div', { class: 'qn-group', role: 'group', 'aria-labelledby': headId }, head);
@@ -303,7 +303,7 @@
                     rel: a.external ? 'noopener noreferrer' : null,
                 }, icon(a.icon)));
 
-                // Stern: Favorit an/aus (⌘D)
+                // star: toggle favorite (⌘D)
                 const star = item.favoritable ? el('button', {
                     type: 'button',
                     'aria-hidden': 'true',
@@ -316,7 +316,7 @@
 
                 const row = el('div', { class: 'qn-row', role: 'none', 'data-index': index },
                     main,
-                    // Zusatzaktionen und Stern: per → bzw. ⌘D erreichbar (mit Ansage), für Screenreader nicht doppelt
+                    // additional actions and star: reachable via → or ⌘D (announced), not duplicated for screen readers
                     actions.length ? el('span', { class: 'qn-actions', 'aria-hidden': 'true' }, ...actions) : null,
                     star,
                 );
@@ -381,7 +381,7 @@
         }
     };
 
-    // ---------------------------------------------------------------------------------------------- Suche
+    // --------------------------------------------------------------------------------------------- Search
 
     const schedule = (delay = DEBOUNCE) => {
         clearTimeout(timer);
@@ -403,7 +403,7 @@
         controller = new AbortController();
         dialog.classList.add('is-loading');
 
-        // sofort: der eigene Verlauf, dann die Server-Treffer dazu
+        // immediately: own history, then add the server results
         if (!query.trim()) {
             render(recentGroup(query), query, null);
         }
@@ -424,7 +424,7 @@
             if (mine !== seq) {
                 return;
             }
-            // Favoriten ganz oben, dann der eigene Verlauf, dann die übrigen Quellen
+            // favorites at the top, then own history, then the other sources
             const favorites = data.groups.filter((g) => g.key === 'favorites');
             const others = data.groups.filter((g) => g.key !== 'favorites');
             render([...favorites, ...recentGroup(query), ...others], query, data.scope);
@@ -442,9 +442,9 @@
         }
     };
 
-    // ---------------------------------------------------------------------------------------------- Favoriten
+    // ---------------------------------------------------------------------------------------------- Favorites
 
-    // Stern in der Kopfleiste: gefüllt, wenn die aktuelle Seite gemerkt ist
+    // star in the top bar: filled if the current page is saved
     const starTrigger = document.querySelector('.qn-fav-trigger');
     const setStar = (on) => {
         if (!starTrigger) {
@@ -454,7 +454,7 @@
         starTrigger.querySelector('.rex-icon').className = 'rex-icon fa-' + (on ? 'solid' : 'regular') + ' fa-star';
     };
 
-    /** Favorit umschalten (mit url) bzw. nur die Liste holen – Antwort {favorite, current, favorites} */
+    /** Toggle a favorite (with url) or just fetch the list – response {favorite, current, favorites} */
     const favoriteCall = async (data = {}) => {
         const body = new FormData();
         for (const [k, v] of Object.entries({ ...data, current: location.href })) {
@@ -484,7 +484,7 @@
             entry.star.title = (on ? t.favoriteRemove : t.favoriteAdd) + ' (' + mod + 'D)';
             entry.star.replaceChildren(icon('rex-icon fa-' + (on ? 'solid' : 'regular') + ' fa-star'));
             live.textContent = (on ? t.favoriteAdded : t.favoriteRemoved).replace('{0}', item.title);
-            // Liste der Favoriten aktuell halten
+            // keep the favorites list up to date
             if (entry.group === 'favorites' || !input.value.trim()) {
                 schedule(0);
             }
@@ -493,10 +493,10 @@
         }
     };
 
-    // Befehl „Aktuelle Seite merken“: die Seite, auf der die Palette geöffnet wurde
+    // command "Save current page": the page the palette was opened on
     const favoriteCurrentPage = async () => {
         const title = (document.querySelector('.rex-pageheader-title')?.textContent || document.title.split(' · ')[0] || '').trim();
-        // Bereich aus der Hauptnavigation, dazu der aktive Reiter der Seite (falls vorhanden)
+        // section from the main navigation, plus the page's active tab (if any)
         const crumbs = [...document.querySelectorAll('#rex-js-nav-main a[aria-current="page"], .rex-main [role="tablist"] [aria-selected="true"], .rex-main .rex-tabs [aria-current="page"]')]
             .map((a) => a.textContent.trim()).filter((text, i, all) => text && text !== title && all.indexOf(text) === i);
         try {
@@ -509,7 +509,7 @@
         }
     };
 
-    // ---------------------------------------------------------------------------------------------- Tastatur
+    // ---------------------------------------------------------------------------------------------- Keyboard
 
     const go = (newTab) => {
         const entry = entries[active];
@@ -552,7 +552,7 @@
             }
             case 'PageDown':
             case 'PageUp': {
-                // zur nächsten / vorigen Gruppe
+                // to the next / previous group
                 e.preventDefault();
                 const group = entries[active]?.row.parentElement;
                 const sibling = e.key === 'PageDown' ? group?.nextElementSibling : group?.previousElementSibling;
@@ -579,7 +579,7 @@
                 go(e.metaKey || e.ctrlKey || e.shiftKey);
                 break;
             case 'Backspace':
-                // „m: “ als Ganzes entfernen
+                // remove "m: " as a whole
                 if (/^(>|[a-z]+:)\s?$/i.test(input.value) && input.selectionStart === input.value.length) {
                     e.preventDefault();
                     input.value = '';
@@ -589,7 +589,7 @@
         }
     };
 
-    // ---------------------------------------------------------------------------------------------- öffnen
+    // --------------------------------------------------------------------------------------------- Opening
 
     const show = () => {
         if (!dialog) {
@@ -615,7 +615,7 @@
 
     trigger.addEventListener('click', show);
 
-    // andere Teile (z. B. das YForm-Panel) öffnen die Palette mit einer Eingabe: qn:search mit detail = Text
+    // other parts (e.g. the YForm panel) open the palette with an input: qn:search with detail = text
     document.addEventListener('qn:search', (e) => {
         show();
         input.value = String(e.detail ?? '');
@@ -634,7 +634,7 @@
         }
     });
 
-    // ======================================================================================== Strukturbaum
+    // ====================================================================================== Structure tree
 
     const treeTrigger = document.querySelector('.qn-tree-trigger');
     if (treeTrigger && cfg.tree) {
@@ -754,7 +754,7 @@
             }
         };
 
-        // ohne Suche: Baum bis zur aktuellen Seite; mit Suche: nur Treffer und ihre Kategorien
+        // without search: tree down to the current page; with search: only matches and their categories
         const load = async () => {
             const q = search.value.trim();
             const mine = ++seq;
@@ -790,7 +790,7 @@
             }
         };
 
-        // Auswahl der Domain (erst ab zwei Domains) – Select-Komponente des Cores, ersetzt den Titel im Kopf
+        // domain selection (only with two or more domains) – core select component, replaces the title in the header
         const renderDomains = (domains, selected) => {
             domainKey = selected || '';
             if (domains.length < 2) {
@@ -809,7 +809,7 @@
             const r = button.getBoundingClientRect();
             const width = Math.min(360, window.innerWidth - 16);
             const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, kein style-Attribut im Markup (CSP)
+            // CSSOM, no style attribute in the markup (CSP)
             panel.style.top = Math.round(r.bottom + 8) + 'px';
             panel.style.left = Math.round(left) + 'px';
             panel.style.width = width + 'px';
@@ -860,7 +860,7 @@
                 if (e.newState === 'open') {
                     place();
                     search.value = '';
-                    // Select-Komponente des Cores für die Domain-Auswahl (erst jetzt: das Skript des Cores ist sicher geladen)
+                    // core select component for the domain selection (only now: the core script is surely loaded)
                     if (!domainSelect.closest('.rex-select')) {
                         domainWrap.dispatchEvent(new CustomEvent('rex:ready', { bubbles: true }));
                     }
@@ -877,7 +877,7 @@
             });
             window.addEventListener('resize', () => panel.matches(':popover-open') && place());
 
-            // Suche: tippen filtert, ↓ geht in den Baum, ↵ öffnet den ersten Treffer
+            // search: typing filters, ↓ moves into the tree, ↵ opens the first match
             search.addEventListener('input', () => {
                 clearTimeout(searchTimer);
                 searchTimer = setTimeout(load, 160);
@@ -956,7 +956,7 @@
                         go(li, e.metaKey || e.ctrlKey || e.shiftKey);
                         break;
                     default:
-                        // Tippen springt zum nächsten Eintrag mit diesem Anfangsbuchstaben
+                        // typing jumps to the next entry with this initial letter
                         if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
                             const k = e.key.toLowerCase();
                             const next = [...items.slice(i + 1), ...items.slice(0, i)]
@@ -970,11 +970,11 @@
             });
         };
 
-        // gleich anlegen (ohne Daten): so übernimmt popovertarget das Öffnen und Schließen per Knopf
+        // create right away (without data): this way popovertarget handles opening and closing via the button
         build();
     }
 
-    // ======================================================================================== YForm-Tabellen
+    // ========================================================================================== YForm tables
 
     const yformTrigger = document.querySelector('.qn-yform-trigger');
     if (yformTrigger && cfg.yform) {
@@ -1007,7 +1007,7 @@
             const r = button.getBoundingClientRect();
             const width = Math.min(320, window.innerWidth - 16);
             const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, kein style-Attribut im Markup (CSP)
+            // CSSOM, no style attribute in the markup (CSP)
             panel.style.top = Math.round(r.bottom + 8) + 'px';
             panel.style.left = Math.round(left) + 'px';
             panel.style.width = width + 'px';
@@ -1033,7 +1033,7 @@
             const q = filter.value.trim().toLowerCase();
             rows.forEach((r) => { r.hidden = q !== '' && !r.dataset.label.includes(q); });
         });
-        // ↑ ↓ zwischen Filter, Tabellen und „In Datensätzen suchen“
+        // ↑ ↓ between filter, tables and "Search in records"
         panel.addEventListener('keydown', (e) => {
             if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') {
                 return;
@@ -1058,7 +1058,7 @@
         });
     }
 
-    // ======================================================================================== Favoriten (Stern)
+    // ========================================================================================= Favorites (star)
 
     if (starTrigger) {
         initFavorites(starTrigger);
@@ -1116,7 +1116,7 @@
             const r = button.getBoundingClientRect();
             const width = Math.min(340, window.innerWidth - 16);
             const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, kein style-Attribut im Markup (CSP)
+            // CSSOM, no style attribute in the markup (CSP)
             panel.style.top = Math.round(r.bottom + 8) + 'px';
             panel.style.left = Math.round(left) + 'px';
             panel.style.width = width + 'px';
@@ -1152,7 +1152,7 @@
             const q = filter.value.trim().toLowerCase();
             list.querySelectorAll('.qn-yform-row').forEach((r) => { r.hidden = q !== '' && !r.dataset.label.includes(q); });
         });
-        // ↑ ↓ zwischen „Diese Seite merken“, Filter, Favoriten und „In der Palette“
+        // ↑ ↓ between "Save this page", filter, favorites and "In the palette"
         panel.addEventListener('keydown', (e) => {
             if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') {
                 return;

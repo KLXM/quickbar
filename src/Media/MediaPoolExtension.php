@@ -23,14 +23,14 @@ use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_UNICODE;
 
 /**
- * Medienpool: Live-Suche im Suchfeld (ohne Eingabe die zuletzt bearbeiteten Medien, im Auswahl-Modus mit
- * „übernehmen“) und ein Umschalter für die Sortierung der Liste (neueste, Name, Titel).
+ * Media pool: live search in the search field (without input the recently edited media, "select" in picker mode)
+ * and a toggle for sorting the list (newest, name, title).
  */
 final class MediaPoolExtension
 {
     public const string SORT = 'qn_media_sort';
 
-    /** Sortierung → nächste beim Klick */
+    /** sort order → next one on click */
     private const array NEXT = ['date' => 'name', 'name' => 'title', 'title' => 'date'];
 
     private const array ORDER = [
@@ -45,7 +45,7 @@ final class MediaPoolExtension
             return;
         }
 
-        // Sortierung per Link wählen, im Cookie merken
+        // choose sort order via link, remember it in a cookie
         $chosen = Request::get(self::SORT, 'string', '');
         if (isset(self::NEXT[$chosen])) {
             Response::sendCookie(self::SORT, $chosen, ['expires' => time() + 31_536_000, 'samesite' => 'lax']);
@@ -59,7 +59,7 @@ final class MediaPoolExtension
                 return $query;
             }
 
-            // mit eindeutiger Folgesortierung, damit das Blättern (MediaPager) dieselbe Reihenfolge hat
+            // with a unique secondary sort so that paging (MediaPager) uses the same order
             return str_replace(' ORDER BY m.updatedate DESC', ' ORDER BY ' . self::ORDER[self::sort()] . ', m.id DESC', $query);
         });
     }
@@ -71,7 +71,7 @@ final class MediaPoolExtension
         return isset(self::NEXT[$sort]) ? $sort : 'date';
     }
 
-    /** Suchfeld mit Live-Suche ausstatten, Sortier-Knopf vor den Such-Knopf */
+    /** Adds live search to the search field, sort button before the search button */
     private static function toolbar(string $toolbar): string
     {
         $anchor = 'id="be_search-media-name"';
@@ -99,7 +99,7 @@ final class MediaPoolExtension
             $toolbar,
         );
 
-        // Detailansicht: blättern statt sortieren
+        // detail view: paging instead of sorting
         $fileId = Request::request('file_id', 'int', 0);
         if ($fileId > 0) {
             $pager = MediaPager::render($fileId, self::ORDER[self::sort()]);
@@ -107,7 +107,7 @@ final class MediaPoolExtension
             return '' === $pager ? $toolbar : str_replace('<div class="rex-field">', '<div class="rex-field qn-media-tools">' . $pager, $toolbar);
         }
 
-        // Sortieren: Link auf dieselbe Liste mit der nächsten Sortierung
+        // sorting: link to the same list with the next sort order
         $sort = self::sort();
         $next = self::NEXT[$sort];
         $url = Url::currentBackendPage(array_filter([
