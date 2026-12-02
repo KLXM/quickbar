@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.6 – 2026-12-03
+
+- Sand: Hauptbereich heller als die Seitenleiste; im Dunkelmodus warmes Sandbeige statt Pflaume als Akzent.
+
 ## 1.0.0-beta.5 – 2026-12-03
 
-- Neue Farbe **Sand** im Stil von KLXM: helles Beige mit Abstufungen bis Weiß, auch die Seitenleiste, Nachtblau für Schaltflächen, Pflaume für Links; dunkel akzentuiert mit Pflaume (Kontrast geprüft). Neun Farben in drei Reihen.
+- Neue Farbe **Sand** im Stil von KLXM: helles Beige mit Abstufungen bis Weiß, auch die Seitenleiste, Nachtblau für Schaltflächen, Pflaume für Links, Hauptbereich heller als die Seitenleiste; dunkel mit warmem Sandbeige als Akzent (Kontrast geprüft). Neun Farben in drei Reihen.
 
 ## 1.0.0-beta.4 – 2026-12-03
 

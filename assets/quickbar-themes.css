@@ -233,14 +233,14 @@
 }
 
 :root[data-qb-theme="sand"] {
-    --rex-color-bg: light-dark(#ede9e3, #16191f);
-    --rex-color-surface: light-dark(#f8f6f2, #1d212a);
+    --rex-color-bg: light-dark(#f4f1ec, #16191f);
+    --rex-color-surface: light-dark(#fbfaf7, #1d212a);
     --rex-color-surface-subtle: light-dark(#fbfaf7, #1a1e26);
-    --rex-color-surface-muted: light-dark(#e3ddd4, #1a1e26);
+    --rex-color-surface-muted: light-dark(#ebe6de, #1a1e26);
     --rex-color-surface-strong: light-dark(#d0cbc2, #353b48);
     --rex-color-surface-raised: light-dark(#ffffff, #222733);
-    --rex-color-canvas: light-dark(#e3ddd4, #101318);
-    --rex-color-canvas-header: light-dark(#e8e3db, #222733);
+    --rex-color-canvas: light-dark(#efebe5, #101318);
+    --rex-color-canvas-header: light-dark(#e9e4dc, #222733);
     --rex-color-control: light-dark(#ffffff, #222733);
     --rex-color-control-hover: light-dark(#ede9e3, #2b3140);
     --rex-color-border: light-dark(#dcd6cc, #2c313c);
@@ -248,28 +248,28 @@
     --rex-color-border-input: #7d776e;
     --rex-color-text: light-dark(#232322, #f3efe9);
     --rex-color-text-muted: light-dark(#5a5957, #aba69d);
-    --rex-color-link: light-dark(#581d47, #e2b3d4);
-    --rex-color-link-hover: light-dark(#3d1431, #efd0e5);
-    --rex-color-accent: light-dark(#314164, #e2b3d4);
-    --rex-color-accent-hover: light-dark(#24314c, #efd0e5);
+    --rex-color-link: light-dark(#581d47, #e3cfa8);
+    --rex-color-link-hover: light-dark(#3d1431, #f0e2c6);
+    --rex-color-accent: light-dark(#314164, #d9c4a0);
+    --rex-color-accent-hover: light-dark(#24314c, #e6d5b6);
     --rex-color-on-accent: light-dark(#ffffff, #1b1f28);
-    --rex-color-accent-subtle: light-dark(#e6e8ee, #3a1531);
-    --rex-color-accent-subtle-hover: light-dark(#d5d9e3, #4a1a3d);
-    --rex-color-edit: light-dark(#314164, #7a2f68);
+    --rex-color-accent-subtle: light-dark(#e6e8ee, #352d22);
+    --rex-color-accent-subtle-hover: light-dark(#d5d9e3, #433929);
+    --rex-color-edit: light-dark(#314164, #7a5c33);
     --rex-color-inverse-bg: light-dark(#e3ddd4, #16191f);
     --rex-color-inverse-bg-strong: light-dark(#d6cfc4, #222c42);
     --rex-color-inverse-text: light-dark(#403f3e, #dad5cd);
     --rex-color-inverse-text-strong: light-dark(#232322, #f3efe9);
-    --rex-color-inverse-link: light-dark(#581d47, #e2b3d4);
+    --rex-color-inverse-link: light-dark(#581d47, #e3cfa8);
     --rex-color-inverse-border: light-dark(rgb(35 35 34 / 0.12), rgb(243 239 233 / 0.12));
-    --rex-color-brand: light-dark(#581d47, #e2b3d4);
-    --rex-color-logo-primary: light-dark(#581d47, #e2b3d4);
+    --rex-color-brand: light-dark(#581d47, #d9c4a0);
+    --rex-color-logo-primary: light-dark(#581d47, #e3cfa8);
     --rex-color-logo-secondary: light-dark(#232322, #f3efe9);
-    --rex-color-focus: light-dark(#581d47, #e2b3d4);
-    --rex-color-selection: light-dark(#e8d3e1, #4a1a3d);
-    --rex-color-mark: light-dark(#f1e4ec, rgb(226 179 212 / 0.25));
+    --rex-color-focus: light-dark(#581d47, #e3cfa8);
+    --rex-color-selection: light-dark(#e8d3e1, #4a3f2c);
+    --rex-color-mark: light-dark(#f1e4ec, rgb(227 207 168 / 0.22));
     --rex-color-code-bg: light-dark(#ede9e3, #1a1e26);
-    --rex-color-code-text: light-dark(#581d47, #e2b3d4);
+    --rex-color-code-text: light-dark(#581d47, #e3cfa8);
 }
 
 :root[data-qb-theme="contrast"] {
