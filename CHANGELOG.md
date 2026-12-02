@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.5 – 2026-12-03
+
+- Neue Farbe **Sand** im Stil von KLXM: helles Beige mit Abstufungen bis Weiß, auch die Seitenleiste, Nachtblau für Schaltflächen, Pflaume für Links; dunkel akzentuiert mit Pflaume (Kontrast geprüft). Neun Farben in drei Reihen.
+
 ## 1.0.0-beta.4 – 2026-12-03
 
 - **Meine Einstellungen** statt nur Darstellung: Hell/Dunkel/Automatisch, Backendsprache und Startseite nach dem Anmelden direkt aus der Kopfleiste (geschrieben in den Benutzer des Cores, wie im Profil).

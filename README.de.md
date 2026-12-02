@@ -133,7 +133,7 @@ das Profil:
 
 - **Hell, Dunkel oder Automatisch** – die Einstellung des Profils, wirkt sofort (ausgegraut, wenn das System ein Schema
   vorgibt)
-- **Farben**: REDAXO, fluid, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
+- **Farben**: REDAXO, fluid, Sand, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
   dickerer Fokus, unterstrichene Links), jeweils hell und dunkel
 - **Schriftgröße** von 85 bis 130 %
 - **Schaltflächen nach Bedeutung** (Standard an): Speichern, Übernehmen und Editieren grün, Löschen rot, die Hauptaktion
