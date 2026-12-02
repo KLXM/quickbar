@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-12-03
+
+- **Darstellung je Benutzer:** neuer Paletten-Knopf in der Kopfleiste mit sechs Farben fürs Backend (REDAXO, Blau, Grün, Weiß, Malve, Petrol – jeweils hell und dunkel, Kontrast nach WCAG geprüft) und einem Schieberegler für die Schriftgröße (85–130 %). Wirkt sofort, gespeichert auf dem Server; Rot bleibt „löschen“ und Fehlern vorbehalten.
+
 ## 1.0.0-beta.2 – 2026-11-29
 
 - Bricht: Attribut heißt jetzt `#[AsQuickbarProvider]` (statt `#[AsProvider]`) – eigene Quellen anpassen, danach `bin/console cache:clear`

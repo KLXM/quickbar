@@ -126,6 +126,24 @@ Extension::register(QuickbarCommands::class, static function (QuickbarCommands $
 });
 ```
 
+## Darstellung
+
+Der **Paletten-Knopf** in der Kopfleiste öffnet die Darstellung für den eigenen Benutzer: sechs Farben fürs Backend
+(REDAXO, Blau, Grün, Weiß, Malve, Petrol) und ein Schieberegler für die Schriftgröße (85 bis 130 %). Die Änderung
+wirkt sofort und wird auf dem Server gespeichert, gilt also in jedem Browser. Hell oder dunkel bleibt die Einstellung
+im Profil – jede Farbe hat beide Varianten.
+
+Die Farben ersetzen nur Farb-Tokens des Cores, alle Texte erreichen 4,5:1, Fokus und Eingabefelder 3:1. Rot bleibt
+„löschen“ und Fehlern vorbehalten. Gesetzt wird die Wahl serverseitig als `data-qb-theme` und `data-qb-scale` am
+`<html>` – ohne Flackern, ohne Inline-Styles.
+
+<p>
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-mauve.png" width="49%" alt="Darstellung: Farbe Malve gewählt">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-dark.png" width="49%" alt="Farbe Blau im dunklen Design">
+</p>
+
+![Farbe Blau mit Schriftgröße 130 %](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-130.png)
+
 ## Strukturbaum
 
 Der Knopf neben dem Stern öffnet die Struktur als Baum – aufgeklappt bis zum Artikel bzw. zur Kategorie, auf der man

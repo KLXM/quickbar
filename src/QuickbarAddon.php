@@ -18,6 +18,7 @@ use function is_array;
 use function filemtime;
 use function is_file;
 use function json_encode;
+use function preg_replace;
 use function Redaxo\Core\View\escape;
 use function str_contains;
 use function str_replace;
@@ -42,6 +43,7 @@ final class QuickbarAddon extends Addon
             return;
         }
         Asset::addCssFile($this->asset('quickbar.css'));
+        Asset::addCssFile($this->asset('quickbar-themes.css'));
         Asset::addJsFile($this->asset('quickbar.js'), [Asset::JS_DEFERED => true]);
         Asset::addJsFile($this->asset('media-search.js'), [Asset::JS_DEFERED => true]);
         Media\MediaPoolExtension::boot();
@@ -49,6 +51,11 @@ final class QuickbarAddon extends Addon
 
         Extension::register('OUTPUT_FILTER', function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
+            // look of the backend for this user – on <html>, so the page is drawn right away (no flicker)
+            $attributes = Appearance::htmlAttributes(Core::requireUser());
+            if ('' !== $attributes) {
+                $html = (string) preg_replace('~<html\b~', '<html' . $attributes, $html, 1);
+            }
             if (!str_contains($html, self::ANCHOR)) {
                 return $html;
             }
@@ -172,13 +179,32 @@ final class QuickbarAddon extends Addon
             . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_group_favorites')) . '</span>'
             . '</button>';
 
+        // look of the backend: themes and font size for this user
+        $config['appearance'] = Appearance::get($user) + [
+            'url' => Url::backendController(AppearanceApi::getUrlParams()),
+            'themes' => array_map(static fn (string $key): array => ['key' => $key, 'label' => I18n::msg('quickbar_theme_' . $key)], Appearance::THEMES),
+            'min' => Appearance::SCALE_MIN, 'max' => Appearance::SCALE_MAX, 'step' => Appearance::SCALE_STEP,
+        ];
+        $config['i18n'] += [
+            'appearance' => I18n::msg('quickbar_appearance'),
+            'appearanceThemes' => I18n::msg('quickbar_appearance_themes'),
+            'appearanceSize' => I18n::msg('quickbar_appearance_size'),
+            'appearanceReset' => I18n::msg('quickbar_appearance_reset'),
+            'appearanceNote' => I18n::msg('quickbar_appearance_note'),
+        ];
+        $palette = '<button type="button" class="qn-look-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="qn-look"'
+            . ' title="' . escape(I18n::msg('quickbar_appearance')) . '">'
+            . '<i class="rex-icon fa-solid fa-palette" aria-hidden="true"></i>'
+            . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_appearance')) . '</span>'
+            . '</button>';
+
         $label = I18n::msg('quickbar_label');
 
         return '<div class="qn-slot"><button type="button" class="qn-trigger" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"'
             . ' title="' . escape($label) . '" data-quickbar="' . escape(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) . '">'
             . '<i class="rex-icon rex-icon-search" aria-hidden="true"></i>'
             . '<span class="rex-u-visually-hidden">' . escape($label) . '</span>'
-            . '</button>' . $star . $tree . $yform . '</div>';
+            . '</button>' . $star . $tree . $yform . $palette . '</div>';
     }
 
     /** URL of a file from assets/ with version to bust stale caches */

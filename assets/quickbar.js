@@ -1170,4 +1170,101 @@
             document.dispatchEvent(new CustomEvent('qn:search', { detail: 'f: ' }));
         });
     }
+
+    // ========================================================================================= Appearance (palette)
+
+    const lookTrigger = document.querySelector('.qn-look-trigger');
+    if (lookTrigger && cfg.appearance) {
+        initAppearance(lookTrigger, cfg.appearance);
+    }
+
+    /** Colour themes and font size for this user: applied at once on <html>, saved with a short delay */
+    function initAppearance(button, a) {
+        const root = document.documentElement;
+        let state = { theme: a.theme, scale: a.scale };
+        let saveTimer = 0;
+
+        const swatches = a.themes.map((th) => el('button', { type: 'button', class: 'qn-theme', 'data-theme': th.key, 'aria-pressed': String(th.key === state.theme) },
+            el('span', { class: 'qn-theme-swatch qn-theme-swatch--' + th.key, 'aria-hidden': 'true' }, el('span'), el('span'), el('span')),
+            el('span', { class: 'qn-theme-label', text: th.label })));
+        const sizeOut = el('output', { class: 'qn-look-value', for: 'qn-look-size' });
+        const size = el('input', { type: 'range', id: 'qn-look-size', class: 'qn-look-range', min: a.min, max: a.max, step: a.step, value: state.scale });
+        const reset = el('button', { type: 'button', class: 'rex-button qn-look-reset', text: t.appearanceReset });
+
+        const panel = el('div', { id: 'qn-look', class: 'qn-tree-panel qn-look-panel', popover: 'auto', role: 'dialog', 'aria-label': t.appearance },
+            el('div', { class: 'qn-look-body' },
+                el('p', { class: 'qn-look-head', id: 'qn-look-themes', text: t.appearanceThemes }),
+                el('div', { class: 'qn-theme-grid', role: 'group', 'aria-labelledby': 'qn-look-themes' }, ...swatches),
+                el('div', { class: 'qn-look-size' },
+                    el('label', { class: 'qn-look-head', for: 'qn-look-size', text: t.appearanceSize }), sizeOut),
+                el('div', { class: 'qn-look-range-row' }, el('span', { class: 'qn-look-a qn-look-a--small', 'aria-hidden': 'true', text: 'A' }), size, el('span', { class: 'qn-look-a', 'aria-hidden': 'true', text: 'A' })),
+                el('p', { class: 'qn-look-note', text: t.appearanceNote }),
+            ),
+            el('div', { class: 'qn-yform-foot' }, reset),
+        );
+        document.body.append(panel);
+        button.popoverTargetElement = panel;
+
+        const apply = () => {
+            if (state.theme === 'default') { delete root.dataset.qbTheme; } else { root.dataset.qbTheme = state.theme; }
+            if (Number(state.scale) === 100) { delete root.dataset.qbScale; } else { root.dataset.qbScale = String(state.scale); }
+            swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
+            size.value = state.scale;
+            sizeOut.textContent = state.scale + ' %';
+            size.setAttribute('aria-valuetext', state.scale + ' %');
+            reset.disabled = state.theme === 'default' && Number(state.scale) === 100;
+            place();
+        };
+        const save = () => {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                const body = new FormData();
+                body.append('theme', state.theme);
+                body.append('scale', String(state.scale));
+                fetch(a.url, { method: 'POST', body, credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => {});
+            }, 400);
+        };
+        const set = (change) => { state = { ...state, ...change }; apply(); save(); };
+
+        function place() {
+            if (!panel.matches(':popover-open')) {
+                return;
+            }
+            const r = button.getBoundingClientRect();
+            const width = Math.min(320, window.innerWidth - 16);
+            const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
+            // CSSOM, no style attribute in the markup (CSP)
+            panel.style.top = Math.round(r.bottom + 8) + 'px';
+            panel.style.left = Math.round(left) + 'px';
+            panel.style.width = width + 'px';
+        }
+
+        swatches.forEach((b) => b.addEventListener('click', () => set({ theme: b.dataset.theme })));
+        size.addEventListener('input', () => set({ scale: Number(size.value) }));
+        reset.addEventListener('click', () => set({ theme: 'default', scale: 100 }));
+        // arrow keys between the colour buttons
+        panel.querySelector('.qn-theme-grid').addEventListener('keydown', (e) => {
+            const i = swatches.indexOf(document.activeElement);
+            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+            if (i < 0 || !step) {
+                return;
+            }
+            e.preventDefault();
+            swatches[(i + step + swatches.length) % swatches.length].focus();
+        });
+        panel.addEventListener('beforetoggle', (e) => {
+            if (e.newState === 'open') {
+                requestAnimationFrame(place);
+            }
+        });
+        panel.addEventListener('toggle', (e) => {
+            button.setAttribute('aria-expanded', String(e.newState === 'open'));
+            if (e.newState === 'open') {
+                place();
+                (swatches.find((b) => b.dataset.theme === state.theme) || swatches[0]).focus();
+            }
+        });
+        window.addEventListener('resize', place);
+        apply();
+    }
 })();

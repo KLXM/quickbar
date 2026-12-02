@@ -72,3 +72,15 @@ quickbar_favorites_empty = Noch keine Favoriten – mit dem Stern oder ⌘D merk
 quickbar_favorites_all = In der Palette durchsuchen
 quickbar_favorites_filter = Favoriten filtern …
 quickbar_linkmap_search = Artikel suchen (Name oder ID) …
+
+quickbar_appearance = Darstellung
+quickbar_appearance_themes = Farben
+quickbar_appearance_size = Schriftgröße
+quickbar_appearance_reset = Zurücksetzen
+quickbar_appearance_note = Gilt nur für dich, auf jedem Gerät. Hell oder dunkel stellst du im Profil ein.
+quickbar_theme_default = REDAXO
+quickbar_theme_blue = Blau
+quickbar_theme_green = Grün
+quickbar_theme_white = Weiß
+quickbar_theme_mauve = Malve
+quickbar_theme_petrol = Petrol

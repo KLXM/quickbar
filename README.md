@@ -124,6 +124,24 @@ Extension::register(QuickbarCommands::class, static function (QuickbarCommands $
 });
 ```
 
+## Appearance
+
+The **palette button** in the top bar opens the appearance for your own user: six colour themes for the backend
+(REDAXO, Blue, Green, White, Mauve, Petrol) and a slider for the font size (85 to 130 %). Changes apply at once and are
+stored on the server, so they follow you to every browser. Light or dark stays the setting in your profile – every
+theme has both variants.
+
+The themes only replace colour tokens of the core; all text reaches 4.5:1, focus and inputs 3:1. Red stays reserved for
+“delete” and errors. The choice is written on the server as `data-qb-theme` and `data-qb-scale` on `<html>` – no
+flicker, no inline styles.
+
+<p>
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-mauve.png" width="49%" alt="Appearance: theme Mauve selected">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-dark.png" width="49%" alt="Theme Blue in the dark scheme">
+</p>
+
+![Theme Blue with font size 130 %](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-130.png)
+
 ## Structure tree
 
 The button next to the star opens the structure as a tree – expanded down to the article or category you are on.
