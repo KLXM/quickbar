@@ -194,6 +194,100 @@
 }
 
 
+:root[data-qb-theme="fluid"] {
+    --rex-color-bg: light-dark(#f7f1ea, #14110f);
+    --rex-color-surface: light-dark(#ffffff, #1e1915);
+    --rex-color-surface-subtle: light-dark(#fbf8f4, #191512);
+    --rex-color-surface-muted: light-dark(#efe6db, #171310);
+    --rex-color-surface-strong: light-dark(#dccdbb, #3d342c);
+    --rex-color-surface-raised: light-dark(#ffffff, #241e19);
+    --rex-color-canvas: light-dark(#e3d6c6, #0c0a08);
+    --rex-color-canvas-header: light-dark(#efe6db, #2a231d);
+    --rex-color-control: light-dark(#ffffff, #2a231d);
+    --rex-color-control-hover: light-dark(#efe6db, #352c25);
+    --rex-color-border: light-dark(#eadfd3, #30281f);
+    --rex-color-border-strong: light-dark(#dccdbb, #3d342c);
+    --rex-color-border-input: #857a70;
+    --rex-color-text: light-dark(#1f1a17, #f7f2ec);
+    --rex-color-text-muted: light-dark(#5e554d, #a89e94);
+    --rex-color-link: light-dark(#b23a0a, #fb923c);
+    --rex-color-link-hover: light-dark(#8f2f08, #fdba74);
+    --rex-color-accent: #c2410c;
+    --rex-color-accent-hover: light-dark(#9a3412, #a8380b);
+    --rex-color-accent-subtle: light-dark(#ffedd5, #3b2414);
+    --rex-color-accent-subtle-hover: light-dark(#fed7aa, #4a2c18);
+    --rex-color-edit: light-dark(#c2410c, #a8380b);
+    --rex-color-inverse-bg: light-dark(#0f1b2d, #0a0f18);
+    --rex-color-inverse-bg-strong: light-dark(#1c2b42, #151d2b);
+    --rex-color-inverse-text: #c4cfdd;
+    --rex-color-inverse-text-strong: #f7f2ec;
+    --rex-color-inverse-link: #fdba74;
+    --rex-color-brand: light-dark(#c2410c, #a8380b);
+    --rex-color-logo-primary: light-dark(#ea580c, #fb923c);
+    --rex-color-logo-secondary: light-dark(#1f1a17, #f7f2ec);
+    --rex-color-focus: light-dark(#c2410c, #fb923c);
+    --rex-color-selection: light-dark(#fed7aa, #5a2d12);
+    --rex-color-mark: light-dark(#ffedd5, rgb(251 146 60 / 0.25));
+    --rex-color-code-bg: light-dark(#f7f1ea, #191512);
+    --rex-color-code-text: light-dark(#b23a0a, #fb923c);
+}
+
+:root[data-qb-theme="contrast"] {
+    --rex-color-bg: light-dark(#ffffff, #000000);
+    --rex-color-surface: light-dark(#ffffff, #000000);
+    --rex-color-surface-subtle: light-dark(#ffffff, #000000);
+    --rex-color-surface-muted: light-dark(#f2f2f2, #111111);
+    --rex-color-surface-strong: light-dark(#000000, #ffffff);
+    --rex-color-surface-raised: light-dark(#ffffff, #000000);
+    --rex-color-canvas: light-dark(#e6e6e6, #000000);
+    --rex-color-canvas-header: light-dark(#f2f2f2, #1a1a1a);
+    --rex-color-control: light-dark(#ffffff, #000000);
+    --rex-color-control-hover: light-dark(#e6e6e6, #262626);
+    --rex-color-border: light-dark(#000000, #ffffff);
+    --rex-color-border-strong: light-dark(#000000, #ffffff);
+    --rex-color-border-input: light-dark(#000000, #ffffff);
+    --rex-color-text: light-dark(#000000, #ffffff);
+    --rex-color-text-muted: light-dark(#1a1a1a, #f0f0f0);
+    --rex-color-link: light-dark(#0033cc, #ffe14d);
+    --rex-color-link-hover: light-dark(#001f80, #fff0a3);
+    --rex-color-accent: light-dark(#003ea8, #ffd400);
+    --rex-color-accent-hover: light-dark(#002a73, #ffe14d);
+    --rex-color-on-accent: light-dark(#ffffff, #000000);
+    --rex-color-accent-subtle: light-dark(#e0e9ff, #332b00);
+    --rex-color-accent-subtle-hover: light-dark(#c2d4ff, #4d4000);
+    --rex-color-success: light-dark(#0a6b2e, #7ee2a0);
+    --rex-color-success-hover: light-dark(#07541f, #a6ecbd);
+    --rex-color-on-success: light-dark(#ffffff, #000000);
+    --rex-color-success-text: light-dark(#0a6b2e, #7ee2a0);
+    --rex-color-danger: light-dark(#b3001b, #ff8a8a);
+    --rex-color-danger-hover: light-dark(#8a0015, #ffb0b0);
+    --rex-color-on-danger: light-dark(#ffffff, #000000);
+    --rex-color-danger-text: light-dark(#b3001b, #ff8a8a);
+    --rex-color-edit: light-dark(#003ea8, #ffd400);
+    --rex-color-inverse-bg: #000000;
+    --rex-color-inverse-bg-strong: #262626;
+    --rex-color-inverse-text: #ffffff;
+    --rex-color-inverse-text-strong: #ffffff;
+    --rex-color-inverse-link: #ffe14d;
+    --rex-color-inverse-border: rgb(255 255 255 / 0.6);
+    --rex-color-brand: light-dark(#003ea8, #ffd400);
+    --rex-color-logo-primary: light-dark(#000000, #ffffff);
+    --rex-color-logo-secondary: light-dark(#000000, #ffffff);
+    --rex-color-focus: light-dark(#000000, #ffd400);
+    --rex-color-selection: light-dark(#ffd400, #003ea8);
+    --rex-color-mark: light-dark(#ffd400, #003ea8);
+    --rex-color-code-bg: light-dark(#f2f2f2, #111111);
+    --rex-color-code-text: light-dark(#000000, #ffffff);
+}
+
+/* high contrast: thicker focus ring, underlined links, firm borders on buttons */
+:root[data-qb-theme="contrast"] {
+    :focus-visible { outline-width: 3px !important; outline-offset: 2px; }
+    .rex-main a:not(.rex-button) { text-decoration: underline; text-underline-offset: 0.15em; }
+    .rex-button { border-width: 2px; }
+}
+
+
 /* font size: the whole backend scales with the root size (rem) */
 :root[data-qb-scale="85"] { font-size: 85%; }
 :root[data-qb-scale="90"] { font-size: 90%; }
@@ -212,4 +306,17 @@
 .qn-theme-swatch--green { --qn-sw-a: #2e7344; --qn-sw-n: #14231a; --qn-sw-b: #eff3ee; }
 .qn-theme-swatch--white { --qn-sw-a: #2f3a4f; --qn-sw-n: #ffffff; --qn-sw-b: #fafafa; }
 .qn-theme-swatch--mauve { --qn-sw-a: #87507b; --qn-sw-n: #2a1d27; --qn-sw-b: #f6f1f4; }
+.qn-theme-swatch--fluid { --qn-sw-a: #c2410c; --qn-sw-n: #0f1b2d; --qn-sw-b: #f7f1ea; }
+.qn-theme-swatch--contrast { --qn-sw-a: #003ea8; --qn-sw-n: #000000; --qn-sw-b: #ffffff; }
 .qn-theme-swatch--petrol { --qn-sw-a: #0f6b72; --qn-sw-n: #0f2427; --qn-sw-b: #eef4f4; }
+
+/* Buttons by meaning (data-qb-buttons, default on): the core gives save, apply and edit the variant `success` in the
+   accent colour – here they are green, delete stays red, primary keeps the colour of the theme. Not on the coloured
+   header of edit sections, where the core inverts the button. */
+:root[data-qb-buttons="meaning"] .rex-button[data-variant="success"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+    --rex-button-color: var(--rex-color-on-success);
+    --rex-button-bg: var(--rex-color-success);
+    --rex-button-border: var(--rex-color-success);
+    --rex-button-bg-hover: var(--rex-color-success-hover);
+    --rex-button-border-hover: var(--rex-color-success-hover);
+}

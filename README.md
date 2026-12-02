@@ -124,23 +124,26 @@ Extension::register(QuickbarCommands::class, static function (QuickbarCommands $
 });
 ```
 
-## Appearance
+## My settings
 
-The **palette button** in the top bar opens the appearance for your own user: six colour themes for the backend
-(REDAXO, Blue, Green, White, Mauve, Petrol) and a slider for the font size (85 to 130 %). Changes apply at once and are
-stored on the server, so they follow you to every browser. Light or dark stays the setting in your profile – every
-theme has both variants.
+The button with the user cog in the top bar opens the settings of your own user – without a detour to the profile:
 
-The themes only replace colour tokens of the core; all text reaches 4.5:1, focus and inputs 3:1. Red stays reserved for
-“delete” and errors. The choice is written on the server as `data-qb-theme` and `data-qb-scale` on `<html>` – no
-flicker, no inline styles.
+- **Light, dark or automatic** – the profile setting, applied at once (disabled when the system forces a scheme)
+- **Colours**: REDAXO, fluid, Blue, Green, Petrol, Mauve, White and **High contrast** (text and buttons 7:1, thicker
+  focus, underlined links), each light and dark
+- **Font size** from 85 to 130 %
+- **Buttons by meaning** (on by default): save, apply and edit green, delete red, the main action in the colour above –
+  instead of everything in the accent colour of the core
+- **Backend language** and **start page after login** – like in the profile
+
+Colours, font size and buttons are stored per user by Quickbar; scheme, language and start page are written to the core
+user. The themes only replace colour tokens of the core; all text reaches at least 4.5:1. The choice is written on the
+server on `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – no flicker, no inline styles.
 
 <p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-mauve.png" width="49%" alt="Appearance: theme Mauve selected">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-dark.png" width="49%" alt="Theme Blue in the dark scheme">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-en.png" width="49%" alt="My settings in English with the theme fluid in dark">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-contrast-dark.png" width="49%" alt="High contrast in the dark scheme">
 </p>
-
-![Theme Blue with font size 130 %](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-130.png)
 
 ## Structure tree
 

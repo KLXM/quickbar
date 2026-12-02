@@ -126,23 +126,29 @@ Extension::register(QuickbarCommands::class, static function (QuickbarCommands $
 });
 ```
 
-## Darstellung
+## Meine Einstellungen
 
-Der **Paletten-Knopf** in der Kopfleiste öffnet die Darstellung für den eigenen Benutzer: sechs Farben fürs Backend
-(REDAXO, Blau, Grün, Weiß, Malve, Petrol) und ein Schieberegler für die Schriftgröße (85 bis 130 %). Die Änderung
-wirkt sofort und wird auf dem Server gespeichert, gilt also in jedem Browser. Hell oder dunkel bleibt die Einstellung
-im Profil – jede Farbe hat beide Varianten.
+Der Knopf mit dem Benutzer-Zahnrad in der Kopfleiste öffnet die Einstellungen des eigenen Benutzers – ohne Umweg über
+das Profil:
 
-Die Farben ersetzen nur Farb-Tokens des Cores, alle Texte erreichen 4,5:1, Fokus und Eingabefelder 3:1. Rot bleibt
-„löschen“ und Fehlern vorbehalten. Gesetzt wird die Wahl serverseitig als `data-qb-theme` und `data-qb-scale` am
-`<html>` – ohne Flackern, ohne Inline-Styles.
+- **Hell, Dunkel oder Automatisch** – die Einstellung des Profils, wirkt sofort (ausgegraut, wenn das System ein Schema
+  vorgibt)
+- **Farben**: REDAXO, fluid, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
+  dickerer Fokus, unterstrichene Links), jeweils hell und dunkel
+- **Schriftgröße** von 85 bis 130 %
+- **Schaltflächen nach Bedeutung** (Standard an): Speichern, Übernehmen und Editieren grün, Löschen rot, die Hauptaktion
+  in der Farbe oben – statt alles in der Akzentfarbe des Cores
+- **Backendsprache** und **Startseite nach dem Anmelden** – wie im Profil
+
+Farben, Schrift und Schaltflächen speichert Quickbar je Benutzer; Schema, Sprache und Startseite schreibt es in den
+Benutzer des Cores. Die Farben ersetzen nur Farb-Tokens des Cores, alle Texte erreichen mindestens 4,5:1. Gesetzt wird
+die Wahl serverseitig am `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – ohne Flackern, ohne
+Inline-Styles.
 
 <p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-mauve.png" width="49%" alt="Darstellung: Farbe Malve gewählt">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-dark.png" width="49%" alt="Farbe Blau im dunklen Design">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-fluid.png" width="49%" alt="Meine Einstellungen mit der Farbe fluid">
+  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-contrast-dark.png" width="49%" alt="Hoher Kontrast im dunklen Schema">
 </p>
-
-![Farbe Blau mit Schriftgröße 130 %](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-look-blue-130.png)
 
 ## Strukturbaum
 

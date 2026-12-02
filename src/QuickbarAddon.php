@@ -179,7 +179,8 @@ final class QuickbarAddon extends Addon
             . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_group_favorites')) . '</span>'
             . '</button>';
 
-        // look of the backend: themes and font size for this user
+        // settings of this user: colour scheme, language, start page and the look (themes, font size, buttons)
+        $config['settings'] = UserSettings::get($user) + ['url' => Url::backendController(UserSettingsApi::getUrlParams())];
         $config['appearance'] = Appearance::get($user) + [
             'url' => Url::backendController(AppearanceApi::getUrlParams()),
             'themes' => array_map(static fn (string $key): array => ['key' => $key, 'label' => I18n::msg('quickbar_theme_' . $key)], Appearance::THEMES),
@@ -191,10 +192,21 @@ final class QuickbarAddon extends Addon
             'appearanceSize' => I18n::msg('quickbar_appearance_size'),
             'appearanceReset' => I18n::msg('quickbar_appearance_reset'),
             'appearanceNote' => I18n::msg('quickbar_appearance_note'),
+            'appearanceButtons' => I18n::msg('quickbar_appearance_buttons'),
+            'appearanceButtonsNote' => I18n::msg('quickbar_appearance_buttons_note'),
+            'scheme' => I18n::msg('quickbar_settings_scheme'),
+            'schemeAuto' => I18n::msg('theme_auto'),
+            'schemeLight' => I18n::msg('theme_light'),
+            'schemeDark' => I18n::msg('theme_dark'),
+            'language' => I18n::msg('backend_language'),
+            'languageDefault' => I18n::msg('user_system_default'),
+            'startPage' => I18n::msg('quickbar_settings_start'),
+            'startPageDefault' => I18n::msg('user_system_default'),
+            'saved' => I18n::msg('quickbar_settings_saved'),
         ];
         $palette = '<button type="button" class="qn-look-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="qn-look"'
             . ' title="' . escape(I18n::msg('quickbar_appearance')) . '">'
-            . '<i class="rex-icon fa-solid fa-palette" aria-hidden="true"></i>'
+            . '<i class="rex-icon fa-solid fa-user-gear" aria-hidden="true"></i>'
             . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_appearance')) . '</span>'
             . '</button>';
 
