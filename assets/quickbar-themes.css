@@ -361,3 +361,28 @@
     --rex-button-bg-hover: var(--rex-color-success-hover);
     --rex-button-border-hover: var(--rex-color-success-hover);
 }
+
+/* Sand: outlined buttons – border and text in the colour of the action (dark: on a tinted fill), stronger on hover. With „buttons by
+   meaning“ save/edit green, otherwise in the accent colour. Not on the coloured header of edit sections. */
+:root[data-qb-theme="sand"] .rex-button:is([data-variant="primary"], [data-variant="success"], [data-variant="danger"]):not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+    --qb-line: var(--rex-color-accent);
+    --rex-button-color: var(--qb-line);
+    /* dark: a tinted fill behind the frame */
+    --rex-button-bg: light-dark(transparent, color-mix(in srgb, var(--qb-line) 16%, transparent));
+    --rex-button-border: var(--qb-line);
+    --rex-button-bg-hover: light-dark(color-mix(in srgb, var(--qb-line) 12%, transparent), color-mix(in srgb, var(--qb-line) 22%, transparent));
+    --rex-button-border-hover: var(--qb-line);
+    border-width: 1.5px;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--qb-line);
+    }
+}
+:root[data-qb-theme="sand"] .rex-button[data-variant="danger"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+    --qb-line: var(--rex-color-danger-text);
+}
+:root[data-qb-theme="sand"][data-qb-buttons="meaning"] .rex-button[data-variant="success"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+    --qb-line: var(--rex-color-success-text);
+}

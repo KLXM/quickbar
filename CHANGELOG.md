@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.7 – 2026-12-03
+
+- Sand: Schaltflächen mit Rahmen statt Füllung – Rahmen und Schrift in der Farbe der Aktion (Hauptaktion nachtblau bzw. sandbeige, Speichern grün, Löschen rot), im Dunkelmodus auf einer leichten Tönung. Kontrast in jedem Zustand mindestens 4,5:1.
+
 ## 1.0.0-beta.6 – 2026-12-03
 
 - Sand: Hauptbereich heller als die Seitenleiste; im Dunkelmodus warmes Sandbeige statt Pflaume als Akzent.
