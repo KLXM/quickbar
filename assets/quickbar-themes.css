@@ -277,7 +277,7 @@
     --rex-color-surface: light-dark(#ffffff, #000000);
     --rex-color-surface-subtle: light-dark(#ffffff, #000000);
     --rex-color-surface-muted: light-dark(#f2f2f2, #111111);
-    --rex-color-surface-strong: light-dark(#000000, #ffffff);
+    --rex-color-surface-strong: light-dark(#cccccc, #404040);
     --rex-color-surface-raised: light-dark(#ffffff, #000000);
     --rex-color-canvas: light-dark(#e6e6e6, #000000);
     --rex-color-canvas-header: light-dark(#f2f2f2, #1a1a1a);
@@ -325,6 +325,9 @@
     :focus-visible { outline-width: 3px !important; outline-offset: 2px; }
     .rex-main a:not(.rex-button) { text-decoration: underline; text-underline-offset: 0.15em; }
     .rex-button { border-width: 2px; }
+    /* headers of sections: the core paints them in the border colour (black here) – a light surface with the text colour
+       and a firm line instead */
+    .rex-section:not([data-variant]) > .rex-section-header { background: var(--rex-color-surface-muted); color: var(--rex-color-text); border-bottom: 2px solid var(--rex-color-border); }
 }
 
 
