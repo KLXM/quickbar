@@ -1,59 +1,21 @@
 # Changelog
 
-## 1.0.0-beta.8 – 2026-12-03
+Version für REDAXO 5 (Zweig `5.x`). Die Version für REDAXO 6 steht im Zweig `main`.
 
-- Hoher Kontrast: Kopfzeilen von Listen und Bereichen wieder lesbar (helle Fläche mit kräftiger Linie, dunkel umgekehrt), Reiter mittelgrau statt schwarz.
+## 1.0.0-beta1 – unveröffentlicht
 
-## 1.0.0-beta.7 – 2026-12-03
+Erste Version für REDAXO 5.18 und neuer (PHP 8.2 und neuer), portiert von Quickbar 1.0.0-beta.8 für REDAXO 6.
 
-- Sand: Schaltflächen mit Rahmen statt Füllung – Rahmen und Schrift in der Farbe der Aktion (Hauptaktion nachtblau bzw. sandbeige, Speichern grün, Löschen rot), im Dunkelmodus auf einer leichten Tönung. Kontrast in jedem Zustand mindestens 4,5:1.
-
-## 1.0.0-beta.6 – 2026-12-03
-
-- Sand: Hauptbereich heller als die Seitenleiste; im Dunkelmodus warmes Sandbeige statt Pflaume als Akzent.
-
-## 1.0.0-beta.5 – 2026-12-03
-
-- Neue Farbe **Sand** im Stil von KLXM: helles Beige mit Abstufungen bis Weiß, auch die Seitenleiste, Nachtblau für Schaltflächen, Pflaume für Links, Hauptbereich heller als die Seitenleiste; dunkel mit warmem Sandbeige als Akzent (Kontrast geprüft). Neun Farben in drei Reihen.
-
-## 1.0.0-beta.4 – 2026-12-03
-
-- **Meine Einstellungen** statt nur Darstellung: Hell/Dunkel/Automatisch, Backendsprache und Startseite nach dem Anmelden direkt aus der Kopfleiste (geschrieben in den Benutzer des Cores, wie im Profil).
-- **Schaltflächen nach Bedeutung** (Standard an): Speichern, Übernehmen und Editieren grün, Löschen rot, Hauptaktion in der Theme-Farbe.
-- Zwei neue Farben: **fluid** (Orange und Nachtblau) und **Hoher Kontrast** (7:1, dickerer Fokus, unterstrichene Links).
-- Kleinere Farbfelder, acht Farben in zwei Reihen.
-
-## 1.0.0-beta.3 – 2026-12-03
-
-- **Darstellung je Benutzer:** neuer Paletten-Knopf in der Kopfleiste mit sechs Farben fürs Backend (REDAXO, Blau, Grün, Weiß, Malve, Petrol – jeweils hell und dunkel, Kontrast nach WCAG geprüft) und einem Schieberegler für die Schriftgröße (85–130 %). Wirkt sofort, gespeichert auf dem Server; Rot bleibt „löschen“ und Fehlern vorbehalten.
-
-## 1.0.0-beta.2 – 2026-11-29
-
-- Bricht: Attribut heißt jetzt `#[AsQuickbarProvider]` (statt `#[AsProvider]`) – eigene Quellen anpassen, danach `bin/console cache:clear`
-- Kommentare im Code (PHP, JS, CSS) englisch
-
-## 1.0.0-beta.1 – 2026-11-18
-
-Neuentwicklung von quick_navigation für REDAXO 6 als eigenes KLXM-AddOn „Quickbar“ (klxm/quickbar). quick_navigation für REDAXO 5 bleibt bei Friends Of REDAXO.
-
-- Befehlspalette mit ⌘K / Strg+K und Suchknopf in der Kopfleiste
-- Live-Suche über Backend-Seiten, Artikel und Kategorien, Medienpool und Benutzer – nach den Rechten des Benutzers
-- Kürzel `p:`, `a:`, `m:`, `u:` für die Suche in einer Quelle
-- Zuletzt geöffnet (im Browser) und zuletzt bearbeitet
-- Zusatzaktionen je Treffer, Öffnen in neuem Tab
-- Erweiterbar über `#[AsProvider]` bzw. `Quickbar::register()`
-- Strukturbaum neben der Suche: aufgeklappt bis zur aktuellen Seite, lädt Ebenen nach, Sprachumschaltung, Mountpoints
-- Medienpool: Live-Suche im Suchfeld mit „zuletzt bearbeitet“, Übernehmen im Auswahl-Modus, Sortierung (neueste, Dateiname, Titel)
-- Strukturbaum mit Suche (ganze Struktur, Treffer mit ihren Kategorien); Kopfleiste nur mit Symbol-Knöpfen (Lupe, Baum)
-- Domains: Extension Point QuickbarDomains für AddOns (fluid, yrewrite …) – Domain-Auswahl im Strukturbaum, Domain-Badge in der Palette
-- Medienpool: Blättern in der Detailansicht (‹ ›, Pfeiltasten, Vorschau), Liste mit eindeutiger Reihenfolge
-- YForm: Knopf mit den erlaubten Tabellen und „+“ für neue Datensätze, Suche in Datensätzen mit y:
-- Befehle mit > (neuer Artikel/Kategorie hier, Medium hochladen, neuer Datensatz; Admins: Designer, neuer Benutzer, Cache löschen), erweiterbar per QuickbarCommands
-- Unveröffentlicht (w:): Seiten mit abweichender Arbeitsversion, ohne Eingabe gleich in der Palette
-- Palette: Auswahl der Quelle neben dem Suchfeld (Dropdown des Cores, Kürzel klein daneben) statt Kürzel-Chips im Fuß
-- Favoriten je Benutzer (Stern, ⌘D, „Aktuelle Seite merken“, f:), Medienkategorien in der Suche, Favoriten ganz oben
-- Favoriten-Stern in der Kopfleiste: gefüllt bei gemerkter Seite, Panel mit „Diese Seite merken“ und den Favoriten
-- README auf Englisch (README.md) und Deutsch (README.de.md)
-- Linkmap: Live-Suche über Artikel und Kategorien (Name, ID), zuletzt bearbeitet, „übernehmen“ im Auswahl-Modus
-- Barrierefreiheit: axe-Prüfung ohne Befunde – Listboxen nur mit Optionen, Kontraste (aktive Zeile, Offline, Panel-Köpfe), Panels als Dialog, Schließen-Knopf benannt
-- Tests: PHPUnit für Query::score(), Favorites::normalize() und die Rechteprüfung aller Quellen (Integration)
+- Befehlspalette (⌘K / Strg+K) mit Seiten, Struktur, Medien, YForm, Benutzern, Befehlen, Favoriten und – mit dem Plugin
+  Arbeitsversion – unveröffentlichten Änderungen; Strukturbaum, YForm-Tabellen und Favoriten in der Kopfleiste
+  (`META_NAVI`), hell, dunkel und in der schmalen Ansicht.
+- **Neue Quelle Snippets** (`s:`): Übersetzungen nach Schlüssel und Text, Titel in der Backendsprache, Treffer öffnet
+  die gefilterten Übersetzungen; Snippets nach Schlüssel, Titel, Beschreibung und Inhalt – mit den Rechten des AddOns
+  Snippets.
+- Recht `quickbar[]`; geladen nur für angemeldete Benutzer mit Recht bzw. Admins, nicht bei der Zwei-Faktor-Prüfung.
+- Quellen über `Quickbar::register()` und den Extension Point `QUICKBAR_PROVIDERS`; Befehle und Domains über
+  `QUICKBAR_COMMANDS` und `QUICKBAR_DOMAINS`; yrewrite-Domains eingebaut.
+- Medienpool (Fenster): Live-Suche, Sortierung, Blättern, Übernehmen für Medienfelder und Medienlisten – aus, solange
+  quick_navigation für den Benutzer aktiv ist. Linkmap: Suchfeld mit Übernehmen.
+- Bei der Installation werden die Favoriten aus quick_navigation übernommen (für Benutzer ohne Quickbar-Favoriten).
+- Nicht enthalten: „Meine Einstellungen“ (Farben, Schriftgröße, Schaltflächen nach Bedeutung).

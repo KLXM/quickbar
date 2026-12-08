@@ -1,39 +1,34 @@
-<p align="right">🌎 <a href="https://github.com/KLXM/quickbar/blob/main/README.md">English</a></p>
+<p align="right">🌎 <a href="https://github.com/KLXM/quickbar/blob/5.x/README.md">English</a></p>
 
-![Quickbar für REDAXO 6 – Befehlspalette, Favoriten, Strukturbaum](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-title.png)
+# Quickbar für REDAXO 5
 
-# Quickbar für REDAXO 6
+**Befehlspalette (⌘K / Strg+K) für das Backend von REDAXO 5** – die Portierung von Quickbar für REDAXO 6 (Zweig
+[`main`](https://github.com/KLXM/quickbar/tree/main)) auf REDAXO 5.18 und neuer.
 
-**Der Nachfolger von [quick_navigation](https://github.com/FriendsOfREDAXO/quick_navigation) für REDAXO 6.**
+Schnell überall hin im Backend: eine **Befehlspalette** mit Live-Suche über Seiten, Struktur, Medien, Snippets,
+YForm-Datensätze und Benutzer und mit **Befehlen** (`>`), **Favoriten** je Benutzer, ein **Strukturbaum** mit Suche,
+**YForm-Tabellen** mit „+“ für neue Datensätze und eine **Live-Suche im Medienpool und in der Linkmap** – immer nur über
+das, was der angemeldete Benutzer auch öffnen darf. Andere AddOns erweitern die Suche um eigene Quellen und tragen ihre
+Domains ein.
 
-Schnell überall hin im Backend: eine **Befehlspalette** mit Live-Suche über Seiten, Struktur, Medien, YForm-Datensätze
-und Benutzer und mit **Befehlen** (`>`), **Favoriten** je Benutzer, ein **Strukturbaum** mit Suche, **YForm-Tabellen**
-mit „+“ für neue Datensätze und eine **Live-Suche im Medienpool** – immer nur über das, was der angemeldete Benutzer auch
-öffnen darf. Andere AddOns erweitern die Suche um eigene Quellen und tragen ihre Domains ein.
+## Voraussetzungen und Installation
 
-![Lupe, Favoriten, Strukturbaum und YForm-Tabellen in der Kopfleiste](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-header.png)
+- REDAXO **5.18** oder neuer, PHP **8.2** oder neuer
+- optional: YForm 4 oder 5, yrewrite, Snippets, Plugin Arbeitsversion (structure/version)
 
-> Quickbar ist der Nachfolger von [quick_navigation](https://github.com/FriendsOfREDAXO/quick_navigation): neu
-> entwickelt für REDAXO 6, als eigenes AddOn von KLXM mit neuem Namen. **quick_navigation für REDAXO 5 wird bei Friends Of REDAXO
-> weiter gepflegt**; Updates kommen dort wie gewohnt über den Installer.
+AddOn nach `redaxo/src/addons/quickbar` legen (Ordnername `quickbar`) und unter AddOns installieren und aktivieren.
 
-## Installation
+Die Knöpfe erscheinen für Administratoren und für Benutzer mit dem Recht **`quickbar[]`** (Rollen → Allgemeine Rechte).
 
-```bash
-composer require klxm/quickbar:^1.0@beta
-php bin/console migrate
-```
+Quickbar und [quick_navigation](https://github.com/FriendsOfREDAXO/quick_navigation) können nebeneinander laufen. Bei
+der Installation übernimmt Quickbar die Favoriten aus quick_navigation (Kategorien und AddOn-Seiten) für jeden Benutzer,
+der in Quickbar noch keine Favoriten hat.
 
 ## Befehlspalette
 
-**⌘K** (Mac) bzw. **Strg+K** – oder die Lupe in der Kopfleiste – öffnet die Palette. Ohne Eingabe zeigt sie die Favoriten, die
-**zuletzt geöffneten** Treffer (im Browser gespeichert) und die **zuletzt bearbeiteten** Artikel; beim Tippen sucht sie
-live, gruppiert nach Quelle, die Fundstellen hervorgehoben.
-
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-palette-empty.png" width="49%" alt="Palette ohne Eingabe: zuletzt bearbeitet">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-palette.png" width="49%" alt="Palette mit Treffern aus Seiten und Struktur">
-</p>
+**⌘K** (Mac) bzw. **Strg+K** – oder die Lupe in der Kopfleiste – öffnet die Palette. Ohne Eingabe zeigt sie die
+Favoriten, die **zuletzt geöffneten** Treffer (im Browser gespeichert) und die **zuletzt bearbeiteten** Artikel; beim
+Tippen sucht sie live, gruppiert nach Quelle, die Fundstellen hervorgehoben.
 
 | Taste | Wirkung |
 | --- | --- |
@@ -44,59 +39,53 @@ live, gruppiert nach Quelle, die Fundstellen hervorgehoben.
 | ⌘↵ / Strg+↵ / ⇧↵ | in neuem Tab öffnen |
 | → / ← | Zusatzaktionen des Treffers (z. B. „In der Struktur zeigen“, „Ansehen“) |
 | ⌘D / Strg+D | zu den Favoriten bzw. entfernen |
-| esc | Eingabe leeren, dann schließen |
+| esc | Auswahl der Quelle schließen, Eingabe leeren, dann schließen |
 
 Nur in einer Quelle suchen: entweder über die Auswahl links neben dem Suchfeld („Alles“, „Seiten“, „Medien“ …, das
-Kürzel steht klein daneben) oder direkt mit dem Kürzel. Die Auswahl setzt das Kürzel ins Feld und behält den Suchbegriff;
-wer das Kürzel tippt, sieht die Auswahl mitgehen. Eine Zahl findet den Artikel mit dieser ID.
-
-![Auswahl der Quelle mit Kürzeln](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-scope.png)
+Kürzel steht daneben) oder direkt mit dem Kürzel. Eine Zahl findet den Artikel mit dieser ID.
 
 | Kürzel | Quelle |
 | --- | --- |
 | `f:` | Favoriten |
 | `>` | Befehle – siehe unten |
-| `w:` | Unveröffentlicht – Seiten, deren Arbeitsversion vom Live-Stand abweicht (nur mit aktiver Arbeitsversion) |
+| `w:` | Unveröffentlicht – Seiten, deren Arbeitsversion vom Live-Stand abweicht (nur mit Plugin Arbeitsversion) |
 | `p:` | Backend-Seiten (auch Unterseiten von AddOns) |
 | `a:` | Artikel und Kategorien – nach Name oder ID |
 | `m:` | Medienpool – Medien nach Titel und Dateiname (mit Vorschaubild) und Medienkategorien |
+| `s:` | Snippets – Übersetzungen und Snippets (nur mit dem AddOn Snippets) |
 | `y:` | YForm-Datensätze – Textfelder aller Tabellen, die man sehen darf, oder die ID (nur mit YForm) |
 | `u:` | Benutzer (nur mit Recht auf die Benutzerverwaltung) |
 
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-palette-media.png" width="49%" alt="Nur im Medienpool suchen mit m:">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-dark.png" width="49%" alt="Palette im dunklen Design">
-</p>
+Treffer im Medienpool öffnen sich im Medienpool-Fenster von REDAXO 5.
 
 ### Favoriten
 
-Jeder Benutzer hat eigene Favoriten – auf dem Server gespeichert, also in jedem Browser gleich.
+Jeder Benutzer hat eigene Favoriten – auf dem Server gespeichert, also in jedem Browser gleich. Der **Stern in der
+Kopfleiste** ist gefüllt, wenn die aktuelle Seite gemerkt ist; ein Klick öffnet die Favoriten mit „Diese Seite merken“
+bzw. „Gemerkt – entfernen“. In der Palette wird mit dem Stern an einem Treffer oder mit **⌘D / Strg+D** gemerkt, der
+Befehl **„Diese Seite merken“** (`>`) merkt die aktuelle Seite. Gespeichert wird die Adresse ohne Sicherheitstoken;
+Befehle mit Token wie „Cache löschen“ lassen sich nicht merken.
 
-Der **Stern in der Kopfleiste** ist gefüllt, wenn die aktuelle Seite gemerkt ist. Ein Klick öffnet die Favoriten: oben
-„Diese Seite merken“ bzw. „Gemerkt – entfernen“, darunter die Favoriten zum Springen (× entfernt, ab acht mit Filter),
-unten „In der Palette durchsuchen“.
+### Snippets
 
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-favorites.png" width="40%" alt="Favoriten-Panel am Stern in der Kopfleiste">
-</p>
+Mit dem AddOn [Snippets](https://github.com/FriendsOfREDAXO/snippets) sucht die Palette (Kürzel `s:`) in
 
-In der Palette wird mit dem Stern an einem Treffer oder mit **⌘D / Strg+D** gemerkt: Seiten, Artikel, Kategorien, Medien, Medienkategorien, YForm-Datensätze
-und Befehle wie „Neuer Datensatz: Projekte“. Der Befehl **„Diese Seite merken“** (`>`) merkt die Seite, auf der man
-gerade ist – auch eine gefilterte YForm-Liste oder die Seite eines AddOns. Ohne Eingabe stehen die Favoriten ganz oben,
-`f:` zeigt nur sie; derselbe Stern entfernt sie wieder.
+- **Übersetzungen** (`rex_snippets_string` und `rex_snippets_string_value`): nach Schlüssel und Text in allen
+  Sprachen. Der Titel ist der Text in der Backendsprache des Benutzers (sonst in der Startsprache), die zweite Zeile
+  der Schlüssel. Der Treffer öffnet die Übersetzungen, gefiltert auf den Schlüssel
+  (`snippets/translations&search=<schlüssel>`).
+- **Snippets** (`rex_snippets_snippet`): nach Schlüssel, Titel, Beschreibung und Inhalt. Mit Bearbeitungsrecht öffnet der
+  Treffer das Formular des Snippets, sonst die Übersicht, gefiltert auf den Schlüssel.
 
-Gespeichert wird die Adresse ohne Sicherheitstoken. Seiten zum Ansehen, Bearbeiten und Anlegen brauchen keins
-(YForm prüft das Token erst beim Speichern und Löschen per POST), Befehle mit Token wie „Cache löschen“ lassen sich nicht
-merken.
+Rechte wie im AddOn Snippets: Übersetzungen nur mit `snippets[translate]` oder `snippets[admin]`, Snippets mit
+`snippets[viewer]`, `snippets[editor]` oder `snippets[admin]`; bearbeiten nur Editoren, PHP-Snippets nur mit
+`snippets[admin]`. Zusätzlich muss die jeweilige Backend-Seite für den Benutzer erreichbar sein.
 
 ### Unveröffentlicht
 
-Ist die Arbeitsversion aktiv (System → Einstellungen), listet die Palette Seiten, deren Arbeitsversion vom Live-Stand
-abweicht – Blöcke, Reihenfolge, Inhalte oder Status, „neu“ für Seiten ohne Live-Stand. Ohne Eingabe stehen die neuesten
-gleich mit in der Palette, `w:` zeigt alle; Pfad, Zeitpunkt und wer zuletzt geändert hat stehen in der zweiten Zeile.
-Das gilt für die Arbeitsversion des Cores und damit auch für fluid.
-
-![Unveröffentlichte Arbeitsversionen](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-workversion.png)
+Mit dem Plugin Arbeitsversion (structure/version) listet die Palette Seiten, deren Arbeitsversion vom Live-Stand
+abweicht – Blöcke, Reihenfolge oder Inhalte, „neu“ für Seiten ohne Live-Stand. Ohne Eingabe stehen die neuesten gleich
+mit in der Palette, `w:` zeigt alle.
 
 ### Befehle
 
@@ -104,162 +93,113 @@ Mit `>` zeigt die Palette Befehle, passende erscheinen auch in der normalen Such
 ausführen darf:
 
 - Neuer Artikel / neue Kategorie – in der Kategorie, in der man gerade ist (sonst Hauptebene)
-- Medium hochladen
+- Medium hochladen (im Medienpool-Fenster)
 - Neuer Datensatz für jede YForm-Tabelle mit Bearbeitungsrecht
-- nur Admins: Tabellenstruktur bearbeiten (YForm-Designer), neuer Benutzer, Cache löschen
+- nur Admins: Tabellenstruktur bearbeiten (YForm), neuer Benutzer, Cache löschen
 
-Befehle landen nicht unter „Zuletzt geöffnet“.
-
-![Befehle in der Palette](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-commands.png)
-
-Weitere Befehle trägt ein AddOn über den Extension Point `QuickbarCommands` ein (Liste von `Item`, Rechte über
-`$ep->query->user`):
+Weitere Befehle trägt ein AddOn über den Extension Point `QUICKBAR_COMMANDS` ein (Liste von `Item`, die Suche im Parameter
+`query`, Rechte über `$query->user`):
 
 ```php
-Extension::register(QuickbarCommands::class, static function (QuickbarCommands $ep): array {
-    $commands = $ep->subject;
-    if ($ep->query->user->admin) {
-        $commands[] = new Item('Sitemap neu erzeugen', Url::backendPage('seo/sitemap', ['func' => 'generate']), icon: 'rex-icon fa-sitemap');
+use Klxm\Quickbar\Item;
+
+rex_extension::register('QUICKBAR_COMMANDS', static function (rex_extension_point $ep): array {
+    $commands = $ep->getSubject();
+    if ($ep->getParam('query')->user->isAdmin()) {
+        $commands[] = new Item('Sitemap neu erzeugen', rex_url::backendPage('seo/sitemap', ['func' => 'generate'], false), icon: 'rex-icon fa-sitemap');
     }
 
     return $commands;
 });
 ```
 
-## Meine Einstellungen
-
-Der Knopf mit dem Benutzer-Zahnrad in der Kopfleiste öffnet die Einstellungen des eigenen Benutzers – ohne Umweg über
-das Profil:
-
-- **Hell, Dunkel oder Automatisch** – die Einstellung des Profils, wirkt sofort (ausgegraut, wenn das System ein Schema
-  vorgibt)
-- **Farben**: REDAXO, fluid, Sand, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
-  dickerer Fokus, unterstrichene Links), jeweils hell und dunkel
-- **Schriftgröße** von 85 bis 130 %
-- **Schaltflächen nach Bedeutung** (Standard an): Speichern, Übernehmen und Editieren grün, Löschen rot, die Hauptaktion
-  in der Farbe oben – statt alles in der Akzentfarbe des Cores
-- **Backendsprache** und **Startseite nach dem Anmelden** – wie im Profil
-
-Farben, Schrift und Schaltflächen speichert Quickbar je Benutzer; Schema, Sprache und Startseite schreibt es in den
-Benutzer des Cores. Die Farben ersetzen nur Farb-Tokens des Cores, alle Texte erreichen mindestens 4,5:1. Gesetzt wird
-die Wahl serverseitig am `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – ohne Flackern, ohne
-Inline-Styles.
-
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-fluid.png" width="49%" alt="Meine Einstellungen mit der Farbe fluid">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-contrast-dark.png" width="49%" alt="Hoher Kontrast im dunklen Schema">
-</p>
-
 ## Strukturbaum
 
 Der Knopf neben dem Stern öffnet die Struktur als Baum – aufgeklappt bis zum Artikel bzw. zur Kategorie, auf der man
-gerade ist. Unterebenen werden erst beim Aufklappen geladen. Ein Klick auf eine Kategorie öffnet sie in der Struktur,
-auf einen Artikel dessen Inhalt; „Inhalt bearbeiten“ und „Ansehen“ erscheinen beim Überfahren. Bei mehreren Sprachen
-wird oben umgeschaltet. Wer nur Teile der Struktur darf, sieht seine Mountpoints.
+gerade ist. Unterebenen werden erst beim Aufklappen geladen. Bei mehreren Sprachen wird oben umgeschaltet. Wer nur Teile
+der Struktur darf, sieht seine Mountpoints. Das Suchfeld oben im Baum durchsucht die ganze Struktur (Name oder ID).
 
-Das Suchfeld oben im Baum durchsucht die ganze Struktur (Name oder ID) und zeigt nur die Treffer mit ihren Kategorien,
-aufgeklappt.
-
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-tree.png" width="40%" alt="Strukturbaum, aufgeklappt bis zur aktuellen Seite">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-tree-search.png" width="40%" alt="Suche im Strukturbaum">
-</p>
-
-Tastatur: Das Suchfeld hat beim Öffnen den Fokus, ↓ springt in den Baum, ↵ öffnet den ersten Treffer. Im Baum: ↑ ↓,
-→ aufklappen bzw. hinein, ← zuklappen bzw. hinauf, Pos1/Ende, ↵ öffnen (⌘↵ neuer Tab), ein Buchstabe springt zum
-nächsten Eintrag mit diesem Anfang, esc schließt.
+Tastatur: ↓ springt vom Suchfeld in den Baum; im Baum ↑ ↓, → aufklappen, ← zuklappen, Pos1/Ende, ↵ öffnen (⌘↵ neuer
+Tab), ein Buchstabe springt zum nächsten Eintrag mit diesem Anfang, esc schließt.
 
 ## YForm
 
-Mit YForm erscheint ein weiterer Knopf in der Kopfleiste: Er listet die Tabellen, die der Benutzer sehen darf (ab sieben
-mit Filter), „+“ legt direkt einen neuen Datensatz an (nur mit Bearbeitungsrecht), und „In Datensätzen suchen“ öffnet die
-Palette mit `y:`. Die Suche geht über alle Textfelder der erlaubten Tabellen; ohne Suchbegriff zeigt `y:` die neuesten
-Datensätze je Tabelle.
-
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-yform.png" width="34%" alt="YForm-Tabellen mit + für neue Datensätze">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-yform-search.png" width="64%" alt="Suche in YForm-Datensätzen mit y:">
-</p>
+Mit YForm erscheint ein weiterer Knopf in der Kopfleiste: Er listet die Tabellen, die der Benutzer sehen darf, „+“ legt
+direkt einen neuen Datensatz an (nur mit Bearbeitungsrecht), und „In Datensätzen suchen“ öffnet die Palette mit `y:`.
 
 ## Medienpool
 
-Der Medienpool läuft in REDAXO 6 als eigenes Fenster bzw. als Overlay beim Auswählen eines Mediums. Dort erweitert
-Quickbar das vorhandene Suchfeld:
+Der Medienpool ist in REDAXO 5 ein eigenes Fenster. Dort erweitert Quickbar das vorhandene Suchfeld:
 
-- **Live-Suche:** Treffer erscheinen beim Tippen unter dem Feld (Vorschaubild, Dateiname, Kategorie, Größe), ↑ ↓ wählen,
-  ↵ öffnet das Medium.
-- **Zuletzt bearbeitet:** ein Klick ins leere Suchfeld zeigt die zuletzt geänderten Medien.
-- **Auswählen:** im Auswahl-Modus eines Medienfelds hat jeder Treffer „übernehmen“, ↵ übernimmt direkt; die erlaubten
-  Dateitypen des Felds gelten auch hier.
-- **Sortierung:** der Knopf neben der Suche schaltet die Liste zwischen „neueste zuerst“, Dateiname und Titel um
-  (bleibt gespeichert).
-- **Blättern:** in der Detailansicht eines Mediums führen ‹ › (oder die Pfeiltasten ← →) zum vorigen bzw. nächsten
-  Medium – in derselben Reihenfolge wie die Liste (Kategorie, Dateitypen, Sortierung); beim Überfahren zeigt eine
-  Vorschau, wohin es geht. Auch im Auswahl-Modus, „übernehmen“ bleibt.
+- **Live-Suche** mit Vorschaubild, Dateiname, Kategorie und Größe; ↑ ↓ wählen, ↵ öffnet das Medium
+- **Zuletzt bearbeitet** bei einem Klick ins leere Suchfeld
+- **Übernehmen** im Auswahl-Modus eines Medienfelds bzw. einer Medienliste, mit den erlaubten Dateitypen des Felds
+- **Sortierung** der Liste: neueste zuerst, Dateiname oder Titel (bleibt gespeichert)
+- **Blättern** in der Detailansicht mit ‹ › bzw. ← →, in der Reihenfolge der Liste
 
-![Live-Suche im Medienpool beim Auswählen eines Bildes](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-mediapool.png)
+Hat der Benutzer quick_navigation (Recht `quick_navigation[]`), bleibt dieser Teil aus – quick_navigation bringt dort
+eigene Suche, Sortierung und Blättern mit.
 
 ## Linkmap
 
-Auch die Linkmap (Artikel auswählen) bekommt oben ein Suchfeld: Artikel und Kategorien nach Name oder ID, mit Pfad, in
-der Sprache der Linkmap und nach den Rechten des Benutzers. Ein Klick ins leere Feld zeigt die zuletzt bearbeiteten
-Artikel. Im Auswahl-Modus hat jeder Treffer „übernehmen“, ↵ übernimmt direkt; ein Klick auf die Zeile springt in der
-Linkmap zur Kategorie des Artikels.
+Die klassische Linkmap bekommt oben ein Suchfeld: Artikel und Kategorien nach Name oder ID, mit Pfad, in der Sprache der
+Linkmap und nach den Rechten des Benutzers. Im Auswahl-Modus übernimmt ↵ bzw. „übernehmen“ den Artikel direkt.
+AddOns, die die Linkmap durch eine eigene Seite ersetzen, bekommen kein Suchfeld.
 
 ## Rechte
 
-Die Suche läuft über API-Funktionen (nur lesend, mit CSRF-Token). Jede Quelle prüft selbst:
+Die Suche läuft über API-Funktionen (nur lesend, Favoriten mit CSRF-Token). Quickbar lädt nur für angemeldete Benutzer
+mit `quickbar[]` oder Admin-Rechten, nicht auf der Seite der Zwei-Faktor-Prüfung. Jede Quelle prüft selbst:
 
-- **Seiten:** `Page::checkPermission()` – wie die Navigation; versteckte Seiten und Popups bleiben draußen
-- **Struktur und Baum:** Kategorie-Rechte (`StructurePermission`, Mountpoints) und Sprach-Rechte
-- **Medien:** Medienpool-Rechte je Kategorie (`MediaPoolPermission`)
-- **YForm:** Lese- bzw. Bearbeitungsrecht je Tabelle (`Access::canView()`/`canEdit()`); „+“ nur mit Bearbeitungsrecht
-- **Benutzer:** Recht `users[]`; Administratoren sehen nur Administratoren
-- **Unveröffentlicht:** Kategorie- und Sprach-Rechte wie in der Struktur
-- **Befehle:** je Befehl das passende Recht (Anlegen in der Kategorie, Medienpool, YForm-Bearbeitung); Designer, neuer
-  Benutzer und Cache löschen nur für Admins
+- **Seiten:** `rex_be_page::checkPermission()` – wie die Navigation; versteckte Seiten und Popups bleiben draußen
+  (außer dem Medienpool)
+- **Struktur, Baum, Unveröffentlicht:** Kategorie-Rechte (`rex_structure_perm`, Mountpoints) und Sprach-Rechte
+- **Medien:** Medienpool-Rechte je Kategorie (`rex_media_perm`)
+- **Snippets:** siehe oben
+- **YForm:** Lese- bzw. Bearbeitungsrecht je Tabelle; „+“ nur mit Bearbeitungsrecht
+- **Benutzer:** Recht `users[]`; Administratoren erscheinen nur für Administratoren
+- **Befehle:** je Befehl das passende Recht; YForm-Designer, neuer Benutzer und Cache löschen nur für Admins
 
 ## Eigene Quellen
 
-Ein AddOn liefert Treffer mit einer Klasse, die `Provider` implementiert und das Attribut `AsQuickbarProvider` trägt – mehr
-braucht es nicht, die Klasse wird automatisch gefunden:
+Eine Quelle implementiert `Klxm\Quickbar\Provider` und wird im `boot.php` des eigenen AddOns angemeldet:
 
 ```php
 use Klxm\Quickbar\Action;
-use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
-use Redaxo\Core\Filesystem\Url;
 
-#[AsQuickbarProvider('news', priority: 40, prefix: 'n')]
 final class NewsProvider implements Provider
 {
     public function label(?Query $query = null): string
     {
-        return 'News';
+        return rex_i18n::msg('project_quickbar_news');
     }
 
     public function search(Query $query): iterable
     {
-        // Rechte prüfen – nur liefern, was der Benutzer öffnen darf
+        // Rechte zuerst – nur liefern, was der Benutzer öffnen darf
         if ($query->isEmpty() || !$query->user->hasPerm('news[]')) {
             return;
         }
 
-        foreach (News::query()->where('title', $query->like(), 'LIKE')->find() as $news) {
-            $score = $query->score($news->title, $news->teaser);
+        $rows = rex_sql::factory()->getArray(
+            'SELECT id, title, teaser, online, article_id FROM ' . rex::getTable('news') . ' WHERE title LIKE ? LIMIT 50',
+            [$query->like()],
+        );
+        foreach ($rows as $row) {
+            $score = $query->score((string) $row['title'], (string) $row['teaser']);
             if (0 === $score) {
                 continue;
             }
 
             yield new Item(
-                title: $news->title,
-                url: Url::backendPage('news', ['func' => 'edit', 'id' => $news->id]),
-                meta: $news->date->format('d.m.Y'),
-                icon: 'rex-icon fa-newspaper',
-                badge: $news->online ? null : 'offline',
-                actions: [new Action('Ansehen', $news->getUrl(), 'rex-icon rex-icon-external-link', external: true)],
+                title: (string) $row['title'],
+                url: rex_url::backendPage('news', ['func' => 'edit', 'id' => $row['id']], false),
+                icon: 'rex-icon fa-newspaper-o',
+                badge: $row['online'] ? null : 'offline',
+                actions: [new Action(rex_i18n::msg('project_quickbar_view'), rex_getUrl((int) $row['article_id']), 'rex-icon fa-external-link', external: true)],
                 score: $score,
             );
         }
@@ -267,83 +207,75 @@ final class NewsProvider implements Provider
 }
 ```
 
-- `AsQuickbarProvider(key, priority, prefix, limit)` – `priority` ordnet die Gruppen (Favoriten 110, Seiten 100, Befehle 95, Unveröffentlicht 92, Struktur 90, Medien 80,
-  YForm 60, Benutzer 50),
-  ein gleicher `key` mit höherer Priorität ersetzt eine vorhandene Quelle, `prefix` ist das Kürzel für `x:`, `limit` die
-  Zahl der Treffer ohne Kürzel (Standard 6).
-- `Query` – `term`, `words`, `user`, `limit`, `scoped` (per Kürzel gewählt), `isEmpty()`, `isId()`, `like()` (fertiges
-  Muster für SQL `LIKE`) und `score()` für die Reihenfolge (gleich > beginnt mit > Wortanfang > enthalten, 0 = passt
-  nicht).
-- `Item` – Titel, Adresse, zweite Zeile, Icon oder Vorschaubild, Badge, Zusatzaktionen; `score` sortiert innerhalb der
-  Gruppe.
-- Bei leerer Eingabe darf eine Quelle Vorschläge liefern (z. B. „zuletzt bearbeitet“) oder nichts.
-
-Ohne Attribut, etwa abhängig von der Konfiguration, im `boot()` des eigenen AddOns:
-
 ```php
-Quickbar::register('news', new NewsProvider(), priority: 40, prefix: 'n');
-Quickbar::unregister('users'); // eingebaute Quelle abschalten
+// boot.php des eigenen AddOns
+if (rex::isBackend() && rex_addon::get('quickbar')->isAvailable()) {
+    Klxm\Quickbar\Quickbar::register('news', NewsProvider::class, priority: 40, prefix: 'n');
+}
 ```
 
-Wirft eine Quelle eine Exception, fehlt nur ihre Gruppe (im Entwicklungsmodus wird der Fehler angezeigt).
+- `Quickbar::register(key, provider, priority, prefix, limit)` – `provider` als Objekt oder Klassenname (wird erst bei der
+  Suche erzeugt). `priority` ordnet die Gruppen (Favoriten 110, Seiten 100, Befehle 95, Unveröffentlicht 92,
+  Struktur 90, Medien 80, Snippets 70, YForm 60, Benutzer 50), ein gleicher `key` ersetzt eine vorhandene Quelle,
+  `prefix` ist das Kürzel, `limit` die Zahl der Treffer ohne Kürzel (Standard 6).
+- `Quickbar::unregister('users')` schaltet eine eingebaute Quelle ab – auch eine, die erst später angemeldet wird.
+- Wer erst kurz vor der Suche anmelden möchte (z. B. abhängig von der Konfiguration), nutzt den Extension Point
+  `QUICKBAR_PROVIDERS`; er wird einmal vor der ersten Suche ausgelöst (Subject: die angemeldeten Schlüssel).
+- `Query` – `term`, `words`, `user` (`rex_user`), `limit`, `scoped`, `isEmpty()`, `isId()`, `like()` (fertiges Muster für
+  SQL `LIKE`) und `score()` für die Reihenfolge (0 = passt nicht).
+- `Item` – Titel, Adresse, zweite Zeile, Icon oder Vorschaubild, Badge, Zusatzaktionen, `popup` (Adresse im
+  Medienpool-Fenster öffnen); `score` sortiert innerhalb der Gruppe.
+
+Wirft eine Quelle eine Exception, fehlt nur ihre Gruppe (im Debug-Modus wird der Fehler angezeigt, sonst geloggt).
 
 ## Domains
 
-Quickbar kennt selbst keine Domains – AddOns, die welche verwalten (fluid, yrewrite …), tragen sie über den
-Extension Point `QuickbarDomains` ein. Ab zwei Domains zeigt der Strukturbaum oben eine Auswahl (vorgewählt ist
-die Domain der aktuellen Seite, dazu „Alle Domains“): Der Baum beginnt dann in der Einstiegskategorie der Domain, die
-Einstiegskategorien der anderen Domains sind ausgeblendet, und die Suche im Baum bleibt in der Domain. In der Palette
-tragen Artikel und Kategorien die Domain als Badge.
+Mit yrewrite kennt Quickbar die Domains von selbst. Ab zwei Domains zeigt der Strukturbaum oben eine Auswahl (vorgewählt
+ist die Domain der aktuellen Seite); der Baum beginnt dann in der Einstiegskategorie der Domain. In der Palette tragen
+Artikel und Kategorien die Domain als Badge.
 
-<p>
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-tree-domains.png" width="40%" alt="Domain-Auswahl im Strukturbaum">
-  <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-palette-domains.png" width="58%" alt="Domain als Badge in der Palette">
-</p>
-
-Eine Domain hat einen Schlüssel, einen Namen, ihre Einstiegskategorie (`0` = ganze Struktur) und die Adresse. Die
-Anmeldung schadet nicht, wenn Quickbar fehlt – `::class` lädt keine Klasse, die Closure läuft nur, wenn der
-Extension Point ausgelöst wird. Für yrewrite zum Beispiel:
+Weitere Domains trägt ein AddOn über den Extension Point `QUICKBAR_DOMAINS` ein:
 
 ```php
 use Klxm\Quickbar\Domain\Domain;
-use Klxm\Quickbar\ExtensionPoint\QuickbarDomains;
-use Redaxo\Core\ExtensionPoint\Extension;
-use Yakamara\YRewrite\YRewrite;
 
-Extension::register(QuickbarDomains::class, static function (QuickbarDomains $ep): array {
-    $domains = $ep->subject;
-    foreach (YRewrite::getDomains() as $name => $domain) {
-        if ('default' !== $name) {
-            $domains[] = new Domain($name, $domain->getHost(), $domain->getMountId(), $domain->getUrl());
-        }
-    }
+rex_extension::register('QUICKBAR_DOMAINS', static function (rex_extension_point $ep): array {
+    $domains = $ep->getSubject();
+    $domains[] = new Domain('example', 'example.com', 12, 'https://example.com/');
 
     return $domains;
 });
 ```
 
-Für fluid entsprechend: die Hauptdomain mit `0`, Landing-Domains mit Unterseiten mit ihrer Kategorie.
+## Unterschiede zur Version für REDAXO 6
+
+- Installation als AddOn über den Installer bzw. als Ordner, `package.yml` statt Composer-Paket; Recht `quickbar[]`.
+- Quellen werden mit `Quickbar::register()` angemeldet – es gibt kein Attribut `#[AsQuickbarProvider]` und keine
+  automatische Suche nach Klassen.
+- Extension Points als Namen: `QUICKBAR_COMMANDS`, `QUICKBAR_DOMAINS`, `QUICKBAR_PROVIDERS` statt Klassen.
+- yrewrite-Domains sind eingebaut.
+- **Nicht enthalten:** „Meine Einstellungen“ (Farben, Schriftgröße, Schaltflächen nach Bedeutung, Hell/Dunkel aus der
+  Kopfleiste) – REDAXO 5 hat dafür kein Token-System; Hell/Dunkel stellt man wie gewohnt im Profil ein.
+- **Neu:** Quelle Snippets (Übersetzungen und Snippets).
+- Medienpool und „Medium hochladen“ öffnen sich im Medienpool-Fenster; Auswahl auch für Medienlisten.
+- Die Medienpool-Erweiterung bleibt aus, solange quick_navigation für den Benutzer aktiv ist.
+- Tests: nur Unit-Tests (ohne REDAXO); die Integrationstests der Version für REDAXO 6 fehlen.
 
 ## Technik
 
-- Lupe, Favoriten, Strukturbaum und YForm-Tabellen als Knöpfe in der Kopfleiste des Backends – ohne Eingriff in den Core
+- Knöpfe in der Meta-Navigation der Kopfleiste (Extension Point `META_NAVI`) – hell, dunkel und in der schmalen Ansicht
 - `<dialog>` mit ARIA-Combobox und Listbox, Baum als ARIA-Tree, Ansagen für Screenreader, `prefers-reduced-motion`
-- Farben und Komponenten des Cores (Tokens, Select, Dropdown) – hell und dunkel ohne eigene Regeln
-- keine Inline-Styles und -Handler (Content-Security-Policy des Backends)
-- mit axe geprüft (WCAG 2.2 AA und Best Practices, hell und dunkel) – ohne Befunde in Palette, Baum, Favoriten, YForm,
-  Medienpool und Linkmap
+- Farben über eigene Tokens, die den hellen und dunklen Modus von REDAXO 5 aufgreifen
+- keine Inline-Skripte, -Styles und -Handler (Content-Security-Policy)
 
 ## Tests
 
-Unit-Tests (Relevanz der Suche, Favoriten-Adressen) laufen ohne REDAXO, die Integrationstests (Rechte aller Quellen,
-Favoriten je Benutzer) brauchen eine REDAXO-Installation mit Datenbank. Sie legen eigene Testdaten an (alles mit
-„qn-test“ im Namen) und räumen danach auf:
+Die Unit-Tests (Relevanz der Suche, Favoriten-Adressen) laufen ohne REDAXO:
 
 ```bash
-REDAXO_BOOTSTRAP=/pfad/zu/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/quickbar/phpunit.dist.xml
+composer install
+vendor/bin/phpunit
 ```
-
-Ohne `REDAXO_BOOTSTRAP` werden die Integrationstests übersprungen.
 
 ## Autor
 
