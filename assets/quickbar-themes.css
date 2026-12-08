@@ -1,6 +1,7 @@
 /* Quickbar: themes of the backend per user (data-qb-theme on <html>) and the font size (data-qb-scale).
    Each theme only replaces color tokens of the core (tokens.css) – in light and dark (light-dark()), like the core.
-   Red stays reserved for danger (delete, errors); all text colors reach 4.5:1, focus and input borders 3:1. */
+   Red stays reserved for danger (delete, errors); all text colors reach 4.5:1, focus and input borders 3:1.
+   Header of edit and add sections (--rex-color-edit): a light tint of the theme colour with the normal text (core #6848). */
 
 :root[data-qb-theme="blue"] {
     --rex-color-bg: light-dark(#eef2f7, #10151c);
@@ -24,7 +25,7 @@
     --rex-color-accent-hover: light-dark(#194e9e, #2a62b8);
     --rex-color-accent-subtle: light-dark(#e6eefa, #1a2a42);
     --rex-color-accent-subtle-hover: light-dark(#cddcf5, #213656);
-    --rex-color-edit: light-dark(#1f5fbf, #2a62b8);
+    --rex-color-edit: light-dark(color-mix(in oklab, #1f5fbf 26%, #fff), color-mix(in oklab, #2a62b8 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#0f1b2d, #080b10);
     --rex-color-inverse-bg-strong: light-dark(#1c2b42, #141c27);
     --rex-color-inverse-text: #c4cfdd;
@@ -62,7 +63,7 @@
     --rex-color-accent-hover: light-dark(#245c36, #28693d);
     --rex-color-accent-subtle: light-dark(#e5f1e8, #1a2c20);
     --rex-color-accent-subtle-hover: light-dark(#cbe4d2, #213a29);
-    --rex-color-edit: light-dark(#2e7344, #28693d);
+    --rex-color-edit: light-dark(color-mix(in oklab, #2e7344 26%, #fff), color-mix(in oklab, #28693d 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#14231a, #0a0f0c);
     --rex-color-inverse-bg-strong: light-dark(#213529, #151d18);
     --rex-color-inverse-text: #c6d3c8;
@@ -100,7 +101,7 @@
     --rex-color-accent-hover: light-dark(#232c3d, #4a5875);
     --rex-color-accent-subtle: light-dark(#eceef2, #252a35);
     --rex-color-accent-subtle-hover: light-dark(#dde1e8, #2e3544);
-    --rex-color-edit: light-dark(#2f3a4f, #3d4a63);
+    --rex-color-edit: light-dark(color-mix(in oklab, #2f3a4f 26%, #fff), color-mix(in oklab, #3d4a63 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#ffffff, #0b0c0e);
     --rex-color-inverse-bg-strong: light-dark(#f1f2f4, #1a1c20);
     --rex-color-inverse-text: light-dark(#3b4250, #c8ccd3);
@@ -139,7 +140,7 @@
     --rex-color-accent-hover: light-dark(#713f66, #7c4a72);
     --rex-color-accent-subtle: light-dark(#f4e8f1, #33222f);
     --rex-color-accent-subtle-hover: light-dark(#e8d2e2, #42293c);
-    --rex-color-edit: light-dark(#87507b, #7c4a72);
+    --rex-color-edit: light-dark(color-mix(in oklab, #87507b 26%, #fff), color-mix(in oklab, #7c4a72 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#2a1d27, #0e0a0d);
     --rex-color-inverse-bg-strong: light-dark(#3b2a37, #1f181d);
     --rex-color-inverse-text: #d8c8d3;
@@ -177,7 +178,7 @@
     --rex-color-accent-hover: light-dark(#0c565c, #11666d);
     --rex-color-accent-subtle: light-dark(#e2f1f2, #16302f);
     --rex-color-accent-subtle-hover: light-dark(#c6e3e5, #1c3d3e);
-    --rex-color-edit: light-dark(#0f6b72, #11666d);
+    --rex-color-edit: light-dark(color-mix(in oklab, #0f6b72 26%, #fff), color-mix(in oklab, #11666d 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#0f2427, #081011);
     --rex-color-inverse-bg-strong: light-dark(#1a3438, #132021);
     --rex-color-inverse-text: #c3d4d5;
@@ -216,7 +217,7 @@
     --rex-color-accent-hover: light-dark(#9a3412, #a8380b);
     --rex-color-accent-subtle: light-dark(#ffedd5, #3b2414);
     --rex-color-accent-subtle-hover: light-dark(#fed7aa, #4a2c18);
-    --rex-color-edit: light-dark(#c2410c, #a8380b);
+    --rex-color-edit: light-dark(color-mix(in oklab, #c2410c 26%, #fff), color-mix(in oklab, #a8380b 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#0f1b2d, #0a0f18);
     --rex-color-inverse-bg-strong: light-dark(#1c2b42, #151d2b);
     --rex-color-inverse-text: #c4cfdd;
@@ -255,7 +256,7 @@
     --rex-color-on-accent: light-dark(#ffffff, #1b1f28);
     --rex-color-accent-subtle: light-dark(#e6e8ee, #352d22);
     --rex-color-accent-subtle-hover: light-dark(#d5d9e3, #433929);
-    --rex-color-edit: light-dark(#314164, #7a5c33);
+    --rex-color-edit: light-dark(color-mix(in oklab, #314164 26%, #fff), color-mix(in oklab, #7a5c33 40%, #15120e));
     --rex-color-inverse-bg: light-dark(#e3ddd4, #16191f);
     --rex-color-inverse-bg-strong: light-dark(#d6cfc4, #222c42);
     --rex-color-inverse-text: light-dark(#403f3e, #dad5cd);
@@ -303,7 +304,7 @@
     --rex-color-danger-hover: light-dark(#8a0015, #ffb0b0);
     --rex-color-on-danger: light-dark(#ffffff, #000000);
     --rex-color-danger-text: light-dark(#b3001b, #ff8a8a);
-    --rex-color-edit: light-dark(#003ea8, #ffd400);
+    --rex-color-edit: light-dark(color-mix(in oklab, #003ea8 26%, #fff), color-mix(in oklab, #ffd400 40%, #15120e));
     --rex-color-inverse-bg: #000000;
     --rex-color-inverse-bg-strong: #262626;
     --rex-color-inverse-text: #ffffff;
@@ -355,9 +356,9 @@
 .qn-theme-swatch--petrol { --qn-sw-a: #0f6b72; --qn-sw-n: #0f2427; --qn-sw-b: #eef4f4; }
 
 /* Buttons by meaning (data-qb-buttons, default on): the core gives save, apply and edit the variant `success` in the
-   accent colour – here they are green, delete stays red, primary keeps the colour of the theme. Not on the coloured
-   header of edit sections, where the core inverts the button. */
-:root[data-qb-buttons="meaning"] .rex-button[data-variant="success"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+   accent colour – here they are green, delete stays red, primary keeps the colour of the theme. Also in the header
+   of edit sections: since core #6848 it is light with dark text, the core no longer inverts the button there. */
+:root[data-qb-buttons="meaning"] .rex-button[data-variant="success"] {
     --rex-button-color: var(--rex-color-on-success);
     --rex-button-bg: var(--rex-color-success);
     --rex-button-border: var(--rex-color-success);
@@ -366,8 +367,8 @@
 }
 
 /* Sand: outlined buttons – border and text in the colour of the action (dark: on a tinted fill), stronger on hover. With „buttons by
-   meaning“ save/edit green, otherwise in the accent colour. Not on the coloured header of edit sections. */
-:root[data-qb-theme="sand"] .rex-button:is([data-variant="primary"], [data-variant="success"], [data-variant="danger"]):not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+   meaning“ save/edit green, otherwise in the accent colour. */
+:root[data-qb-theme="sand"] .rex-button:is([data-variant="primary"], [data-variant="success"], [data-variant="danger"]) {
     --qb-line: var(--rex-color-accent);
     --rex-button-color: var(--qb-line);
     /* dark: a tinted fill behind the frame */
@@ -383,9 +384,9 @@
         color: var(--qb-line);
     }
 }
-:root[data-qb-theme="sand"] .rex-button[data-variant="danger"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+:root[data-qb-theme="sand"] .rex-button[data-variant="danger"] {
     --qb-line: var(--rex-color-danger-text);
 }
-:root[data-qb-theme="sand"][data-qb-buttons="meaning"] .rex-button[data-variant="success"]:not(.rex-section[data-variant="edit"] > .rex-section-header .rex-button) {
+:root[data-qb-theme="sand"][data-qb-buttons="meaning"] .rex-button[data-variant="success"] {
     --qb-line: var(--rex-color-success-text);
 }

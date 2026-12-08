@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.9 – 2026-12-08
+
+- Themes: Der Kopf von Bearbeiten- und Hinzufügen-Abschnitten ist eine helle Tönung der Theme-Farbe mit normaler Schrift. Seit REDAXO-Core #6848 ist die Schrift dort dunkel; die Themes färbten den Kopf noch kräftig ein, dadurch war etwa der Domainname bei yrewrite extras (Theme „Sand“) dunkel auf dunkel. Alle Themes erreichen dort jetzt mindestens 7:1, hell wie dunkel.
+- Knöpfe im Kopf von Bearbeiten-Abschnitten folgen jetzt auch dem Theme (der Core kehrt sie dort nicht mehr um).
+
 ## 1.0.0-beta.8 – 2026-12-03
 
 - Hoher Kontrast: Kopfzeilen von Listen und Bereichen wieder lesbar (helle Fläche mit kräftiger Linie, dunkel umgekehrt), Reiter mittelgrau statt schwarz.
