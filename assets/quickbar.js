@@ -1,9 +1,12 @@
 /**
- * Quickbar – command palette in the REDAXO backend.
+ * Quickbar – command palette in the REDAXO 5 backend.
  *
  * The top bar button or ⌘K / Ctrl+K opens a <dialog> with a search field (ARIA combobox) and result list.
  * Results come from the API function quickbar (by user permissions); recently opened results are remembered
  * by the browser (localStorage). No inline styles, no inline handlers (CSP).
+ *
+ * REDAXO 5: the source selection uses the Bootstrap 3 dropdown of the core; media pool pages open in the media
+ * pool window (newPoolWindow of the core) as the media pool is a popup.
  */
 (() => {
     'use strict';
@@ -83,6 +86,37 @@
         return span;
     };
 
+    /** Opens a URL: media pool pages in the media pool window (REDAXO 5), others in a new tab or here */
+    const openUrl = (url, { popup = false, newTab = false } = {}) => {
+        if (popup && typeof window.newPoolWindow === 'function') {
+            window.newPoolWindow(url);
+            return;
+        }
+        if (newTab || popup) {
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
+        location.href = url;
+    };
+
+    /** Title of the current page: the heading without addon additions, otherwise the document title */
+    const pageTitle = () => {
+        const h1 = document.querySelector('.rex-page-header h1');
+        if (h1) {
+            const copy = h1.cloneNode(true);
+            copy.querySelectorAll('div, ul, button, .dropdown, script').forEach((n) => n.remove());
+            const text = copy.textContent.replace(/\s+/g, ' ').trim();
+            if (text) {
+                return text;
+            }
+        }
+        return (document.title.split(' · ')[0] || '').trim();
+    };
+
+    /** Section from the main navigation plus the active tab of the page */
+    const pageCrumbs = (title) => [...document.querySelectorAll('#rex-js-nav-main li.active > a, .rex-page-nav .navbar-nav > li.active > a')]
+        .map((a) => a.textContent.replace(/\s+/g, ' ').trim()).filter((text, i, all) => text && text !== title && all.indexOf(text) === i);
+
     const words = (q) => q.replace(/^(>|[a-z]+:)\s*/i, '').toLowerCase().split(/\s+/).filter(Boolean);
 
     const language = () => {
@@ -105,7 +139,7 @@
         if (item.external || item.command) {
             return;
         }
-        const keep = { title: item.title, url: item.url, meta: item.meta, icon: item.icon, thumbnail: item.thumbnail };
+        const keep = { title: item.title, url: item.url, meta: item.meta, icon: item.icon, thumbnail: item.thumbnail, popup: item.popup };
         const list = [keep, ...recentLoad().filter((r) => r.url !== item.url)].slice(0, RECENT_MAX);
         try {
             localStorage.setItem(cfg.storage, JSON.stringify(list));
@@ -139,18 +173,18 @@
             spellcheck: 'false',
             enterkeyhint: 'go',
         });
-        // source selection (core dropdown): name with the prefix in small print – puts the prefix into the search field
+        // source selection (Bootstrap dropdown of the core): name with the prefix in small print – puts the prefix into the search field
         const prefixText = (p) => (p === '>' ? '>' : p + ':');
-        scopeToggle = el('button', { type: 'button', class: 'rex-button qn-scope-toggle', 'data-rex-dropdown': true, 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: t.scopeLabel },
-            el('span', { class: 'qn-scope-label', text: t.scopeAll }), el('span', { class: 'rex-caret', 'aria-hidden': 'true' }));
-        scopeMenu = el('ul', { class: 'rex-dropdown-menu qn-scope-menu' },
-            el('li', {}, el('a', { href: '#', 'data-prefix': '', 'aria-current': 'true' }, el('span', { text: t.scopeAll }))),
+        scopeToggle = el('button', { type: 'button', class: 'btn btn-default dropdown-toggle qn-scope-toggle', 'data-toggle': 'dropdown', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: t.scopeLabel },
+            el('span', { class: 'qn-scope-label', text: t.scopeAll }), el('span', { class: 'caret', 'aria-hidden': 'true' }));
+        scopeMenu = el('ul', { class: 'dropdown-menu qn-scope-menu' },
+            el('li', { class: 'active' }, el('a', { href: '#', 'data-prefix': '', 'aria-current': 'true' }, el('span', { text: t.scopeAll }))),
             ...cfg.prefixes.map((p) => el('li', {}, el('a', { href: '#', 'data-prefix': p.prefix, 'data-key': p.key },
                 el('span', { text: p.label }), el('kbd', { text: prefixText(p.prefix) })))),
         );
-        const scopeBox = el('div', { class: 'rex-dropdown qn-scope' }, scopeToggle, scopeMenu);
+        const scopeBox = el('div', { class: 'dropdown qn-scope' }, scopeToggle, scopeMenu);
         list = el('div', { class: 'qn-list', id: 'qn-list', role: 'listbox', 'aria-label': t.results });
-        live = el('div', { class: 'rex-u-visually-hidden', 'aria-live': 'polite', 'aria-atomic': 'true' });
+        live = el('div', { class: 'sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
         const hint = (keys, label) => el('span', { class: 'qn-hint' }, ...keys.map((k) => el('kbd', { text: k })), ' ' + label);
         const footer = el('div', { class: 'qn-footer' },
@@ -188,9 +222,14 @@
             controller?.abort();
             lastFocus?.focus?.();
         });
-        // Esc: clear the input first, then close
+        // Esc: close the source menu, then clear the input, then close
         dialog.addEventListener('cancel', (e) => {
-            if (input.value) {
+            if (scopeBox.classList.contains('open')) {
+                e.preventDefault();
+                scopeBox.classList.remove('open');
+                scopeToggle.setAttribute('aria-expanded', 'false');
+                input.focus();
+            } else if (input.value) {
                 e.preventDefault();
                 input.value = '';
                 schedule(0);
@@ -211,6 +250,8 @@
             // keep the search term, swap only the prefix
             const term = input.value.replace(/^(>|[a-z]+:)\s*/i, '');
             input.value = a.dataset.prefix ? (a.dataset.prefix === '>' ? '> ' : a.dataset.prefix + ': ') + term : term;
+            scopeBox.classList.remove('open');
+            scopeToggle.setAttribute('aria-expanded', 'false');
             input.focus();
             schedule(0);
         });
@@ -240,6 +281,13 @@
             }
             if (entry && link.classList.contains('qn-item')) {
                 recentSave(entry.item);
+                if (entry.item.popup) {
+                    // media pool: in its window
+                    e.preventDefault();
+                    hide();
+                    openUrl(link.href, { popup: true });
+                    return;
+                }
             }
             if (!link.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                 hide();
@@ -257,7 +305,11 @@
         const current = cfg.prefixes.find((p) => p.key === scope);
         scopeToggle.querySelector('.qn-scope-label').textContent = current ? current.label : t.scopeAll;
         scopeToggle.classList.toggle('is-scoped', !!current);
-        scopeMenu.querySelectorAll('a').forEach((a) => a.setAttribute('aria-current', String((a.dataset.key || '') === (current?.key || ''))));
+        scopeMenu.querySelectorAll('a').forEach((a) => {
+            const on = (a.dataset.key || '') === (current?.key || '');
+            a.setAttribute('aria-current', String(on));
+            a.parentElement.classList.toggle('active', on);
+        });
 
         groups.forEach((group, g) => {
             const headId = 'qn-g' + g;
@@ -495,10 +547,9 @@
 
     // command "Save current page": the page the palette was opened on
     const favoriteCurrentPage = async () => {
-        const title = (document.querySelector('.rex-pageheader-title')?.textContent || document.title.split(' · ')[0] || '').trim();
+        const title = pageTitle();
         // section from the main navigation, plus the page's active tab (if any)
-        const crumbs = [...document.querySelectorAll('#rex-js-nav-main a[aria-current="page"], .rex-main [role="tablist"] [aria-selected="true"], .rex-main .rex-tabs [aria-current="page"]')]
-            .map((a) => a.textContent.trim()).filter((text, i, all) => text && text !== title && all.indexOf(text) === i);
+        const crumbs = pageCrumbs(title);
         try {
             const on = await favoriteRequest({ url: location.href, title, meta: crumbs.join(' › '), icon: 'rex-icon fa-solid fa-star' });
             live.textContent = (on ? t.favoriteAdded : t.favoriteRemoved).replace('{0}', title);
@@ -525,12 +576,17 @@
         if (!action) {
             recentSave(entry.item);
         }
+        if (!action && entry.item.popup) {
+            hide();
+            openUrl(link.href, { popup: true });
+            return;
+        }
         if (newTab || link.target === '_blank') {
-            window.open(link.href, '_blank', 'noopener');
+            openUrl(link.href, { newTab: true });
             return;
         }
         hide();
-        location.href = link.href;
+        openUrl(link.href);
     };
 
     const onKey = (e) => {
@@ -829,7 +885,7 @@
             });
             const searchRow = el('div', { class: 'qn-tree-search' }, el('i', { class: 'rex-icon rex-icon-search', 'aria-hidden': 'true' }), search);
             titleEl = el('strong', { text: t.tree });
-            domainSelect = el('select', { class: 'rex-input', 'data-rex-select': true, 'aria-label': t.domain });
+            domainSelect = el('select', { class: 'form-control input-sm', 'aria-label': t.domain });
             domainSelect.addEventListener('change', () => {
                 domainKey = domainSelect.value;
                 load();
@@ -860,10 +916,6 @@
                 if (e.newState === 'open') {
                     place();
                     search.value = '';
-                    // core select component for the domain selection (only now: the core script is surely loaded)
-                    if (!domainSelect.closest('.rex-select')) {
-                        domainWrap.dispatchEvent(new CustomEvent('rex:ready', { bubbles: true }));
-                    }
                     load();
                 }
             });
@@ -1065,9 +1117,8 @@
     }
 
     function initFavorites(button) {
-        const pageTitle = () => (document.querySelector('.rex-pageheader-title')?.textContent || document.title.split(' · ')[0] || '').trim();
-        const pageMeta = () => [...document.querySelectorAll('#rex-js-nav-main a[aria-current="page"]')]
-            .map((a) => a.textContent.trim()).filter((text) => text && text !== pageTitle()).join(' › ');
+        const isMediaPool = (url) => /[?&]page=mediapool(%2F|\/|&|$)/.test(url || '');
+        const pageMeta = () => pageCrumbs(pageTitle()).join(' › ');
 
         const toggleLabel = el('span', { class: 'qn-fav-page-label' });
         const toggleTitle = el('span', { class: 'qn-fav-page-title' });
@@ -1146,6 +1197,13 @@
             if (remove) {
                 e.preventDefault();
                 favoriteCall({ url: remove.dataset.url, title: '-' }).catch(() => {});
+                return;
+            }
+            const link = e.target.closest('.qn-yform-link');
+            if (link && isMediaPool(link.getAttribute('href')) && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                e.preventDefault();
+                panel.hidePopover();
+                openUrl(link.href, { popup: true });
             }
         });
         filter.addEventListener('input', () => {
@@ -1171,151 +1229,8 @@
         });
     }
 
-    // ========================================================================================= Appearance (palette)
-
-    const lookTrigger = document.querySelector('.qn-look-trigger');
-    if (lookTrigger && cfg.appearance) {
-        initAppearance(lookTrigger, cfg.appearance, cfg.settings);
-    }
-
-    /** Colour themes and font size for this user: applied at once on <html>, saved with a short delay */
-    function initAppearance(button, a, us) {
-        const root = document.documentElement;
-        let state = { theme: a.theme, scale: a.scale, buttons: a.buttons };
-        let saveTimer = 0;
-
-        const swatches = a.themes.map((th) => el('button', { type: 'button', class: 'qn-theme', 'data-theme': th.key, 'aria-pressed': String(th.key === state.theme) },
-            el('span', { class: 'qn-theme-swatch qn-theme-swatch--' + th.key, 'aria-hidden': 'true' }, el('span'), el('span'), el('span')),
-            el('span', { class: 'qn-theme-label', text: th.label })));
-        const sizeOut = el('output', { class: 'qn-look-value', for: 'qn-look-size' });
-        const size = el('input', { type: 'range', id: 'qn-look-size', class: 'qn-look-range', min: a.min, max: a.max, step: a.step, value: state.scale });
-        const reset = el('button', { type: 'button', class: 'rex-button qn-look-reset', text: t.appearanceReset });
-        const buttons = el('input', { type: 'checkbox', id: 'qn-look-buttons', class: 'qn-look-check', 'aria-describedby': 'qn-look-buttons-note' });
-
-        // settings of the core user: colour scheme, language, start page (written to the user like on the profile page)
-        const saveSetting = (setting, value) => {
-            const body = new FormData();
-            body.append('setting', setting);
-            body.append('value', value);
-            return fetch(us.url, { method: 'POST', body, credentials: 'same-origin', headers: { Accept: 'application/json' } }).then((r) => r.ok);
-        };
-        const schemes = [['light', t.schemeLight, 'fa-sun'], ['dark', t.schemeDark, 'fa-moon'], ['auto', t.schemeAuto, 'fa-circle-half-stroke']]
-            .map(([key, label, ic]) => el('button', { type: 'button', class: 'qn-scheme', 'data-scheme': key, 'aria-pressed': String(us.scheme === key), disabled: us.schemeForced },
-                el('i', { class: 'rex-icon fa-solid ' + ic, 'aria-hidden': 'true' }), el('span', { text: label })));
-        const setScheme = (key) => {
-            us.scheme = key;
-            schemes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scheme === key)));
-            document.body.classList.remove('rex-theme-light', 'rex-theme-dark');
-            if (key !== 'auto') {
-                document.body.classList.add('rex-theme-' + key);
-            }
-            saveSetting('scheme', key);
-        };
-        schemes.forEach((b) => b.addEventListener('click', () => setScheme(b.dataset.scheme)));
-        const select = (id, value, empty, options) => {
-            const s = el('select', { id, class: 'rex-input qn-look-select' }, el('option', { value: '', text: empty }),
-                ...Object.entries(options).map(([k, label]) => el('option', { value: k, text: label })));
-            s.value = value || '';
-            return s;
-        };
-        const language = select('qn-look-language', us.language, t.languageDefault, us.languages);
-        // a new language needs the page in that language: reload after saving
-        language.addEventListener('change', () => saveSetting('language', language.value).then((ok) => ok && location.reload()));
-        const startPage = select('qn-look-start', us.startPage, t.startPageDefault, us.startPages);
-        const startSaved = el('span', { class: 'qn-look-saved', role: 'status' });
-        startPage.addEventListener('change', () => saveSetting('startPage', startPage.value).then((ok) => {
-            startSaved.textContent = ok ? '✓ ' + t.saved : '';
-            setTimeout(() => { startSaved.textContent = ''; }, 2000);
-        }));
-
-        const panel = el('div', { id: 'qn-look', class: 'qn-tree-panel qn-look-panel', popover: 'auto', role: 'dialog', 'aria-label': t.appearance },
-            el('div', { class: 'qn-look-body' },
-                el('p', { class: 'qn-look-head', id: 'qn-look-scheme', text: t.scheme }),
-                el('div', { class: 'qn-scheme-row', role: 'group', 'aria-labelledby': 'qn-look-scheme' }, ...schemes),
-                el('p', { class: 'qn-look-head', id: 'qn-look-themes', text: t.appearanceThemes }),
-                el('div', { class: 'qn-theme-grid', role: 'group', 'aria-labelledby': 'qn-look-themes' }, ...swatches),
-                el('div', { class: 'qn-look-size' },
-                    el('label', { class: 'qn-look-head', for: 'qn-look-size', text: t.appearanceSize }), sizeOut),
-                el('div', { class: 'qn-look-range-row' }, el('span', { class: 'qn-look-a qn-look-a--small', 'aria-hidden': 'true', text: 'A' }), size, el('span', { class: 'qn-look-a', 'aria-hidden': 'true', text: 'A' })),
-                el('div', { class: 'qn-look-switch' }, buttons,
-                    el('label', { for: 'qn-look-buttons' }, el('span', { class: 'qn-look-switch-label', text: t.appearanceButtons }),
-                        el('span', { class: 'qn-look-switch-demo', 'aria-hidden': 'true' }, el('span', { class: 'qn-look-dot qn-look-dot--save' }), el('span', { class: 'qn-look-dot qn-look-dot--delete' }))),
-                    el('p', { class: 'qn-look-note', id: 'qn-look-buttons-note', text: t.appearanceButtonsNote })),
-                Object.keys(us.languages).length > 1 ? el('label', { class: 'qn-look-head', for: 'qn-look-language', text: t.language }) : null,
-                Object.keys(us.languages).length > 1 ? language : null,
-                el('div', { class: 'qn-look-size' }, el('label', { class: 'qn-look-head', for: 'qn-look-start', text: t.startPage }), startSaved),
-                startPage,
-                el('p', { class: 'qn-look-note', text: t.appearanceNote }),
-            ),
-            el('div', { class: 'qn-yform-foot' }, reset),
-        );
-        document.body.append(panel);
-        button.popoverTargetElement = panel;
-
-        const apply = () => {
-            if (state.theme === 'default') { delete root.dataset.qbTheme; } else { root.dataset.qbTheme = state.theme; }
-            if (Number(state.scale) === 100) { delete root.dataset.qbScale; } else { root.dataset.qbScale = String(state.scale); }
-            swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
-            if (state.buttons) { root.dataset.qbButtons = 'meaning'; } else { delete root.dataset.qbButtons; }
-            buttons.checked = !!state.buttons;
-            size.value = state.scale;
-            sizeOut.textContent = state.scale + ' %';
-            size.setAttribute('aria-valuetext', state.scale + ' %');
-            reset.disabled = state.theme === 'default' && Number(state.scale) === 100 && state.buttons;
-            place();
-        };
-        const save = () => {
-            clearTimeout(saveTimer);
-            saveTimer = setTimeout(() => {
-                const body = new FormData();
-                body.append('theme', state.theme);
-                body.append('scale', String(state.scale));
-                body.append('buttons', state.buttons ? '1' : '0');
-                fetch(a.url, { method: 'POST', body, credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => {});
-            }, 400);
-        };
-        const set = (change) => { state = { ...state, ...change }; apply(); save(); };
-
-        function place() {
-            if (!panel.matches(':popover-open')) {
-                return;
-            }
-            const r = button.getBoundingClientRect();
-            const width = Math.min(340, window.innerWidth - 16);
-            const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, no style attribute in the markup (CSP)
-            panel.style.top = Math.round(r.bottom + 8) + 'px';
-            panel.style.left = Math.round(left) + 'px';
-            panel.style.width = width + 'px';
-        }
-
-        swatches.forEach((b) => b.addEventListener('click', () => set({ theme: b.dataset.theme })));
-        size.addEventListener('input', () => set({ scale: Number(size.value) }));
-        buttons.addEventListener('change', () => set({ buttons: buttons.checked }));
-        reset.addEventListener('click', () => set({ theme: 'default', scale: 100, buttons: true }));
-        // arrow keys between the colour buttons
-        panel.querySelector('.qn-theme-grid').addEventListener('keydown', (e) => {
-            const i = swatches.indexOf(document.activeElement);
-            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-            if (i < 0 || !step) {
-                return;
-            }
-            e.preventDefault();
-            swatches[(i + step + swatches.length) % swatches.length].focus();
-        });
-        panel.addEventListener('beforetoggle', (e) => {
-            if (e.newState === 'open') {
-                requestAnimationFrame(place);
-            }
-        });
-        panel.addEventListener('toggle', (e) => {
-            button.setAttribute('aria-expanded', String(e.newState === 'open'));
-            if (e.newState === 'open') {
-                place();
-                (schemes.find((b) => b.dataset.scheme === us.scheme && !b.disabled) || swatches.find((b) => b.dataset.theme === state.theme) || swatches[0]).focus();
-            }
-        });
-        window.addEventListener('resize', place);
-        apply();
+    // the top bar is not reloaded by PJAX: keep the star of the current page up to date
+    if (starTrigger && window.jQuery) {
+        window.jQuery(document).on('pjax:end', () => favoriteCall().catch(() => {}));
     }
 })();
