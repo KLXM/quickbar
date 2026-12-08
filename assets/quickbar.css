@@ -253,6 +253,12 @@ body.rex-theme-dark {
     font-size: 17px;
     outline: none;
 
+    /* the input is always focused while the palette is open; backend CSS (e.g. UIkit) must not draw a ring inside the field */
+    &:focus,
+    &:focus-visible {
+        outline: none;
+    }
+
     &::placeholder {
         color: var(--qn-color-text-muted);
     }
@@ -984,6 +990,12 @@ body.rex-theme-dark {
     color: inherit;
     font: inherit;
     outline: none;
+
+    /* focus is shown by the underline of .qn-tree-search, not by a ring from backend CSS */
+    &:focus,
+    &:focus-visible {
+        outline: none;
+    }
 
     &::placeholder {
         color: var(--qn-color-text-muted);
