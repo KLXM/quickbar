@@ -5,7 +5,7 @@ namespace Klxm\Quickbar\Tests;
 use Klxm\Quickbar\Query;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Redaxo\Core\Security\User;
+use rex_user;
 use ReflectionClass;
 
 /** @internal */
@@ -14,7 +14,7 @@ final class QueryTest extends TestCase
     private static function query(string $term, bool $scoped = false): Query
     {
         // score() and friends do not need the user – an empty object is enough
-        $user = new ReflectionClass(User::class)->newInstanceWithoutConstructor();
+        $user = (new ReflectionClass(rex_user::class))->newInstanceWithoutConstructor();
 
         return new Query($term, $user, 6, $scoped);
     }

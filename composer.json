@@ -1,13 +1,13 @@
 {
     "name": "klxm/quickbar",
-    "description": "Successor of quick_navigation for REDAXO 6: command palette with live search across pages, structure, media and more – ⌘K/Ctrl+K from the top bar, respecting user permissions, extensible by other addons",
+    "description": "Command palette for the REDAXO 5 backend: live search across pages, structure, media, snippets and more – ⌘K/Ctrl+K from the top bar, respecting user permissions, extensible by other addons",
     "homepage": "https://github.com/KLXM/quickbar",
     "type": "redaxo-addon",
     "license": "MIT",
     "keywords": [
         "redaxo",
         "redaxo-addon",
-        "redaxo6",
+        "redaxo5",
         "backend",
         "search",
         "command-palette"
@@ -33,15 +33,14 @@
         "source": "https://github.com/KLXM/quickbar"
     },
     "require": {
-        "php": "^8.5",
-        "redaxo/core": "^6.0@dev"
+        "php": ">=8.2"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.5 || ^13.1"
+        "phpunit/phpunit": "^11.5 || ^12.5"
     },
     "autoload": {
         "psr-4": {
-            "Klxm\\Quickbar\\": "src/"
+            "Klxm\\Quickbar\\": "lib/"
         }
     },
     "autoload-dev": {
@@ -50,11 +49,13 @@
         }
     },
     "extra": {
-        "redaxo": {
-            "addon-class": "Klxm\\Quickbar\\QuickbarAddon"
-        },
         "branch-alias": {
-            "dev-main": "1.x-dev"
+            "dev-5.x": "1.x-dev"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
         }
     }
 }

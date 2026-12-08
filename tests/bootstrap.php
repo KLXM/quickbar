@@ -1,32 +1,16 @@
 <?php
 
 /*
- * Unit tests run without REDAXO (the autoloader of the addon or the project is enough).
+ * Unit tests run without REDAXO: the Composer autoloader of the addon is enough.
  *
- * The integration tests need a booted REDAXO installation with database – path to its bootstrap in
- * REDAXO_BOOTSTRAP, e.g. in the core development repository:
+ *     composer install && vendor/bin/phpunit
  *
- *     REDAXO_BOOTSTRAP=/path/to/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /path/to/quickbar/phpunit.dist.xml
- *
- * Without REDAXO_BOOTSTRAP they are skipped.
+ * Classes of the REDAXO core that are only used as types are replaced by empty stubs.
  */
 
-$bootstrap = getenv('REDAXO_BOOTSTRAP');
-if (is_string($bootstrap) && '' !== $bootstrap) {
-    require $bootstrap;
-    define('QUICKBAR_INTEGRATION', true);
-} else {
-    require dirname(__DIR__) . '/vendor/autoload.php';
-    define('QUICKBAR_INTEGRATION', false);
-}
+require dirname(__DIR__) . '/vendor/autoload.php';
 
-// test classes of the addon (autoload-dev does not apply when another project provides the autoloader)
-spl_autoload_register(static function (string $class): void {
-    $prefix = 'Klxm\\Quickbar\\Tests\\';
-    if (str_starts_with($class, $prefix)) {
-        $file = __DIR__ . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
-        if (is_file($file)) {
-            require $file;
-        }
-    }
-});
+if (!class_exists('rex_user', false)) {
+    // only needed as parameter type of Query
+    eval('class rex_user {}');
+}
