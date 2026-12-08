@@ -5,9 +5,12 @@ namespace Klxm\Quickbar;
 /**
  * Source of results in the command palette – one group in the result list.
  *
- * Registered via attribute; the class needs a constructor without required arguments:
+ * Registered in the boot.php of an addon, via the extension point QUICKBAR_PROVIDERS:
  *
- *     #[AsQuickbarProvider('news', priority: 40, prefix: 'n')]
+ *     rex_extension::register('QUICKBAR_PROVIDERS', static function (): void {
+ *         Quickbar::register('news', new NewsProvider(), priority: 40, prefix: 'n');
+ *     });
+ *
  *     final class NewsProvider implements Provider
  *     {
  *         public function label(?Query $query = null): string
@@ -20,8 +23,8 @@ namespace Klxm\Quickbar;
  *             if ($query->isEmpty() || !$query->user->hasPerm('news[]')) {
  *                 return;
  *             }
- *             foreach (News::query()->where('title', $query->like(), 'LIKE')->limit($query->limit) as $news) {
- *                 yield new Item($news->title, Url::backendPage('news', ['id' => $news->id]), icon: 'rex-icon fa-newspaper');
+ *             foreach (rex_sql::factory()->getArray('SELECT id, title FROM rex_news WHERE title LIKE ? LIMIT 30', [$query->like()]) as $row) {
+ *                 yield new Item($row['title'], rex_url::backendPage('news', ['id' => $row['id']], false), icon: 'rex-icon fa-newspaper');
  *             }
  *         }
  *     }

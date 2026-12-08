@@ -1,0 +1,21 @@
+package: quickbar
+version: '1.0.0-beta1'
+author: 'Thomas Skerbis, KLXM Crossmedia GmbH'
+supportpage: https://github.com/KLXM/quickbar
+
+perm: quickbar[]
+
+requires:
+    redaxo: '^5.18.0'
+    php:
+        version: '>=8.2'
+
+installer_ignore:
+    - .github
+    - .gitignore
+    - .claude
+    - tests
+    - phpunit.dist.xml
+    - composer.json
+    - AGENTS.md
+    - CLAUDE.md

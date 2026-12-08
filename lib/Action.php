@@ -3,15 +3,15 @@
 namespace Klxm\Quickbar;
 
 /** Additional action on a result (e.g. "View" or "Metadata") – reachable with the right arrow key or the mouse */
-final readonly class Action
+final class Action
 {
     public function __construct(
-        public string $label,
-        public string $url,
+        public readonly string $label,
+        public readonly string $url,
         /** Icon classes, e.g. 'rex-icon rex-icon-view' */
-        public ?string $icon = null,
+        public readonly ?string $icon = null,
         /** Open in a new tab (e.g. website) */
-        public bool $external = false,
+        public readonly bool $external = false,
     ) {}
 
     /** @return array<string, string|bool|null> */

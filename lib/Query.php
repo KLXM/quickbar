@@ -2,7 +2,7 @@
 
 namespace Klxm\Quickbar;
 
-use Redaxo\Core\Security\User;
+use rex_user;
 
 use function addcslashes;
 use function count;
@@ -21,19 +21,19 @@ use function trim;
 use const PREG_SPLIT_NO_EMPTY;
 
 /** Command palette input as passed to a {@see Provider} source */
-final readonly class Query
+final class Query
 {
     /** @var list<string> search terms, lowercase */
-    public array $words;
+    public readonly array $words;
 
     public function __construct(
         /** Input without prefix ("m: logo" → "logo") */
-        public string $term,
-        public User $user,
+        public readonly string $term,
+        public readonly rex_user $user,
         /** Maximum number of results for this group */
-        public int $limit,
+        public readonly int $limit,
         /** Searching only this source (via prefix) */
-        public bool $scoped = false,
+        public readonly bool $scoped = false,
     ) {
         $this->words = preg_split('/\s+/u', mb_strtolower(trim($term)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
     }

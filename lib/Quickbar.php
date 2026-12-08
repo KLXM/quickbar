@@ -2,12 +2,14 @@
 
 namespace Klxm\Quickbar;
 
-use Redaxo\Core\ClassDiscovery;
-use Redaxo\Core\Core;
-use Redaxo\Core\Log\Logger;
-use Redaxo\Core\Security\User;
+use rex;
+use rex_extension;
+use rex_extension_point;
+use rex_logger;
+use rex_user;
 use Throwable;
 
+use function array_keys;
 use function array_map;
 use function array_slice;
 use function is_string;
@@ -20,50 +22,63 @@ use function usort;
 /**
  * Command palette: collects the sources ({@see Provider}) and queries them.
  *
- * Sources of other addons are discovered via the {@see AsQuickbarProvider} attribute. At runtime (e.g. depending on
- * configuration) it also works without the attribute:
+ * REDAXO 5 has no attribute discovery – sources are registered in the boot.php of an addon, best via the extension
+ * point QUICKBAR_PROVIDERS (it runs only when the palette needs the sources, and does no harm without Quickbar):
  *
- *     Quickbar::register('news', new NewsProvider(), priority: 40, prefix: 'n');
- *     Quickbar::unregister('users');
+ *     rex_extension::register('QUICKBAR_PROVIDERS', static function (): void {
+ *         Quickbar::register('news', new NewsProvider(), priority: 40, prefix: 'n');
+ *         Quickbar::unregister('users');
+ *     });
  */
 final class Quickbar
 {
     /** Results per group – and when searching only one source (prefix) */
-    public const int LIMIT = 6;
-    public const int LIMIT_SCOPED = 30;
+    public const LIMIT = 6;
+    public const LIMIT_SCOPED = 30;
 
-    /** @var array<string, array{provider: Provider|class-string<Provider>, priority: int, prefix: ?string, limit?: ?int}> */
+    /** @var array<string, array{provider: Provider|class-string<Provider>, priority: int, prefix: ?string, limit: ?int}> */
     private static array $registered = [];
 
-    /** @var list<string> */
+    /** @var array<string, true> */
     private static array $removed = [];
 
-    public static function register(string $key, Provider $provider, int $priority = 0, ?string $prefix = null): void
+    private static bool $dispatched = false;
+
+    /**
+     * Adds a source. A source with the same key is replaced.
+     *
+     * @param Provider|class-string<Provider> $provider instance or class name (instantiated when needed)
+     * @param int $priority group order, higher first (favorites 110, pages 100, commands 95, structure 90, media 80, snippets 70, YForm 60, users 50)
+     * @param string|null $prefix shortcut to search only this source ("m: logo"); ">" is reserved for commands
+     * @param int|null $limit results without prefix (default {@see self::LIMIT})
+     */
+    public static function register(string $key, Provider|string $provider, int $priority = 0, ?string $prefix = null, ?int $limit = null): void
     {
-        self::$registered[$key] = ['provider' => $provider, 'priority' => $priority, 'prefix' => $prefix];
+        self::$registered[$key] = ['provider' => $provider, 'priority' => $priority, 'prefix' => $prefix, 'limit' => $limit];
+        unset(self::$removed[$key]);
     }
 
+    /** Removes a source (also one that is registered later) */
     public static function unregister(string $key): void
     {
         unset(self::$registered[$key]);
-        self::$removed[] = $key;
+        self::$removed[$key] = true;
     }
 
     /**
      * All sources, highest priority first.
      *
-     * @return array<string, array{provider: Provider|class-string<Provider>, priority: int, prefix: ?string, limit?: ?int}>
+     * @return array<string, array{provider: Provider|class-string<Provider>, priority: int, prefix: ?string, limit: ?int}>
      */
     public static function providers(): array
     {
-        $all = [];
-        foreach (ClassDiscovery::getInstance()->discoverByAttribute(AsQuickbarProvider::class, Provider::class) as $class => $attr) {
-            if (!isset($all[$attr->key]) || $all[$attr->key]['priority'] < $attr->priority) {
-                $all[$attr->key] = ['provider' => $class, 'priority' => $attr->priority, 'prefix' => $attr->prefix, 'limit' => $attr->limit];
-            }
+        if (!self::$dispatched) {
+            // other addons register their sources here (subject: keys registered so far, return value ignored)
+            self::$dispatched = true;
+            rex_extension::registerPoint(new rex_extension_point('QUICKBAR_PROVIDERS', array_keys(self::$registered)));
         }
-        $all = self::$registered + $all;
-        foreach (self::$removed as $key) {
+        $all = self::$registered;
+        foreach (self::$removed as $key => $_) {
             unset($all[$key]);
         }
         uasort($all, static fn (array $a, array $b) => $b['priority'] <=> $a['priority']);
@@ -93,7 +108,7 @@ final class Quickbar
      *
      * @return array{scope: ?string, groups: list<array{key: string, label: string, items: list<array<string, mixed>>}>}
      */
-    public static function search(string $input, User $user): array
+    public static function search(string $input, rex_user $user): array
     {
         $providers = self::providers();
         $input = trim($input);
@@ -127,10 +142,10 @@ final class Quickbar
                 }
             } catch (Throwable $e) {
                 // a failing source must not break the search
-                if (Core::isDevMode()) {
+                if (rex::isDebugMode()) {
                     throw $e;
                 }
-                Logger::logException($e);
+                rex_logger::logException($e);
                 continue;
             }
             if (!$items) {

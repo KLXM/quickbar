@@ -24,6 +24,8 @@ final class Item
         public ?string $thumbnail = null,
         /** Relevance within the group (higher first), see Query::score() */
         public int $score = 0,
+        /** Open in the popup window of the media pool (REDAXO 5: the media pool is a popup) */
+        public bool $popup = false,
     ) {}
 
     /** @return array<string, mixed> */
@@ -36,6 +38,7 @@ final class Item
             'icon' => $this->icon,
             'badge' => $this->badge,
             'external' => $this->external,
+            'popup' => $this->popup,
             'thumbnail' => $this->thumbnail,
             'actions' => array_map(static fn (Action $a) => $a->toArray(), $this->actions),
         ];

@@ -2,18 +2,18 @@
 
 namespace Klxm\Quickbar\Domain;
 
-/** A website domain as shown in the structure tree – added via {@see \\Klxm\\Quickbar\\ExtensionPoint\\QuickbarDomains} */
-final readonly class Domain
+/** A website domain as shown in the structure tree – added via the extension point QUICKBAR_DOMAINS */
+final class Domain
 {
     public function __construct(
         /** unique, e.g. the host */
-        public string $key,
+        public readonly string $key,
         /** display name, e.g. "example.com" */
-        public string $label,
+        public readonly string $label,
         /** category where the domain starts (0 = whole structure) */
-        public int $mountId = 0,
+        public readonly int $mountId = 0,
         /** URL of the start page */
-        public ?string $url = null,
+        public readonly ?string $url = null,
     ) {}
 
     /** @return array{key: string, label: string, mount: int, url: ?string} */
