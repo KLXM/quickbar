@@ -1,9 +1,10 @@
 /**
- * Quickbar – live search in the media pool and the linkmap.
+ * Quickbar – live search in the media pool and the linkmap (REDAXO 5).
  *
  * The media pool search field (#be_search-media-name with data-qn-media) shows results while typing, without input
- * the recently edited media. In picker mode (overlay of a media field) every result has "select" – a button with
- * data-rex-pick that the core overlay handles itself. Also works in content the overlay loads later (rex:ready).
+ * the recently edited media. Opened from a media or link field (opener), every result has "select" – it calls the
+ * functions of the core in the popup (selectMedia/selectMedialist, insertLink). Also works in content loaded later
+ * via PJAX (rex:ready).
  */
 (() => {
     'use strict';
@@ -124,12 +125,9 @@
                     ),
                     item.pick ? el('button', {
                         type: 'button',
-                        class: 'rex-button qn-media-pick',
-                        'data-variant': 'primary',
-                        'data-size': 'xs',
-                        'data-effect': cfg.picker === 'multiple' ? 'flash' : null,
-                        'data-rex-pick': item.pick,
-                        'data-rex-pick-label': item.pickLabel || item.title,
+                        class: 'btn btn-xs btn-select qn-media-pick',
+                        'data-pick': item.pick,
+                        'data-pick-label': item.pickLabel || item.title,
                         tabindex: '-1',
                         'aria-hidden': 'true',
                         text: t.pick,
@@ -145,6 +143,18 @@
             open();
         };
 
+        const choose = (value, label) => {
+            if (cfg.linkmap) {
+                if (typeof window.insertLink === 'function') {
+                    window.insertLink(value, label);
+                }
+            } else if (cfg.opener.startsWith('REX_MEDIALIST_') && typeof window.selectMedialist === 'function') {
+                window.selectMedialist(value);
+            } else if (typeof window.selectMedia === 'function') {
+                window.selectMedia(value, label);
+            }
+        };
+
         const run = async () => {
             const term = input.value.trim();
             controller?.abort();
@@ -153,8 +163,8 @@
             if (cfg.types) {
                 params.set('types', cfg.types);
             }
-            if (cfg.picker) {
-                params.set('picker', cfg.picker);
+            if (cfg.opener) {
+                params.set('opener', cfg.opener);
             }
             if (cfg.language) {
                 params.set(cfg.languageParam || 'language', cfg.language);
@@ -208,15 +218,21 @@
                 close();
             }
         });
-        // close the list once something was chosen in it
+        // "select": hand the choice to the field that opened the popup (functions of the core)
         list.addEventListener('click', (e) => {
+            const pick = e.target.closest('.qn-media-pick');
+            if (pick) {
+                e.preventDefault();
+                choose(pick.dataset.pick, pick.dataset.pickLabel);
+            }
+            // close the list once something was chosen in it
             if (e.target.closest('a, button')) {
                 setTimeout(close, 0);
             }
         });
         list.addEventListener('pointerdown', (e) => e.preventDefault()); // focus stays in the field
         window.addEventListener('resize', () => panel.matches(':popover-open') && place());
-        input.closest('.rex-overlay-body, .rex-main')?.addEventListener('scroll', () => panel.matches(':popover-open') && place(), { passive: true });
+        window.addEventListener('scroll', () => panel.matches(':popover-open') && place(), { passive: true });
     };
 
     // paging in the detail view: ← / → – not while typing, in overlays the topmost one
@@ -228,6 +244,9 @@
             return;
         }
         const scope = [...document.querySelectorAll('dialog[open]')].pop() || document;
+        if (scope !== document && !scope.querySelector('.qn-media-pager')) {
+            return;
+        }
         const link = scope.querySelector('.qn-media-pager [data-qn-pager="' + (e.key === 'ArrowLeft' ? 'prev' : 'next') + '"]');
         if (link) {
             e.preventDefault();
@@ -239,5 +258,8 @@
     const scan = (root = document) => root.querySelectorAll?.('input[data-qn-media]').forEach(init);
 
     scan();
-    document.addEventListener('rex:ready', (e) => scan(e.target));
+    // REDAXO 5 triggers rex:ready with jQuery (after PJAX loads) – not a DOM event
+    if (window.jQuery) {
+        window.jQuery(document).on('rex:ready', (e, container) => scan(container?.[0] || document));
+    }
 })();
