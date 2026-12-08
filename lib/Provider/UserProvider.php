@@ -2,37 +2,34 @@
 
 namespace Klxm\Quickbar\Provider;
 
-use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
-use Override;
-use Redaxo\Core\Database\Sql;
-use Redaxo\Core\Filesystem\Url;
-use Redaxo\Core\Translation\I18n;
+use rex;
+use rex_i18n;
+use rex_sql;
+use rex_url;
 
 /** Users – only with the user management permission; administrators only for administrators */
-#[AsQuickbarProvider('users', priority: 50, prefix: 'u')]
 final class UserProvider implements Provider
 {
-    #[Override]
     public function label(?Query $query = null): string
     {
-        return I18n::msg('quickbar_group_users');
+        return rex_i18n::msg('quickbar_group_users');
     }
 
-    #[Override]
     public function search(Query $query): iterable
     {
         $user = $query->user;
         if (!$user->hasPerm('users[]') || ($query->isEmpty() && !$query->scoped)) {
             return;
         }
-        $where = $user->admin ? '' : ' AND admin = 0';
+        $table = rex::getTable('user');
+        $where = $user->isAdmin() ? '' : ' AND admin = 0';
         $rows = $query->isEmpty()
-            ? Sql::factory()->getArray('SELECT id, name, login, email, status, admin FROM rex_user WHERE 1' . $where . ' ORDER BY lastlogin DESC LIMIT 30')
-            : Sql::factory()->getArray(
-                'SELECT id, name, login, email, status, admin FROM rex_user WHERE (name LIKE ? OR login LIKE ? OR email LIKE ?)' . $where . ' LIMIT 60',
+            ? rex_sql::factory()->getArray('SELECT id, name, login, email, status, admin FROM ' . $table . ' WHERE 1' . $where . ' ORDER BY lastlogin DESC LIMIT 30')
+            : rex_sql::factory()->getArray(
+                'SELECT id, name, login, email, status, admin FROM ' . $table . ' WHERE (name LIKE ? OR login LIKE ? OR email LIKE ?)' . $where . ' LIMIT 60',
                 [$query->like(), $query->like(), $query->like()],
             );
 
@@ -44,10 +41,10 @@ final class UserProvider implements Provider
             }
             yield new Item(
                 title: $name,
-                url: Url::backendPage('users/users', ['user_id' => (int) $row['id']]),
+                url: rex_url::backendPage('users/users', ['user_id' => (int) $row['id']], false),
                 meta: $row['login'] . ($row['email'] ? ' · ' . $row['email'] : ''),
                 icon: $row['status'] ? 'rex-icon rex-icon-user' : 'rex-icon rex-icon-user-inactive',
-                badge: $row['admin'] ? I18n::msg('quickbar_admin') : null,
+                badge: $row['admin'] ? rex_i18n::msg('quickbar_admin') : null,
                 score: $score,
             );
         }

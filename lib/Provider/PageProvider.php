@@ -2,35 +2,33 @@
 
 namespace Klxm\Quickbar\Provider;
 
-use Klxm\Quickbar\AsQuickbarProvider;
 use Klxm\Quickbar\Item;
 use Klxm\Quickbar\Provider;
 use Klxm\Quickbar\Query;
-use Override;
-use Redaxo\Core\Backend\Controller;
-use Redaxo\Core\Backend\Page;
-use Redaxo\Core\Translation\I18n;
+use rex_be_controller;
+use rex_be_page;
+use rex_i18n;
 
 use function array_values;
+use function html_entity_decode;
 use function implode;
 use function in_array;
+use function is_string;
+use function str_starts_with;
 use function strip_tags;
 use function trim;
 
 /** Backend pages and subpages the user may open */
-#[AsQuickbarProvider('pages', priority: 100, prefix: 'p')]
 final class PageProvider implements Provider
 {
     /** Pages that do not belong in the search */
-    private const array SKIP = ['login', 'credits', 'content', 'linkmap', 'mediapool/media_popup'];
+    private const SKIP = ['login', 'logout', 'credits', 'content', 'linkmap', 'setup', '2factor_auth_verify'];
 
-    #[Override]
     public function label(?Query $query = null): string
     {
-        return I18n::msg('quickbar_group_pages');
+        return rex_i18n::msg('quickbar_group_pages');
     }
 
-    #[Override]
     public function search(Query $query): iterable
     {
         if ($query->isEmpty() && !$query->scoped) {
@@ -38,8 +36,8 @@ final class PageProvider implements Provider
         }
         // a page with subpages leads to the first subpage – each URL only once, the better match wins
         $items = [];
-        foreach (Controller::getPages() as $page) {
-            foreach ($this->walk($page, $query, [], null) as $item) {
+        foreach (rex_be_controller::getPages() as $page) {
+            foreach ($this->walk($page, $query, [], null, false) as $item) {
                 if (!isset($items[$item->url]) || $items[$item->url]->score < $item->score) {
                     $items[$item->url] = $item;
                 }
@@ -53,30 +51,36 @@ final class PageProvider implements Provider
      * @param list<string> $trail titles of the parent pages
      * @return iterable<Item>
      */
-    private function walk(Page $page, Query $query, array $trail, ?string $icon): iterable
+    private function walk(rex_be_page $page, Query $query, array $trail, ?string $icon, bool $popup): iterable
     {
-        if ($page->isHidden() || $page->isPopup() || in_array($page->getFullKey(), self::SKIP, true)
-            || !$page->checkPermission($query->user)) {
+        if ($page->isHidden() || in_array($page->getFullKey(), self::SKIP, true) || !$page->checkPermission($query->user)) {
             return;
         }
-        $title = trim(strip_tags($page->getTitle()));
+        // popups: only the media pool (opened in its window), others need an opener
+        $popup = $popup || $page->isPopup();
+        if ($popup && !str_starts_with($page->getFullKey(), 'mediapool')) {
+            return;
+        }
+        $title = trim(html_entity_decode(strip_tags($page->getTitle())));
         if ('' === $title) {
             return;
         }
         $icon = $page->getIcon() ?? $icon;
+        $href = $page->getHref();
 
         $score = $query->score($title, implode(' ', $trail), $page->getFullKey());
-        if ($score > 0) {
+        if ($score > 0 && is_string($href) && '' !== $href) {
             yield new Item(
                 title: $title,
-                url: $page->getHref(),
+                url: html_entity_decode($href),
                 meta: $trail ? implode(' › ', $trail) : null,
                 icon: $icon ?? 'rex-icon rex-icon-package-addon',
                 score: $score + ($trail ? 0 : 50),
+                popup: $popup,
             );
         }
         foreach ($page->getSubpages() as $sub) {
-            yield from $this->walk($sub, $query, [...$trail, $title], $icon);
+            yield from $this->walk($sub, $query, [...$trail, $title], $icon, $popup);
         }
     }
 }
