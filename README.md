@@ -129,7 +129,7 @@ Extension::register(QuickbarCommands::class, static function (QuickbarCommands $
 The button with the user cog in the top bar opens the settings of your own user – without a detour to the profile:
 
 - **Light, dark or automatic** – the profile setting, applied at once (disabled when the system forces a scheme)
-- **Colours**: REDAXO, fluid, Sand, Blue, Green, Petrol, Mauve, White and **High contrast** (text and buttons 7:1, thicker
+- **Colours**: REDAXO, fluid, Sand, Blue, Petrol, Mauve, White and **High contrast** (text and buttons 7:1, thicker
   focus, underlined links), each light and dark
 - **Own colour**: hue (0–359°) and strength (0–100 %) by slider – Quickbar computes all colours from them in OKLCH, light
   and dark; the lightness of each colour is fixed, so the contrast stays the same for every hue

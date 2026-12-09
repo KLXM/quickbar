@@ -133,7 +133,7 @@ das Profil:
 
 - **Hell, Dunkel oder Automatisch** – die Einstellung des Profils, wirkt sofort (ausgegraut, wenn das System ein Schema
   vorgibt)
-- **Farben**: REDAXO, fluid, Sand, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
+- **Farben**: REDAXO, fluid, Sand, Blau, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
   dickerer Fokus, unterstrichene Links), jeweils hell und dunkel
 - **Eigene Farbe**: Farbton (0–359°) und Stärke (0–100 %) per Regler – daraus berechnet Quickbar alle Farben in OKLCH,
   hell und dunkel; die Helligkeit jeder Farbe ist fest, so bleibt der Kontrast bei jedem Farbton gleich

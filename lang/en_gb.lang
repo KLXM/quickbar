@@ -80,7 +80,6 @@ quickbar_appearance_reset = Reset
 quickbar_appearance_note = Applies to you only, on every device.
 quickbar_theme_default = REDAXO
 quickbar_theme_blue = Blue
-quickbar_theme_green = Green
 quickbar_theme_white = White
 quickbar_theme_mauve = Mauve
 quickbar_theme_petrol = Petrol

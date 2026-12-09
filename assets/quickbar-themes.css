@@ -41,44 +41,6 @@
     --rex-color-code-text: light-dark(#1a56b0, #8db8f5);
 }
 
-:root[data-qb-theme="green"] {
-    --rex-color-bg: light-dark(#eff3ee, #111613);
-    --rex-color-surface: light-dark(#ffffff, #18201a);
-    --rex-color-surface-subtle: light-dark(#f6f9f5, #141b16);
-    --rex-color-surface-muted: light-dark(#e2eae1, #121814);
-    --rex-color-surface-strong: light-dark(#c8d5c7, #354237);
-    --rex-color-surface-raised: light-dark(#ffffff, #1d261f);
-    --rex-color-canvas: light-dark(#c2cfc0, #0b0f0c);
-    --rex-color-canvas-header: light-dark(#e2eae1, #232c25);
-    --rex-color-control: light-dark(#ffffff, #232c25);
-    --rex-color-control-hover: light-dark(#e2eae1, #2d382f);
-    --rex-color-border: light-dark(#dae3d9, #29332b);
-    --rex-color-border-strong: light-dark(#c8d5c7, #354237);
-    --rex-color-border-input: #727e73;
-    --rex-color-text: light-dark(#121a13, #e4ece5);
-    --rex-color-text-muted: light-dark(#4f5b50, #a6b3a8);
-    --rex-color-link: light-dark(#256338, #8fd1a4);
-    --rex-color-link-hover: light-dark(#1c4e2b, #b4e2c2);
-    --rex-color-accent: light-dark(#2e7344, #2f7a48);
-    --rex-color-accent-hover: light-dark(#245c36, #28693d);
-    --rex-color-accent-subtle: light-dark(#e5f1e8, #1a2c20);
-    --rex-color-accent-subtle-hover: light-dark(#cbe4d2, #213a29);
-    --rex-color-edit: light-dark(color-mix(in oklab, #2e7344 26%, #fff), color-mix(in oklab, #28693d 40%, #15120e));
-    --rex-color-inverse-bg: light-dark(#14231a, #0a0f0c);
-    --rex-color-inverse-bg-strong: light-dark(#213529, #151d18);
-    --rex-color-inverse-text: #c6d3c8;
-    --rex-color-inverse-text-strong: #f2f6f2;
-    --rex-color-inverse-link: #8fd1a4;
-    --rex-color-brand: light-dark(#2e7344, #28693d);
-    --rex-color-logo-primary: light-dark(#3a9a5a, #5cbf7d);
-    --rex-color-logo-secondary: light-dark(#121a13, #e4ece5);
-    --rex-color-focus: light-dark(#2e7344, #8fd1a4);
-    --rex-color-selection: light-dark(#cbe4d2, #1f3a28);
-    --rex-color-mark: light-dark(#d6ecdc, rgb(143 209 164 / 0.25));
-    --rex-color-code-bg: light-dark(#eff3ee, #141b16);
-    --rex-color-code-text: light-dark(#256338, #8fd1a4);
-}
-
 :root[data-qb-theme="white"] {
     --rex-color-bg: light-dark(#fafafa, #121316);
     --rex-color-surface: light-dark(#ffffff, #1a1c20);
@@ -390,7 +352,6 @@
 /* swatches in the menu: accent, navigation, page */
 .qn-theme-swatch--default { --qn-sw-a: #e0321a; --qn-sw-n: #15120e; --qn-sw-b: #f1f0ec; }
 .qn-theme-swatch--blue { --qn-sw-a: #1f5fbf; --qn-sw-n: #0f1b2d; --qn-sw-b: #eef2f7; }
-.qn-theme-swatch--green { --qn-sw-a: #2e7344; --qn-sw-n: #14231a; --qn-sw-b: #eff3ee; }
 .qn-theme-swatch--white { --qn-sw-a: #2f3a4f; --qn-sw-n: #ffffff; --qn-sw-b: #fafafa; }
 .qn-theme-swatch--mauve { --qn-sw-a: #87507b; --qn-sw-n: #2a1d27; --qn-sw-b: #f6f1f4; }
 .qn-theme-swatch--fluid { --qn-sw-a: #c2410c; --qn-sw-n: #0f1b2d; --qn-sw-b: #f7f1ea; }

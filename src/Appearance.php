@@ -20,7 +20,7 @@ use function round;
 final class Appearance
 {
     /** Themes in the order of the menu; 'default' = the colors of the core */
-    public const array THEMES = ['default', 'fluid', 'sand', 'blue', 'green', 'petrol', 'mauve', 'white', 'contrast', 'custom'];
+    public const array THEMES = ['default', 'fluid', 'sand', 'blue', 'petrol', 'mauve', 'white', 'contrast', 'custom'];
 
     public const int SCALE_MIN = 85;
     public const int SCALE_MAX = 130;
