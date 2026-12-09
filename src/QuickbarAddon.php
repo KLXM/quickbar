@@ -56,6 +56,11 @@ final class QuickbarAddon extends Addon
             if ('' !== $attributes) {
                 $html = (string) preg_replace('~<html\b~', '<html' . $attributes, $html, 1);
             }
+            // own colour: hue and strength as custom properties in the head
+            $style = Appearance::headStyle(Core::requireUser());
+            if ('' !== $style && str_contains($html, '</head>')) {
+                $html = (string) preg_replace('~</head>~', $style . '</head>', $html, 1);
+            }
             if (!str_contains($html, self::ANCHOR)) {
                 return $html;
             }
@@ -194,6 +199,8 @@ final class QuickbarAddon extends Addon
             'appearanceNote' => I18n::msg('quickbar_appearance_note'),
             'appearanceButtons' => I18n::msg('quickbar_appearance_buttons'),
             'appearanceButtonsNote' => I18n::msg('quickbar_appearance_buttons_note'),
+            'appearanceHue' => I18n::msg('quickbar_appearance_hue'),
+            'appearanceTint' => I18n::msg('quickbar_appearance_tint'),
             'scheme' => I18n::msg('quickbar_settings_scheme'),
             'schemeAuto' => I18n::msg('theme_auto'),
             'schemeLight' => I18n::msg('theme_light'),

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.10 – 2026-12-09
+
+- Neue Farbe **Eigene Farbe**: Farbton (0–359°) und Stärke (0–100 %) per Schieberegler, wirkt sofort und wird je Benutzer gespeichert. Alle Farben des Backends werden daraus in OKLCH berechnet, hell und dunkel, mit fester Helligkeit je Farbe – bei jedem Farbton und jeder Stärke erreichen Texte mindestens 6,5:1, Links und Schrift auf dem Akzent mindestens 4,5:1, Eingaberahmen 3:1 (geprüft über den ganzen Farbkreis). Die Werte kommen per Nonce des Cores in den Seitenkopf, also ohne Flackern und CSP-konform.
+
 ## 1.0.0-beta.9 – 2026-12-08
 
 - Themes: Der Kopf von Bearbeiten- und Hinzufügen-Abschnitten ist eine helle Tönung der Theme-Farbe mit normaler Schrift. Seit REDAXO-Core #6848 ist die Schrift dort dunkel; die Themes färbten den Kopf noch kräftig ein, dadurch war etwa der Domainname bei yrewrite extras (Theme „Sand“) dunkel auf dunkel. Alle Themes erreichen dort jetzt mindestens 7:1, hell wie dunkel.

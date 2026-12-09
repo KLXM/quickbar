@@ -92,3 +92,6 @@ quickbar_settings_saved = Saved
 quickbar_theme_fluid = fluid
 quickbar_theme_contrast = High contrast
 quickbar_theme_sand = Sand
+quickbar_theme_custom = Own colour
+quickbar_appearance_hue = Hue
+quickbar_appearance_tint = Strength

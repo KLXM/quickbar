@@ -131,6 +131,8 @@ The button with the user cog in the top bar opens the settings of your own user 
 - **Light, dark or automatic** – the profile setting, applied at once (disabled when the system forces a scheme)
 - **Colours**: REDAXO, fluid, Sand, Blue, Green, Petrol, Mauve, White and **High contrast** (text and buttons 7:1, thicker
   focus, underlined links), each light and dark
+- **Own colour**: hue (0–359°) and strength (0–100 %) by slider – Quickbar computes all colours from them in OKLCH, light
+  and dark; the lightness of each colour is fixed, so the contrast stays the same for every hue
 - **Font size** from 85 to 130 %
 - **Buttons by meaning** (on by default): save, apply and edit green, delete red, the main action in the colour above –
   instead of everything in the accent colour of the core
@@ -138,7 +140,9 @@ The button with the user cog in the top bar opens the settings of your own user 
 
 Colours, font size and buttons are stored per user by Quickbar; scheme, language and start page are written to the core
 user. The themes only replace colour tokens of the core; all text reaches at least 4.5:1. The choice is written on the
-server on `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – no flicker, no inline styles.
+server on `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – no flicker, no inline styles. Hue and
+strength of the own colour are written as `--qb-hue` and `--qb-tint` in a `<style>` in the head, with the nonce of the
+core (CSP).
 
 <p>
   <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-en.png" width="49%" alt="My settings in English with the theme fluid in dark">

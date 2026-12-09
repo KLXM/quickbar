@@ -321,6 +321,49 @@
     --rex-color-code-text: light-dark(#000000, #ffffff);
 }
 
+/* own colour (data-qb-theme="custom"): every token computed in oklch from --qb-hue (0–359) and --qb-tint (0–1),
+   both set in the head (nonce) and live by the slider. Lightness is fixed per token, so the contrast does not depend
+   on hue or strength: text 7:1 on the surfaces, white on the accent and links on the page at least 4.5:1. */
+:root[data-qb-theme="custom"] {
+    --qb-h: var(--qb-hue, 250);
+    --qb-s: var(--qb-tint, 0.5);
+    --rex-color-bg: light-dark(oklch(0.96 calc(0.025 * var(--qb-s)) var(--qb-h)), oklch(0.18 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-surface: light-dark(#ffffff, oklch(0.22 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-surface-subtle: light-dark(oklch(0.98 calc(0.012 * var(--qb-s)) var(--qb-h)), oklch(0.2 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-surface-muted: light-dark(oklch(0.93 calc(0.03 * var(--qb-s)) var(--qb-h)), oklch(0.19 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-surface-strong: light-dark(oklch(0.85 calc(0.04 * var(--qb-s)) var(--qb-h)), oklch(0.36 calc(0.03 * var(--qb-s)) var(--qb-h)));
+    --rex-color-surface-raised: light-dark(#ffffff, oklch(0.25 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-canvas: light-dark(oklch(0.84 calc(0.05 * var(--qb-s)) var(--qb-h)), oklch(0.14 calc(0.015 * var(--qb-s)) var(--qb-h)));
+    --rex-color-canvas-header: light-dark(oklch(0.93 calc(0.03 * var(--qb-s)) var(--qb-h)), oklch(0.27 calc(0.025 * var(--qb-s)) var(--qb-h)));
+    --rex-color-control: light-dark(#ffffff, oklch(0.27 calc(0.025 * var(--qb-s)) var(--qb-h)));
+    --rex-color-control-hover: light-dark(oklch(0.93 calc(0.03 * var(--qb-s)) var(--qb-h)), oklch(0.31 calc(0.03 * var(--qb-s)) var(--qb-h)));
+    --rex-color-border: light-dark(oklch(0.9 calc(0.025 * var(--qb-s)) var(--qb-h)), oklch(0.29 calc(0.025 * var(--qb-s)) var(--qb-h)));
+    --rex-color-border-strong: light-dark(oklch(0.85 calc(0.04 * var(--qb-s)) var(--qb-h)), oklch(0.36 calc(0.03 * var(--qb-s)) var(--qb-h)));
+    --rex-color-border-input: oklch(0.56 calc(0.03 * var(--qb-s)) var(--qb-h));
+    --rex-color-text: light-dark(oklch(0.2 calc(0.02 * var(--qb-s)) var(--qb-h)), oklch(0.94 calc(0.012 * var(--qb-s)) var(--qb-h)));
+    --rex-color-text-muted: light-dark(oklch(0.45 calc(0.03 * var(--qb-s)) var(--qb-h)), oklch(0.76 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-link: light-dark(oklch(0.46 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)), oklch(0.8 calc(0.04 + 0.07 * var(--qb-s)) var(--qb-h)));
+    --rex-color-link-hover: light-dark(oklch(0.39 calc(0.05 + 0.08 * var(--qb-s)) var(--qb-h)), oklch(0.87 calc(0.03 + 0.05 * var(--qb-s)) var(--qb-h)));
+    --rex-color-accent: light-dark(oklch(0.48 calc(0.05 + 0.1 * var(--qb-s)) var(--qb-h)), oklch(0.5 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)));
+    --rex-color-accent-hover: light-dark(oklch(0.41 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)), oklch(0.45 calc(0.05 + 0.08 * var(--qb-s)) var(--qb-h)));
+    --rex-color-accent-subtle: light-dark(oklch(0.95 calc(0.015 + 0.025 * var(--qb-s)) var(--qb-h)), oklch(0.27 calc(0.02 + 0.04 * var(--qb-s)) var(--qb-h)));
+    --rex-color-accent-subtle-hover: light-dark(oklch(0.9 calc(0.02 + 0.04 * var(--qb-s)) var(--qb-h)), oklch(0.32 calc(0.02 + 0.05 * var(--qb-s)) var(--qb-h)));
+    --rex-color-edit: light-dark(oklch(0.89 calc(0.02 + 0.04 * var(--qb-s)) var(--qb-h)), oklch(0.36 calc(0.02 + 0.05 * var(--qb-s)) var(--qb-h)));
+    --rex-color-inverse-bg: light-dark(oklch(0.23 calc(0.02 + 0.04 * var(--qb-s)) var(--qb-h)), oklch(0.13 calc(0.015 * var(--qb-s)) var(--qb-h)));
+    --rex-color-inverse-bg-strong: light-dark(oklch(0.3 calc(0.02 + 0.05 * var(--qb-s)) var(--qb-h)), oklch(0.21 calc(0.025 * var(--qb-s)) var(--qb-h)));
+    --rex-color-inverse-text: oklch(0.86 calc(0.02 * var(--qb-s)) var(--qb-h));
+    --rex-color-inverse-text-strong: oklch(0.97 calc(0.01 * var(--qb-s)) var(--qb-h));
+    --rex-color-inverse-link: oklch(0.8 calc(0.04 + 0.07 * var(--qb-s)) var(--qb-h));
+    --rex-color-brand: light-dark(oklch(0.48 calc(0.05 + 0.1 * var(--qb-s)) var(--qb-h)), oklch(0.5 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)));
+    --rex-color-logo-primary: light-dark(oklch(0.58 calc(0.06 + 0.1 * var(--qb-s)) var(--qb-h)), oklch(0.72 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)));
+    --rex-color-logo-secondary: light-dark(oklch(0.2 calc(0.02 * var(--qb-s)) var(--qb-h)), oklch(0.94 calc(0.012 * var(--qb-s)) var(--qb-h)));
+    --rex-color-focus: light-dark(oklch(0.48 calc(0.05 + 0.1 * var(--qb-s)) var(--qb-h)), oklch(0.8 calc(0.04 + 0.07 * var(--qb-s)) var(--qb-h)));
+    --rex-color-selection: light-dark(oklch(0.88 calc(0.03 + 0.04 * var(--qb-s)) var(--qb-h)), oklch(0.35 calc(0.03 + 0.05 * var(--qb-s)) var(--qb-h)));
+    --rex-color-mark: light-dark(oklch(0.92 calc(0.03 + 0.04 * var(--qb-s)) var(--qb-h)), oklch(0.8 0.08 var(--qb-h) / 0.25));
+    --rex-color-code-bg: light-dark(oklch(0.96 calc(0.025 * var(--qb-s)) var(--qb-h)), oklch(0.2 calc(0.02 * var(--qb-s)) var(--qb-h)));
+    --rex-color-code-text: light-dark(oklch(0.46 calc(0.05 + 0.09 * var(--qb-s)) var(--qb-h)), oklch(0.8 calc(0.04 + 0.07 * var(--qb-s)) var(--qb-h)));
+}
+
 /* high contrast: thicker focus ring, underlined links, firm borders on buttons */
 :root[data-qb-theme="contrast"] {
     :focus-visible { outline-width: 3px !important; outline-offset: 2px; }
@@ -354,6 +397,12 @@
 .qn-theme-swatch--contrast { --qn-sw-a: #003ea8; --qn-sw-n: #000000; --qn-sw-b: #ffffff; }
 .qn-theme-swatch--sand { --qn-sw-a: #314164; --qn-sw-n: #e3ddd4; --qn-sw-b: #f8f6f2; }
 .qn-theme-swatch--petrol { --qn-sw-a: #0f6b72; --qn-sw-n: #0f2427; --qn-sw-b: #eef4f4; }
+/* own colour: shows the current hue (custom properties on <html>, set by the slider) */
+.qn-theme-swatch--custom {
+    --qn-sw-a: oklch(0.48 calc(0.05 + 0.1 * var(--qb-tint, 0.5)) var(--qb-hue, 250));
+    --qn-sw-n: oklch(0.23 calc(0.02 + 0.04 * var(--qb-tint, 0.5)) var(--qb-hue, 250));
+    --qn-sw-b: oklch(0.96 calc(0.025 * var(--qb-tint, 0.5)) var(--qb-hue, 250));
+}
 
 /* Buttons by meaning (data-qb-buttons, default on): the core gives save, apply and edit the variant `success` in the
    accent colour – here they are green, delete stays red, primary keeps the colour of the theme. Also in the header

@@ -135,6 +135,8 @@ das Profil:
   vorgibt)
 - **Farben**: REDAXO, fluid, Sand, Blau, Grün, Petrol, Malve, Weiß und **Hoher Kontrast** (Texte und Schaltflächen 7:1,
   dickerer Fokus, unterstrichene Links), jeweils hell und dunkel
+- **Eigene Farbe**: Farbton (0–359°) und Stärke (0–100 %) per Regler – daraus berechnet Quickbar alle Farben in OKLCH,
+  hell und dunkel; die Helligkeit jeder Farbe ist fest, so bleibt der Kontrast bei jedem Farbton gleich
 - **Schriftgröße** von 85 bis 130 %
 - **Schaltflächen nach Bedeutung** (Standard an): Speichern, Übernehmen und Editieren grün, Löschen rot, die Hauptaktion
   in der Farbe oben – statt alles in der Akzentfarbe des Cores
@@ -143,7 +145,8 @@ das Profil:
 Farben, Schrift und Schaltflächen speichert Quickbar je Benutzer; Schema, Sprache und Startseite schreibt es in den
 Benutzer des Cores. Die Farben ersetzen nur Farb-Tokens des Cores, alle Texte erreichen mindestens 4,5:1. Gesetzt wird
 die Wahl serverseitig am `<html>` (`data-qb-theme`, `data-qb-scale`, `data-qb-buttons`) – ohne Flackern, ohne
-Inline-Styles.
+Inline-Styles. Farbton und Stärke der eigenen Farbe stehen als `--qb-hue` und `--qb-tint` in einem `<style>` im Kopf, mit
+der Nonce des Cores (CSP).
 
 <p>
   <img src="https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-settings-fluid.png" width="49%" alt="Meine Einstellungen mit der Farbe fluid">

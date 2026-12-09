@@ -1181,7 +1181,8 @@
     /** Colour themes and font size for this user: applied at once on <html>, saved with a short delay */
     function initAppearance(button, a, us) {
         const root = document.documentElement;
-        let state = { theme: a.theme, scale: a.scale, buttons: a.buttons };
+        const defaults = { theme: 'default', scale: 100, buttons: true, hue: 250, tint: 50 };
+        let state = { theme: a.theme, scale: a.scale, buttons: a.buttons, hue: a.hue ?? defaults.hue, tint: a.tint ?? defaults.tint };
         let saveTimer = 0;
 
         const swatches = a.themes.map((th) => el('button', { type: 'button', class: 'qn-theme', 'data-theme': th.key, 'aria-pressed': String(th.key === state.theme) },
@@ -1189,6 +1190,16 @@
             el('span', { class: 'qn-theme-label', text: th.label })));
         const sizeOut = el('output', { class: 'qn-look-value', for: 'qn-look-size' });
         const size = el('input', { type: 'range', id: 'qn-look-size', class: 'qn-look-range', min: a.min, max: a.max, step: a.step, value: state.scale });
+        // own colour: hue and strength, only visible with the theme 'custom'
+        const hueOut = el('output', { class: 'qn-look-value', for: 'qn-look-hue' });
+        const hue = el('input', { type: 'range', id: 'qn-look-hue', class: 'qn-look-range qn-look-range--hue', min: 0, max: 359, step: 1, value: state.hue });
+        const tintOut = el('output', { class: 'qn-look-value', for: 'qn-look-tint' });
+        const tint = el('input', { type: 'range', id: 'qn-look-tint', class: 'qn-look-range', min: 0, max: 100, step: 5, value: state.tint });
+        const custom = el('div', { class: 'qn-look-custom', id: 'qn-look-custom' },
+            el('div', { class: 'qn-look-size' }, el('label', { class: 'qn-look-head', for: 'qn-look-hue', text: t.appearanceHue }), hueOut),
+            hue,
+            el('div', { class: 'qn-look-size' }, el('label', { class: 'qn-look-head', for: 'qn-look-tint', text: t.appearanceTint }), tintOut),
+            tint);
         const reset = el('button', { type: 'button', class: 'rex-button qn-look-reset', text: t.appearanceReset });
         const buttons = el('input', { type: 'checkbox', id: 'qn-look-buttons', class: 'qn-look-check', 'aria-describedby': 'qn-look-buttons-note' });
 
@@ -1234,6 +1245,7 @@
                 el('div', { class: 'qn-scheme-row', role: 'group', 'aria-labelledby': 'qn-look-scheme' }, ...schemes),
                 el('p', { class: 'qn-look-head', id: 'qn-look-themes', text: t.appearanceThemes }),
                 el('div', { class: 'qn-theme-grid', role: 'group', 'aria-labelledby': 'qn-look-themes' }, ...swatches),
+                custom,
                 el('div', { class: 'qn-look-size' },
                     el('label', { class: 'qn-look-head', for: 'qn-look-size', text: t.appearanceSize }), sizeOut),
                 el('div', { class: 'qn-look-range-row' }, el('span', { class: 'qn-look-a qn-look-a--small', 'aria-hidden': 'true', text: 'A' }), size, el('span', { class: 'qn-look-a', 'aria-hidden': 'true', text: 'A' })),
@@ -1261,7 +1273,18 @@
             size.value = state.scale;
             sizeOut.textContent = state.scale + ' %';
             size.setAttribute('aria-valuetext', state.scale + ' %');
-            reset.disabled = state.theme === 'default' && Number(state.scale) === 100 && state.buttons;
+            // CSSOM, no style attribute (CSP); the head carries the stored values on page load
+            root.style.setProperty('--qb-hue', String(state.hue));
+            root.style.setProperty('--qb-tint', String(state.tint / 100));
+            custom.hidden = state.theme !== 'custom';
+            hue.value = state.hue;
+            tint.value = state.tint;
+            hueOut.textContent = state.hue + '°';
+            hue.setAttribute('aria-valuetext', state.hue + '°');
+            tintOut.textContent = state.tint + ' %';
+            tint.setAttribute('aria-valuetext', state.tint + ' %');
+            reset.disabled = state.theme === defaults.theme && Number(state.scale) === defaults.scale && state.buttons
+                && Number(state.hue) === defaults.hue && Number(state.tint) === defaults.tint;
             place();
         };
         const save = () => {
@@ -1271,6 +1294,8 @@
                 body.append('theme', state.theme);
                 body.append('scale', String(state.scale));
                 body.append('buttons', state.buttons ? '1' : '0');
+                body.append('hue', String(state.hue));
+                body.append('tint', String(state.tint));
                 fetch(a.url, { method: 'POST', body, credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(() => {});
             }, 400);
         };
@@ -1292,7 +1317,9 @@
         swatches.forEach((b) => b.addEventListener('click', () => set({ theme: b.dataset.theme })));
         size.addEventListener('input', () => set({ scale: Number(size.value) }));
         buttons.addEventListener('change', () => set({ buttons: buttons.checked }));
-        reset.addEventListener('click', () => set({ theme: 'default', scale: 100, buttons: true }));
+        hue.addEventListener('input', () => set({ hue: Number(hue.value) }));
+        tint.addEventListener('input', () => set({ tint: Number(tint.value) }));
+        reset.addEventListener('click', () => set({ ...defaults }));
         // arrow keys between the colour buttons
         panel.querySelector('.qn-theme-grid').addEventListener('keydown', (e) => {
             const i = swatches.indexOf(document.activeElement);
