@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.11 – 2026-12-09
+
+- Farbe **Grün** entfernt – es bleiben REDAXO, fluid, Sand, Blau, Petrol, Malve, Weiß, Hoher Kontrast und Eigene Farbe. Wer Grün eingestellt hatte, sieht wieder die Farben des Cores; ein grünes Backend geht weiter über **Eigene Farbe**.
+
 ## 1.0.0-beta.10 – 2026-12-09
 
 - Neue Farbe **Eigene Farbe**: Farbton (0–359°) und Stärke (0–100 %) per Schieberegler, wirkt sofort und wird je Benutzer gespeichert. Alle Farben des Backends werden daraus in OKLCH berechnet, hell und dunkel, mit fester Helligkeit je Farbe – bei jedem Farbton und jeder Stärke erreichen Texte mindestens 6,5:1, Links und Schrift auf dem Akzent mindestens 4,5:1, Eingaberahmen 3:1 (geprüft über den ganzen Farbkreis). Die Werte kommen per Nonce des Cores in den Seitenkopf, also ohne Flackern und CSP-konform.
