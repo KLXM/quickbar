@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.12 – 2026-12-09
 
 - Darstellung: Die Farben sind jetzt eingeklappt. Ein Knopf mit Farbfächer zeigt die aktuelle Farbe und öffnet erst auf Klick die Auswahl (samt Reglern von „Eigene Farbe“) – das Fenster bleibt kurz.
 
