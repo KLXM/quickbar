@@ -1409,6 +1409,64 @@
     }
 }
 
+/* toggle for the colour choice: icon, label, current colour, chevron */
+.qn-theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    inline-size: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--rex-color-border-strong);
+    border-radius: calc(var(--rex-radius) * 2);
+    background: var(--rex-color-surface);
+    color: var(--rex-color-text);
+    font: inherit;
+    font-size: var(--rex-font-size-small);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--rex-color-control-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--rex-color-focus);
+        outline-offset: 2px;
+    }
+
+    & .qn-theme-swatch {
+        inline-size: 22px;
+        flex: none;
+        margin-inline-start: auto;
+    }
+
+    &[aria-expanded="true"] .qn-theme-toggle-chevron {
+        transform: rotate(180deg);
+    }
+}
+
+.qn-theme-toggle-label {
+    font-weight: 600;
+}
+
+.qn-theme-toggle-current {
+    color: var(--rex-color-text-muted);
+}
+
+.qn-theme-toggle-chevron {
+    font-size: 0.75em;
+    transition: transform 0.15s;
+}
+
+.qn-theme-box {
+    display: grid;
+    gap: 10px;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
 /* miniature: navigation on the left, page, accent bar */
 .qn-theme-swatch {
     display: grid;

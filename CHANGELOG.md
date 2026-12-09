@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Darstellung: Die Farben sind jetzt eingeklappt. Ein Knopf mit Farbfächer zeigt die aktuelle Farbe und öffnet erst auf Klick die Auswahl (samt Reglern von „Eigene Farbe“) – das Fenster bleibt kurz.
+
 ## 1.0.0-beta.11 – 2026-12-09
 
 - Farbe **Grün** entfernt – es bleiben REDAXO, fluid, Sand, Blau, Petrol, Malve, Weiß, Hoher Kontrast und Eigene Farbe. Wer Grün eingestellt hatte, sieht wieder die Farben des Cores; ein grünes Backend geht weiter über **Eigene Farbe**.

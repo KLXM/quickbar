@@ -1200,6 +1200,25 @@
             hue,
             el('div', { class: 'qn-look-size' }, el('label', { class: 'qn-look-head', for: 'qn-look-tint', text: t.appearanceTint }), tintOut),
             tint);
+        // colours take room: a toggle with the current colour opens the choice (and the sliders of 'custom')
+        const currentSwatch = el('span', { class: 'qn-theme-swatch', 'aria-hidden': 'true' }, el('span'), el('span'), el('span'));
+        const currentLabel = el('span', { class: 'qn-theme-toggle-current' });
+        const themeToggle = el('button', { type: 'button', class: 'qn-theme-toggle', id: 'qn-look-themes', 'aria-expanded': 'false', 'aria-controls': 'qn-look-themebox' },
+            el('i', { class: 'rex-icon fa-solid fa-palette', 'aria-hidden': 'true' }),
+            el('span', { class: 'qn-theme-toggle-label', text: t.appearanceThemes }),
+            currentSwatch, currentLabel,
+            el('i', { class: 'rex-icon fa-solid fa-chevron-down qn-theme-toggle-chevron', 'aria-hidden': 'true' }));
+        const themeBox = el('div', { class: 'qn-theme-box', id: 'qn-look-themebox', hidden: true },
+            el('div', { class: 'qn-theme-grid', role: 'group', 'aria-labelledby': 'qn-look-themes' }, ...swatches),
+            custom);
+        themeToggle.addEventListener('click', () => {
+            const open = themeBox.hidden;
+            themeBox.hidden = !open;
+            themeToggle.setAttribute('aria-expanded', String(open));
+            if (open) {
+                (swatches.find((b) => b.dataset.theme === state.theme) || swatches[0]).focus();
+            }
+        });
         const reset = el('button', { type: 'button', class: 'rex-button qn-look-reset', text: t.appearanceReset });
         const buttons = el('input', { type: 'checkbox', id: 'qn-look-buttons', class: 'qn-look-check', 'aria-describedby': 'qn-look-buttons-note' });
 
@@ -1243,9 +1262,8 @@
             el('div', { class: 'qn-look-body' },
                 el('p', { class: 'qn-look-head', id: 'qn-look-scheme', text: t.scheme }),
                 el('div', { class: 'qn-scheme-row', role: 'group', 'aria-labelledby': 'qn-look-scheme' }, ...schemes),
-                el('p', { class: 'qn-look-head', id: 'qn-look-themes', text: t.appearanceThemes }),
-                el('div', { class: 'qn-theme-grid', role: 'group', 'aria-labelledby': 'qn-look-themes' }, ...swatches),
-                custom,
+                themeToggle,
+                themeBox,
                 el('div', { class: 'qn-look-size' },
                     el('label', { class: 'qn-look-head', for: 'qn-look-size', text: t.appearanceSize }), sizeOut),
                 el('div', { class: 'qn-look-range-row' }, el('span', { class: 'qn-look-a qn-look-a--small', 'aria-hidden': 'true', text: 'A' }), size, el('span', { class: 'qn-look-a', 'aria-hidden': 'true', text: 'A' })),
@@ -1268,6 +1286,8 @@
             if (state.theme === 'default') { delete root.dataset.qbTheme; } else { root.dataset.qbTheme = state.theme; }
             if (Number(state.scale) === 100) { delete root.dataset.qbScale; } else { root.dataset.qbScale = String(state.scale); }
             swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)));
+            currentSwatch.className = 'qn-theme-swatch qn-theme-swatch--' + state.theme;
+            currentLabel.textContent = (a.themes.find((th) => th.key === state.theme) || a.themes[0]).label;
             if (state.buttons) { root.dataset.qbButtons = 'meaning'; } else { delete root.dataset.qbButtons; }
             buttons.checked = !!state.buttons;
             size.value = state.scale;
