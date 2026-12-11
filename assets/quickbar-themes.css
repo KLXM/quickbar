@@ -365,10 +365,10 @@
     --qn-sw-b: oklch(0.96 calc(0.025 * var(--qb-tint, 0.5)) var(--qb-hue, 250));
 }
 
-/* Buttons by meaning (data-qb-buttons, default on): the core gives save, apply and edit the variant `success` in the
-   accent colour – here they are green, delete stays red, primary keeps the colour of the theme. Also in the header
-   of edit sections: since core #6848 it is light with dark text, the core no longer inverts the button there. */
-:root[data-qb-buttons="meaning"] .rex-button[data-variant="success"] {
+/* Buttons by meaning (data-qb-buttons, default on): saving green, delete stays red, other main actions keep the colour of
+   the theme. Since core #6853 saving is the primary submit button of a form (before: the variant `success`, still
+   used by addons). Also in the header of edit sections: since core #6848 it is light with dark text. */
+:root[data-qb-buttons="meaning"] .rex-button:is([data-variant="success"], [data-variant="primary"][type="submit"]) {
     --rex-button-color: var(--rex-color-on-success);
     --rex-button-bg: var(--rex-color-success);
     --rex-button-border: var(--rex-color-success);
@@ -397,6 +397,6 @@
 :root[data-qb-theme="sand"] .rex-button[data-variant="danger"] {
     --qb-line: var(--rex-color-danger-text);
 }
-:root[data-qb-theme="sand"][data-qb-buttons="meaning"] .rex-button[data-variant="success"] {
+:root[data-qb-theme="sand"][data-qb-buttons="meaning"] .rex-button:is([data-variant="success"], [data-variant="primary"][type="submit"]) {
     --qb-line: var(--rex-color-success-text);
 }
