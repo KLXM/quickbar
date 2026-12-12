@@ -283,6 +283,13 @@
     --rex-color-code-text: light-dark(#000000, #ffffff);
 }
 
+/* Slices on the canvas (core #6866), derived from the theme: the number on edit heads in the link colour (light: darkened
+   for the contrast on the edit tint), headers and veil of offline slices neutral – in dark mode below the canvas headers. */
+:root[data-qb-theme] {
+    --rex-color-canvas-edit-number: light-dark(color-mix(in oklab, var(--rex-color-link) 78%, #000), var(--rex-color-link));
+    --rex-color-canvas-offline: light-dark(color-mix(in oklab, var(--rex-color-text) 72%, var(--rex-color-canvas)), color-mix(in oklab, var(--rex-color-canvas-header) 55%, var(--rex-color-canvas)));
+}
+
 /* own colour (data-qb-theme="custom"): every token computed in oklch from --qb-hue (0–359) and --qb-tint (0–1),
    both set in the head (nonce) and live by the slider. Lightness is fixed per token, so the contrast does not depend
    on hue or strength: text 7:1 on the surfaces, white on the accent and links on the page at least 4.5:1. */

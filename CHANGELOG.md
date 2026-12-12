@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.14 – 2026-12-12
+
+- Gruppe „Arbeitsversion“: Die Seiten mit unveröffentlichten Änderungen kommen jetzt vom Core (`ArticleRevision::findChanged()`, REDAXO-Core #6852) statt aus einem eigenen Vergleich aller Seiten. Schneller bei vielen Seiten, und quickbar zeigt dieselben Seiten wie das Backend. Verlangt REDAXO-Core 6.x ab #6852.
+- Themes: Die Nummern der Blöcke im Bearbeiten-Kopf und die Köpfe von Offline-Blöcken (REDAXO-Core #6866) übernehmen die Farben des Themes – hell und dunkel, auch bei „Eigene Farbe“ und „Hoher Kontrast“.
+
 ## 1.0.0-beta.13 – 2026-12-11
 
 - Schaltflächen nach Bedeutung: Seit REDAXO-Core #6853 ist Speichern die Hauptaktion eines Formulars (statt der Variante „success“). Speichern bleibt grün, andere Hauptaktionen in der Farbe des Themes.

@@ -21,15 +21,15 @@ use Redaxo\Core\Language\LanguagePermission;
 use Redaxo\Core\Translation\I18n;
 use Redaxo\Core\Util\Formatter;
 
+use function array_map;
 use function count;
 use function implode;
 use function strtotime;
-use function usort;
 
 /**
  * Pages with an unpublished work version – whose content (blocks, order, values, status) differs from the live
- * version. Only with work versions enabled (System → Settings); compared via a checksum per version in a single
- * query for all pages.
+ * version. Only with work versions enabled (System → Settings); the core keeps this state
+ * (`ArticleRevision::findChanged()`).
  */
 #[AsQuickbarProvider('workversion', priority: 92, prefix: 'w')]
 final class WorkVersionProvider implements Provider
@@ -99,38 +99,30 @@ final class WorkVersionProvider implements Provider
     }
 
     /**
-     * Pages whose work version differs from the live version, most recently changed first.
+     * Pages with unpublished changes in the work version, most recently changed first – kept by the core
+     * (`ArticleRevision::findChanged()`, stored state instead of comparing every page).
      *
      * @return list<array{id: int, changed: string, user: string, new: bool}>
      */
     private static function changed(int $languageId): array
     {
+        $changed = ArticleRevision::findChanged($languageId);
+        if ([] === $changed) {
+            return [];
+        }
+        // new pages: nothing published yet
         $sql = Sql::factory();
-        // checksum over the entire content of a version
-        $sql->setQuery('SET SESSION group_concat_max_len = 16777216');
-        $rows = $sql->getArray('
-            SELECT article_id, revision,
-                MD5(GROUP_CONCAT(CONCAT_WS("|", module, priority, status, content_section_id, data) ORDER BY content_section_id, priority SEPARATOR "#")) AS sig,
-                MAX(updatedate) AS changed,
-                SUBSTRING_INDEX(GROUP_CONCAT(updateuser ORDER BY updatedate DESC), ",", 1) AS user
-            FROM rex_article_slice WHERE language_id = ? AND revision IN (?, ?)
-            GROUP BY article_id, revision', [$languageId, ArticleRevision::LIVE, ArticleRevision::WORK]);
-
-        $by = [];
-        foreach ($rows as $row) {
-            $by[(int) $row['article_id']][(int) $row['revision']] = $row;
+        $ids = array_map(static fn (array $c): int => $c['articleId'], $changed);
+        $live = [];
+        foreach ($sql->getArray('SELECT DISTINCT article_id FROM rex_article_slice WHERE language_id = ? AND revision = ? AND article_id IN (' . $sql->in($ids) . ')', [$languageId, ArticleRevision::LIVE]) as $row) {
+            $live[(int) $row['article_id']] = true;
         }
-        $list = [];
-        foreach ($by as $id => $revisions) {
-            $work = $revisions[ArticleRevision::WORK] ?? null;
-            $live = $revisions[ArticleRevision::LIVE] ?? null;
-            if (null === $work || (null !== $live && $live['sig'] === $work['sig'])) {
-                continue;
-            }
-            $list[] = ['id' => $id, 'changed' => (string) $work['changed'], 'user' => (string) $work['user'], 'new' => null === $live];
-        }
-        usort($list, static fn (array $a, array $b) => $b['changed'] <=> $a['changed']);
 
-        return $list;
+        return array_map(static fn (array $c): array => [
+            'id' => $c['articleId'],
+            'changed' => $c['date'],
+            'user' => $c['user'],
+            'new' => !isset($live[$c['articleId']]),
+        ], $changed);
     }
 }
