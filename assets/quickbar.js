@@ -624,6 +624,10 @@
     });
 
     document.addEventListener('keydown', (e) => {
+        // an editor (e.g. Mod-k = link in tiptap) has already handled the key
+        if (e.defaultPrevented) {
+            return;
+        }
         if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             if (dialog?.open) {

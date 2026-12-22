@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.16 – unveröffentlicht
+
+- Strg/⌘ + K öffnet die Befehlspalette nicht mehr, wenn ein Editor das Kürzel schon nutzt (z. B. Link in tiptap).
+
 ## 1.0.0-beta.15 – 2026-12-22
 
 - **Medienpool an den neuen Core angepasst** (REDAXO-Core #6891, #6898): Die Live-Suche hängt sich jetzt direkt an das Suchfeld des Cores und funktioniert damit auch im Overlay und beim Auswählen eines Mediums (der Core ruft dort `MediaListToolbar` nicht mehr auf). Auswahl-Modus, Dateitypen und Sprache liest sie aus dem Suchformular.
