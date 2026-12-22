@@ -2,16 +2,15 @@
 
 namespace Klxm\Quickbar\Media;
 
-use Redaxo\Core\Database\Sql;
 use Redaxo\Core\MediaManager\MediaManager;
 use Redaxo\Core\MediaPool\Media;
+use Redaxo\Core\MediaPool\MediaHandler;
 use Redaxo\Core\MediaPool\MediaPoolPermission;
 use Redaxo\Core\Security\User;
+use Redaxo\Core\Util\Pager;
 
-use function addcslashes;
-use function array_fill;
+use function array_map;
 use function count;
-use function implode;
 use function in_array;
 use function rawurlencode;
 use function strtolower;
@@ -39,32 +38,19 @@ final class MediaFinder
         }
         $perm = $user->getComplexPerm('media');
 
-        $where = [];
-        $params = [];
+        // the core's search: file name, original name, title and all text meta fields; several words must all match,
+        // `type:jpg,png` filters by extension – the same hits as the media pool's list
+        $filter = [];
         if ('' !== $term) {
-            $like = '%' . addcslashes($term, '%_\\') . '%';
-            $where[] = '(m.filename LIKE ? OR m.originalname LIKE ? OR t.title LIKE ?)';
-            $params = [$like, $like, $like];
+            $filter['term'] = $term;
         }
         if ($types) {
-            $where[] = 'LOWER(SUBSTRING_INDEX(m.filename, ".", -1)) IN (' . implode(',', array_fill(0, count($types), '?')) . ')';
-            foreach ($types as $type) {
-                $params[] = strtolower($type);
-            }
+            $filter['types'] = array_map(strtolower(...), $types);
         }
-        $rows = Sql::factory()->getArray('
-            SELECT m.id FROM rex_media m
-            LEFT JOIN rex_media_translation t ON t.media_id = m.id
-            ' . ($where ? 'WHERE ' . implode(' AND ', $where) : '') . '
-            GROUP BY m.id
-            ORDER BY m.updatedate DESC LIMIT 300', $params);
+        $found = MediaHandler::getList($filter, [['updatedate', 'DESC']], new Pager(300, 'qn_media_cursor'));
 
         $list = [];
-        foreach ($rows as $row) {
-            $media = Media::forId((int) $row['id']);
-            if (!$media instanceof Media) {
-                continue;
-            }
+        foreach ($found as $media) {
             if (!$user->admin && (!$perm instanceof MediaPoolPermission || !$perm->hasCategoryPerm($media->categoryId ?: null))) {
                 continue;
             }

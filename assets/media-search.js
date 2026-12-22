@@ -1,9 +1,10 @@
 /**
  * Quickbar – live search in the media pool and the linkmap.
  *
- * The media pool search field (#be_search-media-name with data-qn-media) shows results while typing, without input
- * the recently edited media. In picker mode (overlay of a media field) every result has "select" – a button with
- * data-rex-pick that the core overlay handles itself. Also works in content the overlay loads later (rex:ready).
+ * The media pool's search field (#be_search-media-name, configured by rex.quickbar_media and the hidden fields of its
+ * form) and the linkmap's (data-qn-media) show results while typing, without input the recently edited media. In
+ * picker mode (overlay of a media field) every result has "select" – a button with data-rex-pick that the core overlay
+ * handles itself. Also works in content the overlay loads later (rex:ready).
  */
 (() => {
     'use strict';
@@ -40,12 +41,30 @@
         return span;
     };
 
+    // media pool: URL and texts from the page, picker mode, types and language from the search form
+    const mediaPool = (input) => {
+        const base = window.rex?.quickbar_media;
+        if (!base) {
+            return null;
+        }
+        const field = (name) => input.form?.querySelector(`input[type="hidden"][name="${name}"]`)?.value || '';
+        const picker = field('picker');
+        return { ...base, types: field('types'), picker: ['single', 'multiple'].includes(picker) ? picker : '', language: field('language') };
+    };
+
     const init = (input) => {
         if (input.dataset.qnReady) {
             return;
         }
+        const cfg = input.dataset.qnMedia ? JSON.parse(input.dataset.qnMedia) : mediaPool(input);
+        if (!cfg) {
+            return;
+        }
         input.dataset.qnReady = '1';
-        const cfg = JSON.parse(input.dataset.qnMedia);
+        input.setAttribute('autocomplete', 'off');
+        input.setAttribute('role', 'combobox');
+        input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-expanded', 'false');
         const t = cfg.i18n;
         const id = 'qn-media-' + (++counter);
 
@@ -64,7 +83,8 @@
         const place = () => {
             const r = input.closest('.rex-input-group')?.getBoundingClientRect() ?? input.getBoundingClientRect();
             const width = Math.max(r.width, Math.min(420, window.innerWidth - 16));
-            const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
+            // aligned with the field's left edge, moved left only where it would leave the window
+            const left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8));
             // CSSOM, no style attribute in the markup (CSP)
             panel.style.top = Math.round(r.bottom + 4) + 'px';
             panel.style.left = Math.round(left) + 'px';
@@ -219,24 +239,8 @@
         input.closest('.rex-overlay-body, .rex-main')?.addEventListener('scroll', () => panel.matches(':popover-open') && place(), { passive: true });
     };
 
-    // paging in the detail view: ← / → – not while typing, in overlays the topmost one
-    document.addEventListener('keydown', (e) => {
-        if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) {
-            return;
-        }
-        if (e.target.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="tree"], [role="listbox"], .rex-select')) {
-            return;
-        }
-        const scope = [...document.querySelectorAll('dialog[open]')].pop() || document;
-        const link = scope.querySelector('.qn-media-pager [data-qn-pager="' + (e.key === 'ArrowLeft' ? 'prev' : 'next') + '"]');
-        if (link) {
-            e.preventDefault();
-            link.click();
-        }
-    });
-
     // media pool (core search field) and linkmap (own search field) – same live search, different API
-    const scan = (root = document) => root.querySelectorAll?.('input[data-qn-media]').forEach(init);
+    const scan = (root = document) => root.querySelectorAll?.('input[data-qn-media], input#be_search-media-name').forEach(init);
 
     scan();
     document.addEventListener('rex:ready', (e) => scan(e.target));

@@ -186,7 +186,7 @@ Datensätze je Tabelle.
 
 ## Medienpool
 
-Der Medienpool läuft in REDAXO 6 als eigenes Fenster bzw. als Overlay beim Auswählen eines Mediums. Dort erweitert
+Der Medienpool läuft in REDAXO 6 als Overlay über dem Backend, auch beim Auswählen eines Mediums. Dort erweitert
 Quickbar das vorhandene Suchfeld:
 
 - **Live-Suche:** Treffer erscheinen beim Tippen unter dem Feld (Vorschaubild, Dateiname, Kategorie, Größe), ↑ ↓ wählen,
@@ -194,11 +194,8 @@ Quickbar das vorhandene Suchfeld:
 - **Zuletzt bearbeitet:** ein Klick ins leere Suchfeld zeigt die zuletzt geänderten Medien.
 - **Auswählen:** im Auswahl-Modus eines Medienfelds hat jeder Treffer „übernehmen“, ↵ übernimmt direkt; die erlaubten
   Dateitypen des Felds gelten auch hier.
-- **Sortierung:** der Knopf neben der Suche schaltet die Liste zwischen „neueste zuerst“, Dateiname und Titel um
-  (bleibt gespeichert).
-- **Blättern:** in der Detailansicht eines Mediums führen ‹ › (oder die Pfeiltasten ← →) zum vorigen bzw. nächsten
-  Medium – in derselben Reihenfolge wie die Liste (Kategorie, Dateitypen, Sortierung); beim Überfahren zeigt eine
-  Vorschau, wohin es geht. Auch im Auswahl-Modus, „übernehmen“ bleibt.
+
+Sortieren, Ansicht (Liste/Kacheln) und Medienarten bringt der Medienpool des Cores selbst mit.
 
 ![Live-Suche im Medienpool beim Auswählen eines Bildes](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-mediapool.png)
 

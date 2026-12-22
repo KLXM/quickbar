@@ -181,7 +181,7 @@ The search covers all text fields of the permitted tables; without a search term
 
 ## Media pool
 
-In REDAXO 6 the media pool runs as a window of its own or as an overlay when choosing a medium. There, Quickbar
+In REDAXO 6 the media pool runs as an overlay over the backend, also when choosing a medium. There, Quickbar
 extends the existing search field:
 
 - **Live search:** results appear below the field while typing (thumbnail, file name, category, size), ↑ ↓ select,
@@ -189,10 +189,8 @@ extends the existing search field:
 - **Recently edited:** clicking into the empty search field shows the most recently changed media.
 - **Choosing:** in the picker mode of a media field every result has “select”, ↵ selects right away; the file types
   allowed by the field apply here as well.
-- **Sorting:** the button next to the search switches the list between “newest first”, file name and title (remembered).
-- **Browsing:** in the detail view of a medium ‹ › (or the arrow keys ← →) go to the previous or next medium – in the
-  same order as the list (category, file types, sorting); a preview on hover shows where it goes. Also in picker mode,
-  “select” stays.
+
+Sorting, the view (list/tiles) and media kinds come with the core's media pool itself.
 
 ![Live search in the media pool while choosing an image](https://raw.githubusercontent.com/KLXM/quickbar/assets/r6-mediapool.png)
 
