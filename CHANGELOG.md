@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.15 – unveröffentlicht
+## 1.0.0-beta.15 – 2026-12-22
 
 - **Medienpool an den neuen Core angepasst** (REDAXO-Core #6891, #6898): Die Live-Suche hängt sich jetzt direkt an das Suchfeld des Cores und funktioniert damit auch im Overlay und beim Auswählen eines Mediums (der Core ruft dort `MediaListToolbar` nicht mehr auf). Auswahl-Modus, Dateitypen und Sprache liest sie aus dem Suchformular.
 - Medien suchen (Live-Suche im Medienpool und `m:` in der Palette) jetzt mit der Suche des Cores: Dateiname, Originalname, Titel und alle Text-Metafelder (z. B. Alt-Text); mehrere Wörter müssen alle passen, `type:jpg,png` filtert nach Endung – dieselben Treffer wie die Liste des Medienpools.
