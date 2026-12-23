@@ -3,8 +3,8 @@
 namespace Klxm\Quickbar\Linkmap;
 
 use Redaxo\Core\Backend\Controller;
+use Redaxo\Core\Backend\ExtensionPoint\BackendPageAfterTitle;
 use Redaxo\Core\ExtensionPoint\Extension;
-use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 use Redaxo\Core\Filesystem\Url;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\Language;
@@ -25,7 +25,7 @@ final class LinkmapExtension
 {
     public static function boot(): void
     {
-        Extension::register('PAGE_TITLE_SHOWN', static function (ExtensionPoint $ep): string {
+        Extension::register(BackendPageAfterTitle::class, static function (BackendPageAfterTitle $ep): string {
             if ('linkmap' !== Controller::getCurrentPage()) {
                 return (string) $ep->subject;
             }
