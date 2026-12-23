@@ -9,6 +9,7 @@ use Redaxo\Core\Core;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 use Redaxo\Core\Filesystem\Url;
+use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Translation\I18n;
 use Redaxo\Core\View\Asset;
@@ -49,7 +50,7 @@ final class QuickbarAddon extends Addon
         Media\MediaPoolExtension::boot();
         Linkmap\LinkmapExtension::boot();
 
-        Extension::register('OUTPUT_FILTER', function (ExtensionPoint $ep): string {
+        Extension::register(ResponseOutputFilter::class, function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
             // look of the backend for this user – on <html>, so the page is drawn right away (no flicker)
             $attributes = Appearance::htmlAttributes(Core::requireUser());
