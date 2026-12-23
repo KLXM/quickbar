@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.16 – unveröffentlicht
+## 1.0.0-beta.16 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6892, typisierte Extension Points des Backend-Layouts): die Suche in der Linkmap hängt an `BackendPageAfterTitle`. **Verlangt** REDAXO-Core 6.x ab #6892.
 - Strg/⌘ + K öffnet die Befehlspalette nicht mehr, wenn ein Editor das Kürzel schon nutzt (z. B. Link in tiptap).
