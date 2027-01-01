@@ -168,24 +168,15 @@ final class QuickbarAddon extends Addon
                 . '</button>';
         }
 
-        // media pool: open the pool or the upload in the core overlay, search in the palette
+        // media pool: opens in the core overlay (link as fallback and for a new tab)
         $media = '';
         if (Media\MediaFinder::allowed($user)) {
-            $config['media'] = [
-                'pool' => Url::backendPage('mediapool/media'),
-                'upload' => Url::backendPage('mediapool/upload'),
-            ];
-            $config['i18n'] += [
-                'media' => I18n::msg('quickbar_media'),
-                'mediaSearch' => I18n::msg('quickbar_media_search'),
-                'mediaPool' => I18n::msg('quickbar_media_pool'),
-                'mediaUpload' => I18n::msg('quickbar_media_upload'),
-            ];
-            $media = '<button type="button" class="qn-media-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="qn-media"'
-                . ' title="' . escape(I18n::msg('quickbar_media')) . '">'
+            $config['media'] = ['pool' => Url::backendPage('mediapool/media')];
+            $media = '<a class="qn-media-trigger" href="' . escape(Url::backendPage('mediapool/media')) . '"'
+                . ' title="' . escape(I18n::msg('quickbar_media_pool')) . '">'
                 . '<i class="rex-icon fa-solid fa-photo-film" aria-hidden="true"></i>'
-                . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_media')) . '</span>'
-                . '</button>';
+                . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_media_pool')) . '</span>'
+                . '</a>';
         }
 
         // favorites: star button – filled if the current page is saved

@@ -1070,65 +1070,14 @@
     }
 
     function initMedia(button, m) {
-        // a short menu: media pool and upload in the core overlay (the current page keeps its unsaved input),
-        // searching is the palette's job (prefix m:)
-        const pool = el('a', { class: 'qn-yform-link', href: m.pool }, icon('rex-icon fa-solid fa-photo-film'), el('span', { text: t.mediaPool }));
-        const upload = el('a', { class: 'qn-yform-link', href: m.upload }, icon('rex-icon fa-solid fa-arrow-up-from-bracket'), el('span', { text: t.mediaUpload }));
-        const search = el('button', { type: 'button', class: 'qn-yform-search' }, icon('rex-icon rex-icon-search'), ' ' + t.mediaSearch + ' ', el('kbd', { text: 'm:' }));
-
-        const panel = el('div', { id: 'qn-media', class: 'qn-tree-panel qn-yform-panel qn-media-panel', popover: 'auto', role: 'dialog', 'aria-label': t.media },
-            el('ul', { class: 'qn-yform-list', 'aria-label': t.media },
-                el('li', { class: 'qn-yform-row' }, pool),
-                el('li', { class: 'qn-yform-row' }, upload),
-            ),
-            el('div', { class: 'qn-yform-foot' }, search),
-        );
-        document.body.append(panel);
-        button.popoverTargetElement = panel;
-
-        // with a modifier key or without overlay support a normal link
-        const open = (e, url) => {
-            if (!window.rex?.overlay || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) {
+        // the media pool in the core overlay – the current page keeps its unsaved input;
+        // with a modifier key, the middle button or without overlay support a normal link
+        button.addEventListener('click', (e) => {
+            if (!window.rex?.overlay || e.ctrlKey || e.metaKey || e.shiftKey) {
                 return;
             }
             e.preventDefault();
-            panel.hidePopover();
-            window.rex.overlay(url);
-        };
-        pool.addEventListener('click', (e) => open(e, m.pool));
-        upload.addEventListener('click', (e) => open(e, m.upload));
-        search.addEventListener('click', () => {
-            panel.hidePopover();
-            document.dispatchEvent(new CustomEvent('qn:search', { detail: 'm: ' }));
-        });
-
-        const place = () => {
-            const r = button.getBoundingClientRect();
-            const width = Math.min(280, window.innerWidth - 16);
-            const left = Math.max(8, Math.min(r.right - width, window.innerWidth - width - 8));
-            // CSSOM, no style attribute in the markup (CSP)
-            panel.style.top = Math.round(r.bottom + 8) + 'px';
-            panel.style.left = Math.round(left) + 'px';
-            panel.style.width = width + 'px';
-        };
-        panel.addEventListener('beforetoggle', (e) => e.newState === 'open' && place());
-        panel.addEventListener('toggle', (e) => {
-            button.setAttribute('aria-expanded', String(e.newState === 'open'));
-            if (e.newState === 'open') {
-                pool.focus();
-            }
-        });
-        window.addEventListener('resize', () => panel.matches(':popover-open') && place());
-
-        // ↑ ↓ between the entries
-        panel.addEventListener('keydown', (e) => {
-            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') {
-                return;
-            }
-            const items = [pool, upload, search];
-            const i = items.indexOf(document.activeElement);
-            e.preventDefault();
-            items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+            window.rex.overlay(m.pool);
         });
     }
 

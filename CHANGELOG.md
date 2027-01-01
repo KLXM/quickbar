@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.18 – 2027-01-01
+
+- Neuer Button **Medienpool** in der Leiste oben: öffnet den Medienpool im Overlay des Cores, die aktuelle Seite mit ungespeicherten Eingaben bleibt stehen. Mit Strg/⌘ oder mittlerer Maustaste in einem neuen Tab. Nur mit Recht auf den Medienpool.
+- Die Buttons der Leiste sind dezenter und heben sich weniger vom Hintergrund ab; kräftiger erst beim Drüberfahren oder bei offenem Panel.
+
 ## 1.0.0-beta.17 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Darstellung und Leiste im Backend hängen an `ResponseOutputFilter`. **Verlangt** REDAXO-Core 6.x ab #6906.

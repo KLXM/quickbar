@@ -32,6 +32,7 @@
     border-radius: var(--rex-radius);
     background: color-mix(in srgb, var(--rex-topbar-text) 4%, transparent);
     color: color-mix(in srgb, var(--rex-topbar-text) 82%, transparent);
+    text-decoration: none;
     cursor: pointer;
     transition: background var(--rex-duration) var(--rex-ease-out), color var(--rex-duration) var(--rex-ease-out);
 
