@@ -168,6 +168,26 @@ final class QuickbarAddon extends Addon
                 . '</button>';
         }
 
+        // media pool: open the pool or the upload in the core overlay, search in the palette
+        $media = '';
+        if (Media\MediaFinder::allowed($user)) {
+            $config['media'] = [
+                'pool' => Url::backendPage('mediapool/media'),
+                'upload' => Url::backendPage('mediapool/upload'),
+            ];
+            $config['i18n'] += [
+                'media' => I18n::msg('quickbar_media'),
+                'mediaSearch' => I18n::msg('quickbar_media_search'),
+                'mediaPool' => I18n::msg('quickbar_media_pool'),
+                'mediaUpload' => I18n::msg('quickbar_media_upload'),
+            ];
+            $media = '<button type="button" class="qn-media-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="qn-media"'
+                . ' title="' . escape(I18n::msg('quickbar_media')) . '">'
+                . '<i class="rex-icon fa-solid fa-photo-film" aria-hidden="true"></i>'
+                . '<span class="rex-u-visually-hidden">' . escape(I18n::msg('quickbar_media')) . '</span>'
+                . '</button>';
+        }
+
         // favorites: star button – filled if the current page is saved
         $current = Favorites::normalize('index.php?' . Request::server('QUERY_STRING', 'string', ''));
         $isFavorite = null !== $current && isset(Favorites::urls($user)[$current]);
@@ -224,7 +244,7 @@ final class QuickbarAddon extends Addon
             . ' title="' . escape($label) . '" data-quickbar="' . escape(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) . '">'
             . '<i class="rex-icon rex-icon-search" aria-hidden="true"></i>'
             . '<span class="rex-u-visually-hidden">' . escape($label) . '</span>'
-            . '</button>' . $star . $tree . $yform . $palette . '</div>';
+            . '</button>' . $star . $tree . $media . $yform . $palette . '</div>';
     }
 
     /** URL of a file from assets/ with version to bust stale caches */

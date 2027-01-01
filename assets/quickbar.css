@@ -19,6 +19,7 @@
 .qn-trigger,
 .qn-fav-trigger,
 .qn-tree-trigger,
+.qn-media-trigger,
 .qn-yform-trigger,
 .qn-look-trigger {
     display: inline-grid;
@@ -27,16 +28,17 @@
     inline-size: 30px;
     block-size: 30px;
     padding: 0;
-    border: 1px solid color-mix(in srgb, var(--rex-topbar-text) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rex-topbar-text) 9%, transparent);
     border-radius: var(--rex-radius);
-    background: color-mix(in srgb, var(--rex-topbar-text) 12%, transparent);
-    color: var(--rex-topbar-text);
+    background: color-mix(in srgb, var(--rex-topbar-text) 4%, transparent);
+    color: color-mix(in srgb, var(--rex-topbar-text) 82%, transparent);
     cursor: pointer;
-    transition: background var(--rex-duration) var(--rex-ease-out);
+    transition: background var(--rex-duration) var(--rex-ease-out), color var(--rex-duration) var(--rex-ease-out);
 
     &:hover,
     &[aria-expanded="true"] {
-        background: color-mix(in srgb, var(--rex-topbar-text) 24%, transparent);
+        background: color-mix(in srgb, var(--rex-topbar-text) 14%, transparent);
+        color: var(--rex-topbar-text);
     }
 
     &:focus-visible {
@@ -64,6 +66,7 @@
     .qn-trigger,
     .qn-fav-trigger,
     .qn-tree-trigger,
+    .qn-media-trigger,
     .qn-yform-trigger,
     .qn-look-trigger {
         inline-size: 40px;
@@ -1606,3 +1609,4 @@
 .qn-look-body {
     max-block-size: min(78vh, 720px);
 }
+
